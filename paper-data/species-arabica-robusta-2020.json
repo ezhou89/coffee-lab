@@ -1,0 +1,1235 @@
+{
+  "source": {
+    "citation": "Procida G, Lagazio C, Cateni F, Zacchigna M, Cichelli A. Characterization of Arabica and Robusta volatile coffees composition by reverse carrier gas headspace gas chromatography–mass spectrometry based on a statistical approach. Food Sci Biotechnol. 2020;29(10):1319–1330.",
+    "title": "Characterization of Arabica and Robusta volatile coffees composition by reverse carrier gas headspace gas chromatography–mass spectrometry based on a statistical approach",
+    "authors": [
+      "Giuseppe Procida",
+      "Corrado Lagazio",
+      "Francesca Cateni",
+      "Marina Zacchigna",
+      "Angelo Cichelli"
+    ],
+    "journal": "Food Science and Biotechnology (Food Sci Biotechnol)",
+    "journal_note": "Task brief cited the journal as 'Food Sci Technol Int'; the article as published is in Food Science and Biotechnology, 2020, 29(10):1319-1330.",
+    "year": 2020,
+    "volume": "29",
+    "issue": "10",
+    "pages": "1319-1330",
+    "doi": "10.1007/s10068-020-00779-7",
+    "pmcid": "PMC7492344",
+    "pmid": 32999739,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7492344/",
+    "license": "© The Korean Society of Food Science and Technology 2020 (as stated on the article page); free full text via PMC. The specific Creative Commons license was not stated on the fetched article page — verify before redistributing beyond fair-use extraction.",
+    "retrieval_date": "2026-12-06",
+    "samples": "19 Arabica + 14 Robusta green samples (Africa, Central America/Caribbean, South America for Arabica; Africa, Asia for Robusta); all roasted at 220 °C for ~15 min",
+    "measurement_frame": "Dynamic headspace (reverse carrier gas flow) GC-MS of ground beans at 25 °C — headspace volatiles of green and roasted BEANS, not brewed cup. Internal standards: ethyl propionate (green), tetrahydrofuran (roasted); response factor = 1, values are internal-standard equivalents in µg/kg. Means are n=3 replicates per sample.",
+    "supplementary_material": "Yes — fetched from Springer static-content (10068_2020_779_MOESM1_ESM.docx): Tables S1-S4, full per-sample values for all 68 green and 84 roasted compounds. Per-sample means in this file were computed from those supplementary tables unless a note says the value comes from main text only. Values not in the paper or supplement are null.",
+    "statistics": "Mann-Whitney test with Bonferroni adjustment (adjusted p<0.05 = significant); classification trees with leave-one-out cross-validation pruning."
+  },
+  "compounds": [
+    {
+      "name": "Ethanal (acetaldehyde)",
+      "pubchem_cid": 177,
+      "cas": "75-07-0",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 2209.9,
+          "median": 1964.0,
+          "range": [
+            389.5,
+            5723.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1785.0,
+          "median": 1704.5,
+          "range": [
+            468.3,
+            2646.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 11142.7,
+          "median": 12734.0,
+          "range": [
+            4264.0,
+            18538.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 6916.2,
+          "median": 6784.5,
+          "range": [
+            4296.0,
+            10063.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1); abstract lists as Arabica-characterizing. Roasted: present in supplement (mean higher in Arabica) but not reported significant in roasted frame.",
+      "origin_role": null
+    },
+    {
+      "name": "Methyl acetate",
+      "pubchem_cid": 6584,
+      "cas": "79-20-9",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 27.0,
+          "median": 18.4,
+          "range": [
+            2.33,
+            79.13
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 78.2,
+          "median": 69.8,
+          "range": [
+            10.42,
+            186.1
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 9644.1,
+          "median": 9927.0,
+          "range": [
+            6362.0,
+            14215.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 7014.0,
+          "median": 6928.5,
+          "range": [
+            4440.0,
+            9670.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1). Roasted: supplement means reverse (Arabica higher) but not reported significant in roasted frame; do not use as a roasted Robusta marker.",
+      "origin_role": null
+    },
+    {
+      "name": "Isobutanal (2-methylpropanal)",
+      "pubchem_cid": 6561,
+      "cas": "78-84-2",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica (roasted); higher in Robusta (green) — direction reverses with roasting",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 857.2,
+          "median": 535.3,
+          "range": [
+            178.9,
+            2252.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1728.2,
+          "median": 1610.0,
+          "range": [
+            344.9,
+            2958.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 12731.4,
+          "median": 11693.0,
+          "range": [
+            9610.0,
+            19833.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 9038.0,
+          "median": 9409.5,
+          "range": [
+            5586.0,
+            11635.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_both",
+      "notes": "Significant in BOTH frames but in opposite directions: green Robusta higher (mean 1728 vs 857 ug/kg), roasted Arabica higher (mean 12731 vs 9038 ug/kg). Frame must be specified when using this marker.",
+      "origin_role": null
+    },
+    {
+      "name": "Thiophene",
+      "pubchem_cid": 8030,
+      "cas": "110-02-1",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 11,
+          "mean": 5.3,
+          "median": 4.6,
+          "range": [
+            3.2,
+            8.24
+          ]
+        },
+        "robusta": {
+          "n_detected": null,
+          "mean": null,
+          "median": null,
+          "range": [
+            4.12,
+            19.4
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1); text states ~3-fold higher in Robusta. Caveat: thiophene row is missing from supplementary Table S2 (green Robusta), so the Robusta range/mean here are from main-text Table 1 only; Arabica stats from supplement (n=11 detected of 19). Not detected in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Amyl formate (pentyl formate)",
+      "pubchem_cid": 12529,
+      "cas": "638-49-3",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 59.1,
+          "median": 57.7,
+          "range": [
+            15.48,
+            151.8
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 21.4,
+          "median": 17.9,
+          "range": [
+            6.37,
+            54.51
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 97.6,
+          "median": 69.9,
+          "range": [
+            9.03,
+            289.7
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 46.8,
+          "median": 36.4,
+          "range": [
+            10.48,
+            116.9
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1); abstract lists as Arabica-characterizing. Roasted: supplement means also Arabica-higher but not reported significant in roasted frame.",
+      "origin_role": null
+    },
+    {
+      "name": "4-Methyl-2,3-dihydrofuran",
+      "pubchem_cid": 36744,
+      "cas": "34314-83-5",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 6.6,
+          "median": 7.3,
+          "range": [
+            0.9,
+            14.32
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 19.9,
+          "median": 15.4,
+          "range": [
+            4.31,
+            77.34
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1). Also an origin marker: green Robusta from Africa if >14 ug/kg (vs Asia); Arabica samples are <14 ug/kg. Not detected in roasted supplement tables.",
+      "origin_role": "origin (green): Robusta Africa if >14 µg/kg; Arabica <14 µg/kg"
+    },
+    {
+      "name": "Hexanal",
+      "pubchem_cid": 6184,
+      "cas": "66-25-1",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica (mean only; medians nearly identical)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 11645.9,
+          "median": 1008.0,
+          "range": [
+            331.1,
+            118516.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1123.8,
+          "median": 904.7,
+          "range": [
+            460.3,
+            3282.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1), but the Arabica mean is driven by two extreme outliers (Haiti 83,816 and Mexico 118,516 ug/kg); medians are 1008 (Arabica) vs 905 (Robusta) ug/kg — effectively no separation for typical samples. Text links hexanal to body/bitterness. Not in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Furfural",
+      "pubchem_cid": 7362,
+      "cas": "98-01-1",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica per abstract/classification rule; supplement means show the opposite",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 37.7,
+          "median": 32.0,
+          "range": [
+            7.55,
+            127.3
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 50.1,
+          "median": 41.8,
+          "range": [
+            23.84,
+            74.9
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 2042.1,
+          "median": 1771.0,
+          "range": [
+            232.1,
+            4706.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 662.0,
+          "median": 618.1,
+          "range": [
+            188.6,
+            1942.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "DISCREPANCY: abstract lists furfural as Arabica-characterizing and the classification rule uses furfural >=28 ug/kg -> Arabica, but the paper states furfural was NOT significantly different between species, and supplement per-sample means are higher in Robusta (50.1 vs 37.7 ug/kg green). Do not use as a standalone species marker. Roasted supplement means are Arabica-higher (2042 vs 662) but not reported significant.",
+      "origin_role": null
+    },
+    {
+      "name": "n-Hexanol (hexan-1-ol)",
+      "pubchem_cid": 8103,
+      "cas": "111-27-3",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": null,
+          "mean": null,
+          "median": null,
+          "range": [
+            4.69,
+            47.61
+          ]
+        },
+        "robusta": {
+          "n_detected": null,
+          "mean": null,
+          "median": null,
+          "range": [
+            1.75,
+            14.13
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1); strongest single green separator with 2-heptanol (classification rule: Robusta if n-hexanol <5.2 ug/kg). Caveat: n-hexanol does not appear in the supplementary tables, so no per-sample means are available — ranges are from main text only. Also an origin marker: green Robusta from Asia if <4.3 ug/kg. Not reported for roasted.",
+      "origin_role": "origin (green): Robusta Asia if <4.3 µg/kg"
+    },
+    {
+      "name": "2-Heptanone (heptan-2-one)",
+      "pubchem_cid": 8051,
+      "cas": "110-43-0",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 4.9,
+          "median": 4.5,
+          "range": [
+            1.28,
+            12.11
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 13.4,
+          "median": 10.7,
+          "range": [
+            4.6,
+            31.5
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1). Classification rule: Robusta if 2-heptanone >=6.5 ug/kg or n-hexanol <4.3 ug/kg. Not detected in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "2-Heptanol (heptan-2-ol)",
+      "pubchem_cid": 10976,
+      "cas": "543-49-7",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 5.2,
+          "median": 5.2,
+          "range": [
+            0.3,
+            9.71
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 32.6,
+          "median": 19.6,
+          "range": [
+            5.03,
+            185.3
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1); strongest single green separator with n-hexanol (classification rule: Robusta if 2-heptanol >9.8 ug/kg). Not detected in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Ethylpyrazine (2-ethylpyrazine)",
+      "pubchem_cid": 26331,
+      "cas": "13925-00-3",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 16,
+          "mean": 6.3,
+          "median": 6.4,
+          "range": [
+            1.42,
+            12.49
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 15.9,
+          "median": 16.4,
+          "range": [
+            4.33,
+            29.36
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 991.7,
+          "median": 797.1,
+          "range": [
+            199.3,
+            3096.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1157.8,
+          "median": 880.6,
+          "range": [
+            202.4,
+            2790.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_green",
+      "notes": "Green: Mann-Whitney significant (Table 1/Fig. 1). Classification rule: Robusta if ethylpyrazine >=13 ug/kg or dimethyl sulfone >=1.4 ug/kg. Roasted: supplement means similar (991.7 vs 1157.8) and not reported significant — green-frame marker only.",
+      "origin_role": null
+    },
+    {
+      "name": "Dimethyl sulfone (methylsulfonylmethane)",
+      "pubchem_cid": 6213,
+      "cas": "67-71-0",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta (near-exclusive to Robusta)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 1,
+          "mean": 0.9,
+          "median": 0.9,
+          "range": [
+            0.89,
+            0.89
+          ]
+        },
+        "robusta": {
+          "n_detected": 8,
+          "mean": 3.2,
+          "median": 3.2,
+          "range": [
+            0.18,
+            7.36
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "DISCREPANCY: main text states dimethyl sulfone is 'only present in Robusta' (0.18-7.36 ug/kg), but supplementary Table S1 shows it detected in 1 of 19 Arabica samples (0.89 ug/kg, sample A13); detected in 8 of 14 Robusta in supplement. Paper states it was NOT significantly different between species; it enters only via the classification rule (Robusta if >=1.4 ug/kg). Not detected in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Diacetyl (butane-2,3-dione)",
+      "pubchem_cid": 650,
+      "cas": "431-03-8",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica (roasted); higher in Robusta (green) — direction reverses with roasting",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 126.0,
+          "median": 104.7,
+          "range": [
+            44.41,
+            387.2
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 165.7,
+          "median": 151.6,
+          "range": [
+            106.5,
+            258.7
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 5192.6,
+          "median": 5062.0,
+          "range": [
+            3235.0,
+            8818.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 3246.9,
+          "median": 3318.5,
+          "range": [
+            1959.0,
+            4316.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher. Green: NOT significantly different; supplement means are Robusta-higher (165.7 vs 126.0 ug/kg) and the classification rule uses diacetyl <105 ug/kg -> Arabica. Frame must be specified; the green lean is opposite to the roasted signal.",
+      "origin_role": null
+    },
+    {
+      "name": "Acetone (propan-2-one)",
+      "pubchem_cid": 180,
+      "cas": "67-64-1",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica (roasted); higher in Robusta (green, supplement only)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 711.3,
+          "median": 552.2,
+          "range": [
+            163.8,
+            1713.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1050.4,
+          "median": 1037.0,
+          "range": [
+            245.2,
+            1861.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 17483.2,
+          "median": 16304.0,
+          "range": [
+            11734.0,
+            28873.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 11566.8,
+          "median": 11526.0,
+          "range": [
+            8359.0,
+            15792.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher; classification rule uses acetone >15,914 ug/kg -> Arabica. Green: supplement means are Robusta-higher (1050 vs 711 ug/kg) but not reported significant in the green frame — direction reverses between frames in the supplement data.",
+      "origin_role": null
+    },
+    {
+      "name": "2-Butanone (butan-2-one)",
+      "pubchem_cid": 6569,
+      "cas": "78-93-3",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 58.7,
+          "median": 64.1,
+          "range": [
+            20.26,
+            105.5
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 96.1,
+          "median": 91.5,
+          "range": [
+            18.16,
+            193.6
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 8972.9,
+          "median": 6464.0,
+          "range": [
+            4996.0,
+            50711.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 4372.9,
+          "median": 4251.5,
+          "range": [
+            512.2,
+            6530.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher; Arabica range includes one extreme outlier (Puerto Rico 50,711 ug/kg; next highest 10,727). Also an origin marker: roasted Robusta from Africa if <4913 ug/kg. Green supplement means are Robusta-higher (96.1 vs 58.7 µg/kg) but not reported significant in the green frame.",
+      "origin_role": "origin (roasted): Robusta Africa if <4913 µg/kg"
+    },
+    {
+      "name": "2,3-Pentanedione (pentane-2,3-dione)",
+      "pubchem_cid": 11747,
+      "cas": "600-14-6",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 33.8,
+          "median": 29.6,
+          "range": [
+            7.35,
+            79.38
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 32.2,
+          "median": 33.7,
+          "range": [
+            13.1,
+            54.81
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 5409.6,
+          "median": 5076.0,
+          "range": [
+            3087.0,
+            8853.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 2560.0,
+          "median": 2686.5,
+          "range": [
+            341.4,
+            4701.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher. Green: supplement means near-identical (33.8 vs 32.2 ug/kg), not significant. Note spelling varies in the paper (2,3-pentadione green vs 2,3-pentanedione roasted); same compound.",
+      "origin_role": null
+    },
+    {
+      "name": "Methyl formate",
+      "pubchem_cid": 7865,
+      "cas": "107-31-3",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 6416.7,
+          "median": 6348.0,
+          "range": [
+            3242.0,
+            12770.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 3091.5,
+          "median": 3695.5,
+          "range": [
+            292.4,
+            5559.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher. Not detected in green supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Methyl butyrate (methyl butanoate)",
+      "pubchem_cid": 12180,
+      "cas": "623-42-7",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 17,
+          "mean": 11.4,
+          "median": 6.4,
+          "range": [
+            0.86,
+            81.5
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 33.8,
+          "median": 30.1,
+          "range": [
+            11.79,
+            67.03
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Robusta higher; classification rule uses methylbutyrate <11.59 ug/kg -> Arabica. Also an origin marker: roasted Robusta from Asia if >26 ug/kg. Not detected in green supplement tables.",
+      "origin_role": "origin (roasted): Robusta Asia if >26 µg/kg"
+    },
+    {
+      "name": "2-Methyl-3-buten-2-ol (2-methylbut-3-en-2-ol)",
+      "pubchem_cid": 8257,
+      "cas": "115-18-4",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 421.8,
+          "median": 357.4,
+          "range": [
+            6.0,
+            918.5
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 50.5,
+          "median": 38.1,
+          "range": [
+            9.94,
+            176.9
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "significant_roasted",
+      "notes": "Roasted: Mann-Whitney significant, Arabica higher (mean 421.8 vs 50.5 ug/kg); classification rule uses >179.09 ug/kg -> Arabica. Not detected in green supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Propyl formate",
+      "pubchem_cid": 8073,
+      "cas": "110-74-7",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 36.4,
+          "median": 19.2,
+          "range": [
+            5.36,
+            201.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 13,
+          "mean": 12.5,
+          "median": 11.5,
+          "range": [
+            1.94,
+            26.63
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "Roasted: NOT significantly different; enters only via classification rules (Arabica if propylformate >38.21 ug/kg in combination with diacetyl <3777 ug/kg; abstract lists it as Arabica-characterizing). Supplement means Arabica-higher (36.4 vs 12.5 ug/kg). Not detected in green supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Pyridine",
+      "pubchem_cid": 1049,
+      "cas": "110-86-1",
+      "marker_for": "arabica",
+      "direction": "higher in Arabica",
+      "green_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 30.0,
+          "median": 23.9,
+          "range": [
+            1.74,
+            92.42
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 16.1,
+          "median": 12.6,
+          "range": [
+            1.9,
+            39.73
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 9461.7,
+          "median": 8835.0,
+          "range": [
+            3746.0,
+            18869.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 7725.9,
+          "median": 8216.5,
+          "range": [
+            2265.0,
+            11484.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "Roasted: NOT significantly different; enters only via classification rule (Arabica if pyridine >=11,655 ug/kg or methylbutyrate <11.59 ug/kg; abstract lists it as Arabica-characterizing). Ranges overlap heavily (Arabica 3746-18,869 vs Robusta 2265-11,484 ug/kg). Green supplement means also Arabica-higher (30.0 vs 16.1) but not significant.",
+      "origin_role": null
+    },
+    {
+      "name": "3-Hexanone (hexan-3-one)",
+      "pubchem_cid": 11509,
+      "cas": "589-38-8",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 403.5,
+          "median": 303.3,
+          "range": [
+            172.6,
+            1062.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 547.9,
+          "median": 448.1,
+          "range": [
+            190.9,
+            1236.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "Roasted: NOT significantly different; enters only via classification rule (Arabica if 3-hexanone <1066 ug/kg in combination with acetone and 2,3-pentanedione; abstract lists it as Robusta-characterizing). Ranges overlap heavily (Arabica 172.6-1062 vs Robusta 190.9-1236 ug/kg). Not detected in green supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "2,3-Dimethylpyrazine",
+      "pubchem_cid": 22201,
+      "cas": "5910-89-4",
+      "marker_for": "robusta",
+      "direction": "higher in Robusta",
+      "green_value": {
+        "arabica": {
+          "n_detected": 10,
+          "mean": 2.4,
+          "median": 2.1,
+          "range": [
+            0.37,
+            5.04
+          ]
+        },
+        "robusta": {
+          "n_detected": 13,
+          "mean": 3.0,
+          "median": 3.1,
+          "range": [
+            0.33,
+            7.04
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 229.9,
+          "median": 170.8,
+          "range": [
+            32.12,
+            723.1
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 408.7,
+          "median": 335.6,
+          "range": [
+            116.4,
+            868.9
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "classification_rule_only",
+      "notes": "Roasted: NOT significantly different; enters only via classification rule (Arabica if 2,3-dimethylpyrazine <726.2 ug/kg in combination with diacetyl >=3777 ug/kg; abstract lists it as Robusta-characterizing). Ranges overlap heavily (Arabica 32.12-723.1 vs Robusta 116.4-868.9 ug/kg). Green supplement means near-identical (2.4 vs 3.0).",
+      "origin_role": null
+    },
+    {
+      "name": "Limonene",
+      "pubchem_cid": 22311,
+      "cas": "138-86-3",
+      "marker_for": "origin:Africa (Arabica, green)",
+      "direction": "higher in African Arabica (green, origin rule)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 8.4,
+          "median": 6.9,
+          "range": [
+            1.04,
+            44.79
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 8.7,
+          "median": 8.7,
+          "range": [
+            3.43,
+            15.4
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 73.5,
+          "median": 48.6,
+          "range": [
+            8.43,
+            298.6
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 46.0,
+          "median": 39.6,
+          "range": [
+            10.31,
+            87.16
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "origin_rule",
+      "notes": "Origin marker only (green frame): Arabica from Africa if limonene >9.6 ug/kg. Not a species marker — green supplement means are near-identical (Arabica 8.4 vs Robusta 8.7 ug/kg). PubChem CID 22311 is (±)-limonene; the paper does not specify enantiomer.",
+      "origin_role": null
+    },
+    {
+      "name": "Nonanal (n-nonanal)",
+      "pubchem_cid": 31289,
+      "cas": "124-19-6",
+      "marker_for": "origin:Caribbean/South America/Central America (Arabica, green)",
+      "direction": "origin-dependent (green Arabica)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 18,
+          "mean": 21.6,
+          "median": 19.4,
+          "range": [
+            5.91,
+            57.77
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 12.8,
+          "median": 11.7,
+          "range": [
+            7.07,
+            25.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "origin_rule",
+      "notes": "Origin marker only (green frame, Arabica): nonanal <8 ug/kg -> Caribbean, 8-22 ug/kg -> South America, >22 ug/kg -> Central America. Not a species marker — green supplement means Arabica 21.6 vs Robusta 12.8 ug/kg with overlapping ranges. Not detected in roasted supplement tables.",
+      "origin_role": null
+    },
+    {
+      "name": "Methanol",
+      "pubchem_cid": 887,
+      "cas": "67-56-1",
+      "marker_for": "origin:South America (Arabica, roasted)",
+      "direction": "higher in South American Arabica (roasted, origin rule)",
+      "green_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 874.3,
+          "median": 681.1,
+          "range": [
+            267.4,
+            2422.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 746.2,
+          "median": 648.2,
+          "range": [
+            289.9,
+            1639.0
+          ]
+        }
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 19,
+          "mean": 2871.7,
+          "median": 2473.0,
+          "range": [
+            1288.0,
+            4960.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 14,
+          "mean": 1866.5,
+          "median": 1676.0,
+          "range": [
+            135.4,
+            3874.0
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "origin_rule",
+      "notes": "Origin marker only (roasted frame, Arabica): methanol >3498 ug/kg -> South America. Not a species marker — roasted supplement means Arabica 2871.7 vs Robusta 1866.5 ug/kg with overlapping ranges; green means near-identical (874.3 vs 746.2).",
+      "origin_role": null
+    },
+    {
+      "name": "Ethyl formate",
+      "pubchem_cid": 8025,
+      "cas": "109-94-4",
+      "marker_for": "origin:Africa/Central America (Arabica, roasted)",
+      "direction": "origin-dependent (roasted Arabica)",
+      "green_value": {
+        "arabica": null,
+        "robusta": null
+      },
+      "roasted_value": {
+        "arabica": {
+          "n_detected": 14,
+          "mean": 333.2,
+          "median": 167.1,
+          "range": [
+            70.42,
+            1511.0
+          ]
+        },
+        "robusta": {
+          "n_detected": 12,
+          "mean": 79.1,
+          "median": 63.6,
+          "range": [
+            14.34,
+            207.8
+          ]
+        }
+      },
+      "units": "µg/kg (internal-standard equivalents; response factor set to 1 for all compounds)",
+      "evidence": "origin_rule",
+      "notes": "Origin marker only (roasted frame, Arabica): ethylformate <167 ug/kg -> Africa, >167 ug/kg -> Central America. Not a species marker — roasted supplement means Arabica 333.2 (n=14 detected of 19) vs Robusta 79.1 (n=12 of 14) with overlapping ranges. Not detected in green supplement tables.",
+      "origin_role": null
+    }
+  ]
+}

@@ -1,0 +1,1132 @@
+{
+  "source": {
+    "title": "Effect of Roasting Level on the Development of Key Aroma-Active Compounds in Coffee",
+    "authors": [
+      "Andrea M. Obando",
+      "Jorge G. Figueroa"
+    ],
+    "journal": "Molecules",
+    "year": 2024,
+    "volume": 29,
+    "issue": 19,
+    "article_number": "4723",
+    "doi": "10.3390/molecules29194723",
+    "pmcid": "PMC11477549",
+    "pmid": 39407651,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11477549/",
+    "license": "CC BY 4.0",
+    "retrieval_date": "2026-12-06",
+    "supplementary_material": "molecules-29-04723-s001.zip — contains ONLY Figure S1.jpg (GC-MS chromatogram of roasted coffee beans); no compound table in the supplement (verified by downloading and listing the zip, 2026-12-06)."
+  },
+  "measurement_frame": {
+    "frame": "headspace volatiles of roasted GROUND coffee beans (bean frame, NOT brewed cup)",
+    "sample": "Coffea arabica L., Catimor variety, Palanda canton, Zamora-Chinchipe, Ecuador, 1200 m; cherries fermented 72 h, dried to 10-12% moisture",
+    "roast_levels": {
+      "RL85": "very light",
+      "RL75": "light",
+      "RL55": "medium",
+      "RL25": "extremely dark"
+    },
+    "roast_protocol": "SCA protocol; roaster preheated 160 C, raised to 180 C over ~7.5-8 min, then held 1 min (RL85), 2 min (RL75), 3 min (RL55), 4 min (RL25); max temperature 195 C",
+    "grind": "espresso mode, <500 um, ground day of analysis",
+    "extraction": "SPME headspace: 3.30 g ground coffee in 15 mL amber vial, 50/30 um PDMS/CAR/DVB fiber, 10 min preheat at 70 C + 40 min headspace extraction at 70 C; triplicate",
+    "identification": "SPME-GC-MS (DB-5MS + DB-WAX, NIST 2020 library, retention indices vs C8-C22 alkanes) + GC-O (FID/ODP split, 4 trained panelists, odor intensity scale 1=low, 2=medium, 3=high; each sample evaluated 3x per analyst)",
+    "quantification": "NO numeric concentrations are published. Table 1 reports GC-O odor intensity (1-3) only. Relative abundance exists ONLY as bar charts (Figure 1, GC-FID analytical signal) and a heat map (Figure 4, GC-O peak areas) with no numeric values — therefore every 'value' in this file is null. '--' in Table 1 is recorded as odor_intensity null (not detected olfactometrically at that level); it does NOT prove chromatographic absence."
+  },
+  "counts": {
+    "compounds_identified_by_gc_ms": 74,
+    "aroma_active": 25,
+    "records_in_this_file": 32,
+    "note": "The full list of all 74 GC-MS-identified compounds is NOT published in the paper or supplement — only the count (74) and the 25 aroma-active compounds (Table 1) plus 7 named large-peak non-aroma compounds (§2.1, Figure 2). This file therefore contains 32 records: 25 aroma-active + 7 non-aroma."
+  },
+  "compounds": [
+    {
+      "peak_no": 1,
+      "name": "Undetermined (MW 46)",
+      "pubchem_cid": null,
+      "cas": null,
+      "aroma_active": true,
+      "chemical_class": "unidentified",
+      "odor_description": "Rotten potato",
+      "lri_db5ms_calculated": 588,
+      "lri_dbwax_calculated": 938,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Unidentified compound, MW 46. Detected olfactometrically only at RL25. No PubChem mapping possible (no structure)."
+    },
+    {
+      "peak_no": 2,
+      "name": "2,3-Butanedione",
+      "pubchem_cid": 650,
+      "cas": "431-03-8",
+      "aroma_active": true,
+      "chemical_class": "ketone",
+      "odor_description": "Sweet burnt",
+      "lri_db5ms_calculated": 609,
+      "lri_dbwax_calculated": 976,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Sweet at lighter roasts, burnt note at RL25/RL55 per text. PCA groups it with RL25."
+    },
+    {
+      "peak_no": 3,
+      "name": "2,3-Pentanedione",
+      "pubchem_cid": 11747,
+      "cas": "600-14-6",
+      "aroma_active": true,
+      "chemical_class": "ketone",
+      "odor_description": "Sweet",
+      "lri_db5ms_calculated": 659,
+      "lri_dbwax_calculated": 1057,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Detected olfactometrically only at RL55. PCA groups it with RL55 (sweet)."
+    },
+    {
+      "peak_no": 4,
+      "name": "2,5-Dimethylfuran",
+      "pubchem_cid": 12266,
+      "cas": "625-86-5",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Roasted poultry",
+      "lri_db5ms_calculated": 675,
+      "lri_dbwax_calculated": 952,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        }
+      },
+      "notes": "Consistent odor intensity across all roast levels. PCA groups it with RL85/RL75."
+    },
+    {
+      "peak_no": 5,
+      "name": "4-Methylthiazole",
+      "pubchem_cid": 12748,
+      "cas": "693-95-8",
+      "aroma_active": true,
+      "chemical_class": "thiazole",
+      "odor_description": "Stinky (unpleasant smell)",
+      "lri_db5ms_calculated": 820,
+      "lri_dbwax_calculated": 1286,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Detected olfactometrically AND chromatographically solely at RL25. Concentration increases with roast level (only present at RL25)."
+    },
+    {
+      "peak_no": 6,
+      "name": "2-Methylpyridine",
+      "pubchem_cid": 7975,
+      "cas": "109-06-8",
+      "aroma_active": true,
+      "chemical_class": "pyridine",
+      "odor_description": "Sulfurous",
+      "lri_db5ms_calculated": 823,
+      "lri_dbwax_calculated": 1225,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Sulfurous odor; concentration increases with roast level. NOTE: paper's §2.1 class enumeration (8 furans, 7 pyrazines, 2 ketones, 1 thiazole, 1 ester, 1 hydrocarbon, 1 alcohol, 1 pyran, 1 pyrrole, 1 unidentified) sums to 24 named + 1 unidentified and assigns this pyridine to no class; classified here as pyridine."
+    },
+    {
+      "peak_no": 7,
+      "name": "2-Furanmethanol",
+      "pubchem_cid": 7361,
+      "cas": "98-00-0",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Unpleasant roasted notes",
+      "lri_db5ms_calculated": 858,
+      "lri_dbwax_calculated": 1667,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Synonym: furfuryl alcohol. Detected at all levels; highest odor intensity at RL75. PCA groups it with RL85/RL75."
+    },
+    {
+      "peak_no": 8,
+      "name": "1-(Acetyloxy)-2-propanone",
+      "pubchem_cid": 11593,
+      "cas": "592-20-1",
+      "aroma_active": true,
+      "chemical_class": "ester",
+      "odor_description": "Medicinal note",
+      "lri_db5ms_calculated": 870,
+      "lri_dbwax_calculated": 1465,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Concentration increases with roast level. Odor description differs from prior literature (buttery/sour per Flament)."
+    },
+    {
+      "peak_no": 9,
+      "name": "Furfuryl formate",
+      "pubchem_cid": 556916,
+      "cas": "13493-97-5",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Blackcurrant",
+      "lri_db5ms_calculated": 906,
+      "lri_dbwax_calculated": 1499,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        }
+      },
+      "notes": "Detected only at RL25 (chromatographically and olfactometrically). PCA groups it with RL25."
+    },
+    {
+      "peak_no": 10,
+      "name": "1-(2-Furanyl)ethanone",
+      "pubchem_cid": 14505,
+      "cas": "1192-62-7",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Blackcurrant",
+      "lri_db5ms_calculated": 908,
+      "lri_dbwax_calculated": 1512,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Synonym: 2-acetylfuran. Highest concentration at RL55 per text."
+    },
+    {
+      "peak_no": 11,
+      "name": "2,5-Dimethylpyrazine",
+      "pubchem_cid": 31252,
+      "cas": "123-32-0",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Roasted coffee",
+      "lri_db5ms_calculated": 913,
+      "lri_dbwax_calculated": 1328,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Roasted-coffee aroma; sensorily most intense at RL75. PCA groups it with RL85/RL75."
+    },
+    {
+      "peak_no": 12,
+      "name": "Ethenyl pyrazine",
+      "pubchem_cid": 77840,
+      "cas": "4177-16-6",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Toasted bread",
+      "lri_db5ms_calculated": 927,
+      "lri_dbwax_calculated": 1445,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        }
+      },
+      "notes": "Synonym: vinylpyrazine. Concentration decreases at RL25. PCA groups it with RL55."
+    },
+    {
+      "peak_no": 13,
+      "name": "2,4-Dihydroxy-2,5-dimethyl-3(2H)-furan-3-one",
+      "pubchem_cid": 538757,
+      "cas": "10230-62-3",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Strong blackcurrant",
+      "lri_db5ms_calculated": 983,
+      "lri_dbwax_calculated": 1562,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "First described in this study (no prior literature description). Highest concentration at RL55 per text. PubChem CID 538757 resolved by name lookup; verify structure before use in graph joins."
+    },
+    {
+      "peak_no": 14,
+      "name": "beta-Myrcene",
+      "pubchem_cid": 31253,
+      "cas": "123-35-3",
+      "aroma_active": true,
+      "chemical_class": "hydrocarbon",
+      "odor_description": "Blackcurrant",
+      "lri_db5ms_calculated": 993,
+      "lri_dbwax_calculated": 1161,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Paper prints 'β-myrcene'. Concentration increases with roast level. Odor differs from prior literature (balsamic/resinous per Flament)."
+    },
+    {
+      "peak_no": 15,
+      "name": "2-Ethyl-6-methylpyrazine",
+      "pubchem_cid": 26332,
+      "cas": "13925-03-6",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Roasted hazelnut",
+      "lri_db5ms_calculated": 1001,
+      "lri_dbwax_calculated": 1393,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Not olfactometrically detected at RL25. PCA groups it with RL55."
+    },
+    {
+      "peak_no": 16,
+      "name": "2-Ethyl-3-methylpyrazine",
+      "pubchem_cid": 27457,
+      "cas": "15707-23-0",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Roasted nutty",
+      "lri_db5ms_calculated": 1006,
+      "lri_dbwax_calculated": 1413,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Not olfactometrically detected at RL25. PCA groups it with RL85/RL75."
+    },
+    {
+      "peak_no": 17,
+      "name": "2-(n-Propyl)pyrazine",
+      "pubchem_cid": 87466,
+      "cas": "18138-03-9",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Rubber",
+      "lri_db5ms_calculated": 1015,
+      "lri_dbwax_calculated": 1427,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Detected only at RL55 and RL25; concentration increases with roast level."
+    },
+    {
+      "peak_no": 18,
+      "name": "2-Ethenyl-6-methylpyrazine",
+      "pubchem_cid": 518838,
+      "cas": "13925-09-2",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Hazelnut",
+      "lri_db5ms_calculated": 1028,
+      "lri_dbwax_calculated": 1489,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Higher odor intensity at RL55. PubChem CID 518838 resolved by name lookup; verify structure before use in graph joins."
+    },
+    {
+      "peak_no": 19,
+      "name": "2-Acetyl-5-methylfuran",
+      "pubchem_cid": 14514,
+      "cas": "1193-79-9",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Toasted",
+      "lri_db5ms_calculated": 1037,
+      "lri_dbwax_calculated": 1627,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        }
+      },
+      "notes": "Detected olfactometrically only at RL25; concentration increases at RL55 and RL25."
+    },
+    {
+      "peak_no": 20,
+      "name": "4-Hydroxy-2,5-dimethyl-3(2H)-furanone",
+      "pubchem_cid": 19309,
+      "cas": "3658-77-3",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Caramel-like",
+      "lri_db5ms_calculated": 1071,
+      "lri_dbwax_calculated": 2059,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Synonym: furaneol. Pleasant caramel odor, intensity 3 (high) at ALL four roast levels — the only compound at max intensity throughout. PCA groups it with RL55."
+    },
+    {
+      "peak_no": 21,
+      "name": "3-Ethyl-2,5-dimethylpyrazine",
+      "pubchem_cid": 25916,
+      "cas": "13360-65-1",
+      "aroma_active": true,
+      "chemical_class": "pyrazine",
+      "odor_description": "Hazelnut toast",
+      "lri_db5ms_calculated": 1092,
+      "lri_dbwax_calculated": 1455,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Detected olfactometrically only at RL75 and RL85. PCA groups it with RL85/RL75."
+    },
+    {
+      "peak_no": 22,
+      "name": "Linalool",
+      "pubchem_cid": 6549,
+      "cas": "78-70-6",
+      "aroma_active": true,
+      "chemical_class": "alcohol",
+      "odor_description": "Sweet",
+      "lri_db5ms_calculated": 1120,
+      "lri_dbwax_calculated": 1550,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Concentration increases with roast level."
+    },
+    {
+      "peak_no": 23,
+      "name": "Maltol",
+      "pubchem_cid": 8369,
+      "cas": "118-71-8",
+      "aroma_active": true,
+      "chemical_class": "pyran",
+      "odor_description": "Caramel (sweet)",
+      "lri_db5ms_calculated": 1112,
+      "lri_dbwax_calculated": 1996,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Pyranone. Concentration increases with roast level; PCA groups it with RL25."
+    },
+    {
+      "peak_no": 24,
+      "name": "1-Furfuryl-2-methylpyrrole",
+      "pubchem_cid": 54074970,
+      "cas": null,
+      "aroma_active": true,
+      "chemical_class": "pyrrole",
+      "odor_description": "Crushed plant",
+      "lri_db5ms_calculated": 1142,
+      "lri_dbwax_calculated": 1832,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 1
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "PubChem CID 54074970 found under synonym 'N-furfuryl-2-methylpyrrole'; NO CAS number listed in PubChem synonyms — cas left null. Equal odor intensity at RL85 and RL55."
+    },
+    {
+      "peak_no": 25,
+      "name": "2-Furfuryl-5-methylfuran",
+      "pubchem_cid": 595524,
+      "cas": "13678-51-8",
+      "aroma_active": true,
+      "chemical_class": "furan",
+      "odor_description": "Green plant leaves",
+      "lri_db5ms_calculated": 1159,
+      "lri_dbwax_calculated": 1687,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 2
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": 3
+        }
+      },
+      "notes": "Intense green-leaf odor; higher intensity at RL25. PubChem CID 595524 resolved by name lookup; verify structure before use in graph joins."
+    },
+    {
+      "peak_no": null,
+      "name": "Acetic acid",
+      "pubchem_cid": 176,
+      "cas": "64-19-7",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak A: large GC-FID peak area but no aroma detected in GC-O. Prior literature: acrid, sour, unpleasant."
+    },
+    {
+      "peak_no": null,
+      "name": "1-Hydroxy-2-propanone (label B — printed text ambiguous)",
+      "pubchem_cid": null,
+      "cas": null,
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak B. Printed as '1-(acetyloxy)-2-propanone, 1-hydroxy (B)' — ambiguous whether B is 1-hydroxy-2-propanone (hydroxyacetone) or a related acetoxy/hydroxy propanone; identity NOT asserted, CID/CAS left null. Prior literature (per paper): slightly caramelized acrid and sweet odor."
+    },
+    {
+      "peak_no": null,
+      "name": "Pyridine",
+      "pubchem_cid": 1049,
+      "cas": "110-86-1",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak C: large GC-FID peak area but no aroma detected in GC-O. Prior literature: unpleasant odors."
+    },
+    {
+      "peak_no": null,
+      "name": "2-Methyl-3(2H)-furanone",
+      "pubchem_cid": 6429310,
+      "cas": "41763-99-9",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak D: large GC-FID peak area but no aroma detected in GC-O. No established aroma in coffee per paper. PubChem CID resolved by name lookup; verify structure before use."
+    },
+    {
+      "peak_no": null,
+      "name": "3-Furaldehyde",
+      "pubchem_cid": 10351,
+      "cas": "498-60-2",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak E: large GC-FID peak area but no aroma detected in GC-O. Synonym: furan-3-carbaldehyde. Prior literature: sweet roasted, sweet-spicy, slightly caramelized."
+    },
+    {
+      "peak_no": null,
+      "name": "5-Methyl-2-furancarboxaldehyde",
+      "pubchem_cid": 12097,
+      "cas": "620-02-0",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak F: large GC-FID peak area but no aroma detected in GC-O. Synonym: 5-methylfurfural. Prior literature: aroma decreases with increasing roasting temperature/time."
+    },
+    {
+      "peak_no": null,
+      "name": "2-Furanmethanol acetate",
+      "pubchem_cid": 12170,
+      "cas": "623-17-6",
+      "aroma_active": false,
+      "chemical_class": null,
+      "odor_description": null,
+      "lri_db5ms_calculated": null,
+      "lri_dbwax_calculated": null,
+      "levels": {
+        "RL85": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL75": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL55": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        },
+        "RL25": {
+          "value": null,
+          "unit": null,
+          "odor_intensity": null
+        }
+      },
+      "notes": "Figure 2 peak G: large GC-FID peak area but no aroma detected in GC-O. Synonym: furfuryl acetate. Prior literature: soft, ethereal-floral odor."
+    }
+  ]
+}
