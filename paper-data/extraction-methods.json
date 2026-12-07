@@ -1,0 +1,2082 @@
+{
+  "frame": "cup",
+  "frame_note": "All records are CUP frame: chemistry of the brewed beverage / cup headspace, not bean composition. Every record carries frame='cup'.",
+  "retrieval_date": "2026-12-06",
+  "sources": [
+    {
+      "paper": "Lapcikova et al., Foods 2023, 12(22):4125",
+      "citation": "Lapcikova B, Lapcik L, Bartak P, Valenta T, Dokladalova K. Effect of Extraction Methods on Aroma Profile, Antioxidant Activity and Sensory Acceptability of Specialty Coffee Brews. Foods. 2023;12(22):4125.",
+      "doi": "10.3390/foods12224125",
+      "pmcid": "PMC10669957",
+      "license": "CC BY 4.0 (open access, MDPI)",
+      "access_status": "full text",
+      "access_note": "Full text read via PMC. Per-compound numeric peak areas live only in Supplementary Spreadsheet S2 (zip) and in graphical Figures 3A-D; the main text names marker compounds and ranks methods qualitatively. Those per-compound values are therefore null here, not estimated from figures.",
+      "retrieval_date": "2026-12-06"
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "citation": "Angeloni G, Guerrini L, Masella P, Bellumori M, Daluiso S, Parenti A, Innocenti M. What kind of coffee do you drink? An investigation on effects of eight different extraction methods. Food Research International. 2019;116:1327-1335.",
+      "doi": "10.1016/j.foodres.2018.10.022",
+      "license": "Elsevier, all rights reserved; accepted manuscript openly deposited in the University of Florence institutional repository (FLORE) under its open-access deposit policy",
+      "access_status": "full text (accepted manuscript via FLORE repository)",
+      "access_note": "Publisher version is paywalled (ScienceDirect abstract only). Full text obtained from the author's accepted manuscript deposited at FLORE (hdl.handle.net/2158/1142622). Tables 2, 3, 4 and 5 and the results text were read in full; nothing was taken from the abstract alone. No sensory analysis exists in this paper.",
+      "retrieval_date": "2026-12-06"
+    }
+  ],
+  "records": [
+    {
+      "paper": "Lapcikova et al., Foods 2023, 12(22):4125",
+      "method": "cold brew (CB)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "furfural",
+          "pubchem_cid": 7362,
+          "value": null,
+          "unit": null,
+          "note": "Highest summed furan response in espresso; cold brew second-highest (low-temperature losses minimised)"
+        },
+        {
+          "name": "furfuryl alcohol",
+          "pubchem_cid": 7361,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant alcohol compounds across brews"
+        },
+        {
+          "name": "2-acetylfuran",
+          "pubchem_cid": 14505,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "5-methyl-2-furfural",
+          "pubchem_cid": 12097,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "furfuryl acetate",
+          "pubchem_cid": 12170,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "difurfuryl ether",
+          "pubchem_cid": 263034,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "guaiacol",
+          "pubchem_cid": 460,
+          "value": null,
+          "unit": null,
+          "note": "2-methoxyphenol; predominant phenol; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-ethylguaiacol",
+          "pubchem_cid": 62465,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-vinylguaiacol",
+          "pubchem_cid": 332,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "pyrazine",
+          "pubchem_cid": 9261,
+          "value": null,
+          "unit": null,
+          "note": "Low-MW, volatile; well extracted by both ES and CB but volatilisation losses possible over long cold extraction"
+        },
+        {
+          "name": "2-methylpyrazine",
+          "pubchem_cid": 7976,
+          "value": null,
+          "unit": null,
+          "note": "Methylpyrazine; among the most abundant volatiles overall; low-MW behaviour as pyrazine"
+        },
+        {
+          "name": "2,6-dimethylpyrazine",
+          "pubchem_cid": 7938,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2,5-dimethylpyrazine",
+          "pubchem_cid": 31252,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "2-ethyl-5-methylpyrazine",
+          "pubchem_cid": 25915,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2-ethyl-6-methylpyrazine",
+          "pubchem_cid": 26332,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "3-ethyl-2,5-dimethylpyrazine",
+          "pubchem_cid": 25916,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "linalool oxide",
+          "pubchem_cid": 22310,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew for all three markers"
+        },
+        {
+          "name": "linalool",
+          "pubchem_cid": 6549,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "geraniol",
+          "pubchem_cid": 637566,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "1-methyl-1H-pyrrole-2-carboxaldehyde",
+          "pubchem_cid": 14504,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "acetic acid",
+          "pubchem_cid": 176,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "isovaleric acid",
+          "pubchem_cid": 10430,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": "96.3-120.4",
+          "unit": "mg/100 mL",
+          "note": "Range across the five coffee origins in this paper; HPLC"
+        },
+        {
+          "name": "chlorogenic acid (single-compound HPLC, 5-CQA standard)",
+          "pubchem_cid": 1794427,
+          "value": "19.4-27.2",
+          "unit": "mg/100 mL",
+          "note": "Single chlorogenic-acid standard only; NOT a summed 15-compound total as in Angeloni et al."
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "value_range_mg_per_100mL": "19.4-27.2",
+        "note": "Single-compound HPLC value (chlorogenic acid standard); range across five origins. Not comparable to Angeloni 15-CGA summed totals."
+      },
+      "caffeine_mg_per_100mL_range": "96.3-120.4",
+      "total_polyphenols_mg_GAE_per_g_range": "36.89-60.06",
+      "antioxidant_activity_note": "TEAC 72.5-80.6 umol/100 mL across origins; lowest antioxidant activity of the four methods despite highest TPC.",
+      "tds": null,
+      "ph": null,
+      "sensory_notes": "Most preferred overall. Colombia (C) cold brew was the only 'outstanding' sample (total 91.86 +/- 1.82) and the single most preferred sample in the study, with highest average ratings for acidity, uniformity, sweetness and overall (combined 9.48 +/- 0.15). ES and CB classed as the more desirable methods; CB rated preferred for sensory characteristics and flavour in the abstract."
+    },
+    {
+      "paper": "Lapcikova et al., Foods 2023, 12(22):4125",
+      "method": "espresso (ES)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "furfural",
+          "pubchem_cid": 7362,
+          "value": null,
+          "unit": null,
+          "note": "Highest summed furan response in espresso; cold brew second-highest (low-temperature losses minimised)"
+        },
+        {
+          "name": "furfuryl alcohol",
+          "pubchem_cid": 7361,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant alcohol compounds across brews"
+        },
+        {
+          "name": "2-acetylfuran",
+          "pubchem_cid": 14505,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "5-methyl-2-furfural",
+          "pubchem_cid": 12097,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "furfuryl acetate",
+          "pubchem_cid": 12170,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "difurfuryl ether",
+          "pubchem_cid": 263034,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "guaiacol",
+          "pubchem_cid": 460,
+          "value": null,
+          "unit": null,
+          "note": "2-methoxyphenol; predominant phenol; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-ethylguaiacol",
+          "pubchem_cid": 62465,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-vinylguaiacol",
+          "pubchem_cid": 332,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "pyrazine",
+          "pubchem_cid": 9261,
+          "value": null,
+          "unit": null,
+          "note": "Low-MW, volatile; well extracted by both ES and CB but volatilisation losses possible over long cold extraction"
+        },
+        {
+          "name": "2-methylpyrazine",
+          "pubchem_cid": 7976,
+          "value": null,
+          "unit": null,
+          "note": "Methylpyrazine; among the most abundant volatiles overall; low-MW behaviour as pyrazine"
+        },
+        {
+          "name": "2,6-dimethylpyrazine",
+          "pubchem_cid": 7938,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2,5-dimethylpyrazine",
+          "pubchem_cid": 31252,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "2-ethyl-5-methylpyrazine",
+          "pubchem_cid": 25915,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2-ethyl-6-methylpyrazine",
+          "pubchem_cid": 26332,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "3-ethyl-2,5-dimethylpyrazine",
+          "pubchem_cid": 25916,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "linalool oxide",
+          "pubchem_cid": 22310,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew for all three markers"
+        },
+        {
+          "name": "linalool",
+          "pubchem_cid": 6549,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "geraniol",
+          "pubchem_cid": 637566,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "1-methyl-1H-pyrrole-2-carboxaldehyde",
+          "pubchem_cid": 14504,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "acetic acid",
+          "pubchem_cid": 176,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "isovaleric acid",
+          "pubchem_cid": 10430,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": "47.3-53.5",
+          "unit": "mg/100 mL",
+          "note": "Range across the five coffee origins in this paper; HPLC"
+        },
+        {
+          "name": "chlorogenic acid (single-compound HPLC, 5-CQA standard)",
+          "pubchem_cid": 1794427,
+          "value": "8.12-11.13",
+          "unit": "mg/100 mL",
+          "note": "Single chlorogenic-acid standard only; NOT a summed 15-compound total as in Angeloni et al."
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "value_range_mg_per_100mL": "8.12-11.13",
+        "note": "Single-compound HPLC value (chlorogenic acid standard); range across five origins. Not comparable to Angeloni 15-CGA summed totals."
+      },
+      "caffeine_mg_per_100mL_range": "47.3-53.5",
+      "total_polyphenols_mg_GAE_per_g_range": "15.21-44.41",
+      "antioxidant_activity_note": "Highest antioxidant activity: Colombia omni-roast ES 86.31 +/- 0.70 umol/100 mL; Kenya ES lowest among espressos at 70.2 +/- 0.6 umol/100 mL.",
+      "tds": null,
+      "ph": null,
+      "sensory_notes": "Highest levels of most volatiles (Ethiopia Yirgacheffe medium-dark ES highest overall). Colombia ES aroma rated the most desirable single sensory attribute in the study (9.73 +/- 0.10). C ES/FR rated 'excellent'; ED ES was the only ED sample to reach specialty quality. Dark-medium roasts (CR, EY, ED) scored higher on sweetness than light/omni roasts (C, K)."
+    },
+    {
+      "paper": "Lapcikova et al., Foods 2023, 12(22):4125",
+      "method": "French press (FR)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "furfural",
+          "pubchem_cid": 7362,
+          "value": null,
+          "unit": null,
+          "note": "Highest summed furan response in espresso; cold brew second-highest (low-temperature losses minimised)"
+        },
+        {
+          "name": "furfuryl alcohol",
+          "pubchem_cid": 7361,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant alcohol compounds across brews"
+        },
+        {
+          "name": "2-acetylfuran",
+          "pubchem_cid": 14505,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "5-methyl-2-furfural",
+          "pubchem_cid": 12097,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "furfuryl acetate",
+          "pubchem_cid": 12170,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "difurfuryl ether",
+          "pubchem_cid": 263034,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "guaiacol",
+          "pubchem_cid": 460,
+          "value": null,
+          "unit": null,
+          "note": "2-methoxyphenol; predominant phenol; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-ethylguaiacol",
+          "pubchem_cid": 62465,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-vinylguaiacol",
+          "pubchem_cid": 332,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "pyrazine",
+          "pubchem_cid": 9261,
+          "value": null,
+          "unit": null,
+          "note": "Low-MW, volatile; well extracted by both ES and CB but volatilisation losses possible over long cold extraction"
+        },
+        {
+          "name": "2-methylpyrazine",
+          "pubchem_cid": 7976,
+          "value": null,
+          "unit": null,
+          "note": "Methylpyrazine; among the most abundant volatiles overall; low-MW behaviour as pyrazine"
+        },
+        {
+          "name": "2,6-dimethylpyrazine",
+          "pubchem_cid": 7938,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2,5-dimethylpyrazine",
+          "pubchem_cid": 31252,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "2-ethyl-5-methylpyrazine",
+          "pubchem_cid": 25915,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2-ethyl-6-methylpyrazine",
+          "pubchem_cid": 26332,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "3-ethyl-2,5-dimethylpyrazine",
+          "pubchem_cid": 25916,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "linalool oxide",
+          "pubchem_cid": 22310,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew for all three markers"
+        },
+        {
+          "name": "linalool",
+          "pubchem_cid": 6549,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "geraniol",
+          "pubchem_cid": 637566,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "1-methyl-1H-pyrrole-2-carboxaldehyde",
+          "pubchem_cid": 14504,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "acetic acid",
+          "pubchem_cid": 176,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "isovaleric acid",
+          "pubchem_cid": 10430,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": "55.4-77.0",
+          "unit": "mg/100 mL",
+          "note": "Range across the five coffee origins in this paper; HPLC"
+        },
+        {
+          "name": "chlorogenic acid (single-compound HPLC, 5-CQA standard)",
+          "pubchem_cid": 1794427,
+          "value": "10.91-16.3",
+          "unit": "mg/100 mL",
+          "note": "Single chlorogenic-acid standard only; NOT a summed 15-compound total as in Angeloni et al."
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "value_range_mg_per_100mL": "10.91-16.3",
+        "note": "Single-compound HPLC value (chlorogenic acid standard); range across five origins. Not comparable to Angeloni 15-CGA summed totals."
+      },
+      "caffeine_mg_per_100mL_range": "55.4-77.0",
+      "total_polyphenols_mg_GAE_per_g_range": "26.81-37.89",
+      "antioxidant_activity_note": "TEAC similar to aeropress for light/medium roasts; Colombia FR 82.4 +/- 0.4 umol/100 mL.",
+      "tds": null,
+      "ph": null,
+      "sensory_notes": "Least effective volatile extraction (overall ranking ES > CB > AE > FR). Below specialty quality for ED French press and CR French press (CR FR 76.82 +/- 1.64, among the two lowest scores). Exception: for Colombia coffee, FR was second-highest for methoxyphenols after espresso. For ED and CR origins, FR (and AE) were rated more favourably than CB/ES."
+    },
+    {
+      "paper": "Lapcikova et al., Foods 2023, 12(22):4125",
+      "method": "aeropress (AE)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "furfural",
+          "pubchem_cid": 7362,
+          "value": null,
+          "unit": null,
+          "note": "Highest summed furan response in espresso; cold brew second-highest (low-temperature losses minimised)"
+        },
+        {
+          "name": "furfuryl alcohol",
+          "pubchem_cid": 7361,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant alcohol compounds across brews"
+        },
+        {
+          "name": "2-acetylfuran",
+          "pubchem_cid": 14505,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "5-methyl-2-furfural",
+          "pubchem_cid": 12097,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "furfuryl acetate",
+          "pubchem_cid": 12170,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "difurfuryl ether",
+          "pubchem_cid": 263034,
+          "value": null,
+          "unit": null,
+          "note": "Furan marker group member"
+        },
+        {
+          "name": "guaiacol",
+          "pubchem_cid": 460,
+          "value": null,
+          "unit": null,
+          "note": "2-methoxyphenol; predominant phenol; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-ethylguaiacol",
+          "pubchem_cid": 62465,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "4-vinylguaiacol",
+          "pubchem_cid": 332,
+          "value": null,
+          "unit": null,
+          "note": "Methoxyphenol marker; highest in espresso, then cold brew"
+        },
+        {
+          "name": "pyrazine",
+          "pubchem_cid": 9261,
+          "value": null,
+          "unit": null,
+          "note": "Low-MW, volatile; well extracted by both ES and CB but volatilisation losses possible over long cold extraction"
+        },
+        {
+          "name": "2-methylpyrazine",
+          "pubchem_cid": 7976,
+          "value": null,
+          "unit": null,
+          "note": "Methylpyrazine; among the most abundant volatiles overall; low-MW behaviour as pyrazine"
+        },
+        {
+          "name": "2,6-dimethylpyrazine",
+          "pubchem_cid": 7938,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2,5-dimethylpyrazine",
+          "pubchem_cid": 31252,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "2-ethyl-5-methylpyrazine",
+          "pubchem_cid": 25915,
+          "value": null,
+          "unit": null,
+          "note": "Pyrazine marker group member"
+        },
+        {
+          "name": "2-ethyl-6-methylpyrazine",
+          "pubchem_cid": 26332,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "3-ethyl-2,5-dimethylpyrazine",
+          "pubchem_cid": 25916,
+          "value": null,
+          "unit": null,
+          "note": "Higher-MW, less volatile; higher peaks after long cold-brew extraction"
+        },
+        {
+          "name": "linalool oxide",
+          "pubchem_cid": 22310,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew for all three markers"
+        },
+        {
+          "name": "linalool",
+          "pubchem_cid": 6549,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "geraniol",
+          "pubchem_cid": 637566,
+          "value": null,
+          "unit": null,
+          "note": "Terpene marker; summed terpene response highest in cold brew"
+        },
+        {
+          "name": "1-methyl-1H-pyrrole-2-carboxaldehyde",
+          "pubchem_cid": 14504,
+          "value": null,
+          "unit": null,
+          "note": "Among the most abundant volatiles overall"
+        },
+        {
+          "name": "acetic acid",
+          "pubchem_cid": 176,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "isovaleric acid",
+          "pubchem_cid": 10430,
+          "value": null,
+          "unit": null,
+          "note": "Organic acid detected in brews; no per-method value in main text"
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": "49.8-62.9",
+          "unit": "mg/100 mL",
+          "note": "Range across the five coffee origins in this paper; HPLC"
+        },
+        {
+          "name": "chlorogenic acid (single-compound HPLC, 5-CQA standard)",
+          "pubchem_cid": 1794427,
+          "value": "10.21-12.70",
+          "unit": "mg/100 mL",
+          "note": "Single chlorogenic-acid standard only; NOT a summed 15-compound total as in Angeloni et al."
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "value_range_mg_per_100mL": "10.21-12.70",
+        "note": "Single-compound HPLC value (chlorogenic acid standard); range across five origins. Not comparable to Angeloni 15-CGA summed totals."
+      },
+      "caffeine_mg_per_100mL_range": "49.8-62.9",
+      "total_polyphenols_mg_GAE_per_g_range": "24.74-35.97",
+      "antioxidant_activity_note": "TEAC similar to French press for light/medium roasts; Colombia AE 83.7 +/- 0.5 umol/100 mL.",
+      "tds": null,
+      "ph": null,
+      "sensory_notes": "Volatile extraction above French press but below ES/CB. Below specialty quality for ED aeropress and K aeropress (K AE 76.00 +/- 2.22, the lowest score in the study). C aeropress rated only 'very good' while other C brews were excellent/outstanding; C was the exception where omni-roast was NOT the preferred aroma (aeropress excluded)."
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "espresso - Caffe Firenze (ECF)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.07,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.12
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.6,
+          "sd": 0.06,
+          "unit": "mg/mL",
+          "per_cup_mg": 17.97
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.08,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.52
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.08,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.27
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 1.56,
+          "sd": 0.17,
+          "unit": "mg/mL",
+          "per_cup_mg": 46.92
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.85,
+          "sd": 0.11,
+          "unit": "mg/mL",
+          "per_cup_mg": 25.54
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.09,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.7
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.22,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.73
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.12
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.11,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.41
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.21,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.28
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.19,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.73
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.1,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.06
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.08,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.41
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.15,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.41
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 1.43,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 42.78
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 4.43,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 133.19,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 30 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 1.43,
+      "caffeine_mg_per_cup": 42.78,
+      "tds": {
+        "value": 3.32,
+        "sd": 0.4,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.16,
+        "sd": 0.1,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 13.46,
+        "sd": 1.56,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.02,
+      "viscosity_mN_s_per_m2": 115.15,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "espresso - specialty (ECS)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.2,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.67
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 1.86,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 33.52
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.23,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.2
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.17,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.0
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 4.8,
+          "sd": 0.3,
+          "unit": "mg/mL",
+          "per_cup_mg": 86.03
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 2.5,
+          "sd": 0.3,
+          "unit": "mg/mL",
+          "per_cup_mg": 45.73
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.27,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.81
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.71,
+          "sd": 0.08,
+          "unit": "mg/mL",
+          "per_cup_mg": 12.73
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.12,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.09
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.31,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.63
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.61,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 10.99
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.52,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 9.34
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.28,
+          "sd": 0.08,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.05
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.21,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.79
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.41,
+          "sd": 0.11,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.45
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 4.2,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 75.51
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 13.2,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 238.03,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 18 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 4.2,
+      "caffeine_mg_per_cup": 75.51,
+      "tds": {
+        "value": 8.44,
+        "sd": 0.38,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.3,
+        "sd": 0.25,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 17.54,
+        "sd": 0.86,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.01,
+      "viscosity_mN_s_per_m2": 151.59,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "espresso - classic (EC)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.18,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.46
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 1.8,
+          "sd": 0.3,
+          "unit": "mg/mL",
+          "per_cup_mg": 54.02
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.24,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.08
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.17,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.05
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 4.46,
+          "sd": 0.1,
+          "unit": "mg/mL",
+          "per_cup_mg": 133.86
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 2.59,
+          "sd": 0.14,
+          "unit": "mg/mL",
+          "per_cup_mg": 77.76
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.23,
+          "sd": 0.05,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.98
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.5,
+          "sd": 0.2,
+          "unit": "mg/mL",
+          "per_cup_mg": 15.14
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.17,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.99
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.31,
+          "sd": 0.06,
+          "unit": "mg/mL",
+          "per_cup_mg": 9.39
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.43,
+          "sd": 0.19,
+          "unit": "mg/mL",
+          "per_cup_mg": 13.03
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.41,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 12.33
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.33,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 9.95
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.26,
+          "sd": 0.11,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.83
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.38,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 10.53
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 4.1,
+          "sd": 0.16,
+          "unit": "mg/mL",
+          "per_cup_mg": 122.4
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 12.46,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 373.4,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 30 mL.",
+        "extraction_efficiency_mg_per_g": 52.09,
+        "extraction_efficiency_note": "Only the classic-espresso total (52.09 +/- 4.81 mg/g) is stated in the text; other methods' totals not printed, left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 4.1,
+      "caffeine_mg_per_cup": 122.4,
+      "tds": {
+        "value": 5.2,
+        "sd": 0.35,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.17,
+        "sd": 0.07,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 22.59,
+        "sd": 1.51,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.04,
+      "viscosity_mN_s_per_m2": 123.13,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "V60 pour-over",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.05
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.31,
+          "sd": 0.05,
+          "unit": "mg/mL",
+          "per_cup_mg": 37.5
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.78
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.24
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 0.8,
+          "sd": 0.08,
+          "unit": "mg/mL",
+          "per_cup_mg": 96.04
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.44,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 52.66
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.04
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.09,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 11.02
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.01,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 0.81
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.42
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.09,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 11.3
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.08,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 9.01
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.92
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.77
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.05,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.17
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 0.74,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 89.04
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 2.08,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 248.73,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 120 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 0.74,
+      "caffeine_mg_per_cup": 89.04,
+      "tds": {
+        "value": 1.55,
+        "sd": 0.04,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.15,
+        "sd": 0.12,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 22.14,
+        "sd": 0.65,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.07,
+      "viscosity_mN_s_per_m2": 99.76,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "cold brew (cold drip)",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.28
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.5,
+          "sd": 0.06,
+          "unit": "mg/mL",
+          "per_cup_mg": 61.2
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.06,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.68
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.17
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 1.39,
+          "sd": 0.15,
+          "unit": "mg/mL",
+          "per_cup_mg": 167.29
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.76,
+          "sd": 0.08,
+          "unit": "mg/mL",
+          "per_cup_mg": 90.96
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.06,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.61
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.18,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 21.77
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.44
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.07,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 8.48
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.16,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 18.78
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.12,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 14.91
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.06,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.01
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.44
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.09,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 10.22
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 1.25,
+          "sd": 0.12,
+          "unit": "mg/mL",
+          "per_cup_mg": 149.52
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 3.6,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 433.24,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 120 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 1.25,
+      "caffeine_mg_per_cup": 149.52,
+      "tds": {
+        "value": 1.54,
+        "sd": 0.06,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.12,
+        "sd": 0.1,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 20.89,
+        "sd": 0.82,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.05,
+      "viscosity_mN_s_per_m2": 100.83,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "AeroPress",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.64
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.27,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 32.42
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.8
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.05
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 0.72,
+          "sd": 0.11,
+          "unit": "mg/mL",
+          "per_cup_mg": 86.08
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.31,
+          "sd": 0.16,
+          "unit": "mg/mL",
+          "per_cup_mg": 37.71
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 4.91
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.09,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 10.93
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.8
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.21
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.11,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 12.59
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.07,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 8.3
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.34
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.97
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.07,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 8.88
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 0.78,
+          "sd": 0.09,
+          "unit": "mg/mL",
+          "per_cup_mg": 93.36
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 1.91,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 230.63,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 120 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 0.78,
+      "caffeine_mg_per_cup": 93.36,
+      "tds": {
+        "value": 1.52,
+        "sd": 0.06,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.16,
+        "sd": 0.11,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 20.56,
+        "sd": 0.67,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.06,
+      "viscosity_mN_s_per_m2": 101.74,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "French press",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.28
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.21,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 24.96
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.69
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.08
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 0.53,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 63.81
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.31,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 36.78
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.54
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.07,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 8.24
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.01,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 0.79
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.03,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.18
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.07,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 7.83
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.35
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.68
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.02,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.9
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.03,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.92
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 0.52,
+          "sd": 0.06,
+          "unit": "mg/mL",
+          "per_cup_mg": 62.16
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 1.43,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 170.03,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 120 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 0.52,
+      "caffeine_mg_per_cup": 62.16,
+      "tds": {
+        "value": 1.35,
+        "sd": 0.03,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.16,
+        "sd": 0.13,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 18.61,
+        "sd": 1.2,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.07,
+      "viscosity_mN_s_per_m2": 98.25,
+      "sensory_notes": null
+    },
+    {
+      "paper": "Angeloni et al., Food Research International 2019, 116:1327-1335",
+      "method": "Moka pot",
+      "frame": "cup",
+      "compounds": [
+        {
+          "name": "caffeoylquinic acid (CQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.69
+        },
+        {
+          "name": "3-O-caffeoylquinic acid (3-CQA, neochlorogenic acid)",
+          "pubchem_cid": null,
+          "value": 0.45,
+          "sd": 0.07,
+          "unit": "mg/mL",
+          "per_cup_mg": 18.12
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.05
+        },
+        {
+          "name": "caffeoyl epi-quinic acid (CeQA, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.73
+        },
+        {
+          "name": "5-O-caffeoylquinic acid (5-CQA, chlorogenic acid)",
+          "pubchem_cid": 1794427,
+          "value": 1.22,
+          "sd": 0.18,
+          "unit": "mg/mL",
+          "per_cup_mg": 48.63
+        },
+        {
+          "name": "4-O-caffeoylquinic acid (4-CQA, cryptochlorogenic acid)",
+          "pubchem_cid": 9798666,
+          "value": 0.5,
+          "sd": 0.2,
+          "unit": "mg/mL",
+          "per_cup_mg": 19.78
+        },
+        {
+          "name": "5-O-p-coumaroylquinic acid (5-pCoQA)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.8
+        },
+        {
+          "name": "5-O-feruloylquinic acid (5-FQA)",
+          "pubchem_cid": null,
+          "value": 0.15,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.85
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain)",
+          "pubchem_cid": null,
+          "value": 0.01,
+          "sd": 0.0,
+          "unit": "mg/mL",
+          "per_cup_mg": 0.57
+        },
+        {
+          "name": "4-O-caffeoylquinic lactone (4-CQL)",
+          "pubchem_cid": null,
+          "value": 0.06,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.49
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, second isomer)",
+          "pubchem_cid": null,
+          "value": 0.16,
+          "sd": 0.03,
+          "unit": "mg/mL",
+          "per_cup_mg": 6.53
+        },
+        {
+          "name": "caffeoylquinic lactone (CQL, acylation position uncertain, third isomer)",
+          "pubchem_cid": null,
+          "value": 0.13,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 5.26
+        },
+        {
+          "name": "1,4-dicaffeoylquinic acid (1,4-diCQA)",
+          "pubchem_cid": null,
+          "value": 0.05,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 2.15
+        },
+        {
+          "name": "3,5-dicaffeoylquinic acid (3,5-diCQA, isochlorogenic acid A)",
+          "pubchem_cid": 6474310,
+          "value": 0.04,
+          "sd": 0.01,
+          "unit": "mg/mL",
+          "per_cup_mg": 1.56
+        },
+        {
+          "name": "4,5-dicaffeoylquinic acid (4,5-diCQA, isochlorogenic acid C)",
+          "pubchem_cid": 5281780,
+          "value": 0.09,
+          "sd": 0.02,
+          "unit": "mg/mL",
+          "per_cup_mg": 3.68
+        },
+        {
+          "name": "caffeine",
+          "pubchem_cid": 2519,
+          "value": 1.28,
+          "sd": 0.04,
+          "unit": "mg/mL",
+          "per_cup_mg": 51.14
+        }
+      ],
+      "chlorogenic_acids_total": {
+        "concentration_mg_per_mL": 3.04,
+        "concentration_note": "Sum of the 15 CGA rows in Table 3, computed from published values; paper does not print a per-method total concentration.",
+        "per_cup_mg": 121.89,
+        "per_cup_note": "Sum of the 15 CGA rows in Table 5, computed from published values; matches the paper's stated Cold Brew total of 433.25 +/- 52.50 mg/cup (computed 433.24, rounding). Typical cup volume used: 40 mL.",
+        "extraction_efficiency_mg_per_g": null,
+        "extraction_efficiency_note": "Total not printed in the paper; left null rather than summed from Table 4."
+      },
+      "caffeine_mg_per_mL": 1.28,
+      "caffeine_mg_per_cup": 51.14,
+      "tds": {
+        "value": 3.4,
+        "sd": 0.15,
+        "unit": "%"
+      },
+      "ph": {
+        "value": 5.1,
+        "sd": 0.24,
+        "unit": "pH"
+      },
+      "extraction_percent": {
+        "value": 28.6,
+        "sd": 1.03,
+        "unit": "%"
+      },
+      "density_g_per_mL": 1.06,
+      "viscosity_mN_s_per_m2": 111.61,
+      "sensory_notes": null
+    }
+  ],
+  "gaps_and_caveats": [
+    "Foods 2023: no TDS or pH measured; tds/ph null for all four methods.",
+    "Foods 2023: caffeine and chlorogenic-acid values are ranges across five coffee origins, not single per-method values; the paper reports no per-origin table in the main text (data in Supplementary Spreadsheet S1).",
+    "Foods 2023: 98 volatiles identified in total (25 furans/furfurals, 19 pyrazines, 5 pyrroles, 2 pyridines, 3 phenols, 13 aldehydes, 17 ketones, 2 acids, 16 esters, 5 sulfur compounds, 10 terpenes); only the 19 named marker compounds plus the most-abundant compounds and two acids are listed per record. Full 98-compound list with peak areas is in Supplementary Spreadsheet S2, not extracted.",
+    "Angeloni 2019: Table 1 extraction % (e.g. Cold Brew 23.3 +/- 0.9%) differs slightly from Table 2 (Cold Brew 20.89 +/- 0.82%); Table 2 values used, discrepancy flagged.",
+    "Angeloni 2019: total-CGA concentration and per-cup totals are computed sums of the 15 published Table 3 / Table 5 rows, labelled as computed; the paper prints only the Cold Brew per-cup total (433.25 +/- 52.50 mg/cup) and the EC extraction-efficiency total (52.09 +/- 4.81 mg/g) in text.",
+    "Angeloni 2019: PubChem CIDs left null for 3-CQA, 5-FQA, 5-pCoQA, CeQA isomers, unspecified CQA/CQL isomers and 1,4-diCQA because PubChem name lookup returned a different isomer's record; CIDs given only where the returned record matched the named compound.",
+    "Angeloni 2019: no sensory data; sensory_notes null for all eight methods.",
+    "The two papers' chlorogenic-acid numbers are NOT comparable: Foods 2023 reports a single-compound HPLC value (mg/100 mL, range across origins); Angeloni reports summed 15-compound totals (mg/mL, mg/g, mg/cup) for one Ethiopian coffee."
+  ]
+}
