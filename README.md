@@ -25,9 +25,28 @@ See `coffee-project-scope-2026-12-06.md` for the full scope.
 
 ## Status
 
-Scoping complete (2026-12-06). Build not yet started — the scope doc is the
-approved design; the engine, roast ladder, extraction ladder, and
-Arabica-vs-Robusta tests are next.
+**Matrix built (2026-12-06)** — see `coffee-matrix-build-2026-12-06.md`.
+Regression gate PASS (Coffee 269 / ∩Tea 132 / ∩Cocoa 125, re-verified by DB query).
+48 cells: 24 derived (Arabica, bean-frame roast + cup-frame extraction joined),
+24 gap (all Robusta cells — no Robusta roast/extraction data sourced).
+First tests: roast ladder (medium RL55 is the pleasant peak; dark RL25 adds the
+penalty box), extraction ladder (espresso ~8–9× more concentrated per mL than
+French press; cold brew carries most CGA per cup, 433 mg), species contrast
+(14 Arabica / 10 Robusta markers; direction reverses green → roasted),
+mocha pairing (Coffee ∩ Cocoa 125, verified).
+
+## Rebuild
+
+`coffee.sqlite` is NOT in this repo (binary; regenerable). Rebuild it with:
+
+```
+python3 build_matrix.py
+```
+
+It reads the native FlavorDB from the Flavor Lab repo
+(`flavor-lab/system/data/flavordb.sqlite`, after `uv run flavor-system ingest`)
+plus `paper-data/*.json` in this repo, and regenerates `coffee.sqlite`,
+`coffee_matrix.json`, and the build report.
 
 ## Related
 
