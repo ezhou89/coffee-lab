@@ -3,6 +3,24 @@
 Separate mirror project of the Flavor Lab: coffee deserves its own graph, not
 a corner of the food graph. Dimensions are **bean × roast × extraction**.
 
+**Building in public:** this repo is public by choice (December 2026) — the
+work is developed in the open. Data is research-first (papers cited;
+FlavorDB CC BY-NC-SA 3.0); the MCP server code is MIT.
+
+## MCP server — connect from any platform
+
+`mcp/` exposes the matrix over MCP (stdio): matrix overview, roast ladder,
+extraction ladder, species contrast, mocha pairing. See `mcp/README.md`.
+
+```bash
+uvx --from "coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp" coffee-mcp
+```
+
+Configs for Claude Desktop, Claude Code, Cursor, and VS Code are in
+`mcp/clients/`. For flavor pairing, breakdowns, and live coffee-pairing
+computation against the whole graph, use the full server in
+[flavor-lab/mcp-server](https://github.com/ezhou89/flavor-lab/tree/main/mcp-server).
+
 ## Scope
 
 See `coffee-project-scope-2026-12-06.md` for the full scope.
