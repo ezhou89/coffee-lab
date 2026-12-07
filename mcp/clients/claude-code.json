@@ -1,0 +1,1 @@
+{"mcpServers":{"coffee-mcp":{"args":["--from","coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp","coffee-mcp"],"command":"uvx","type":"stdio"}}}

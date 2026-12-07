@@ -1,0 +1,15 @@
+[project]
+name = "coffee-mcp"
+version = "0.1.0"
+description = "MCP server for the Coffee Lab bean x roast x extraction matrix (standalone, coffee tools only)"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp @ git+https://github.com/modelcontextprotocol/python-sdk@v2.3.0",
+]
+
+[project.scripts]
+coffee-mcp = "coffee_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
