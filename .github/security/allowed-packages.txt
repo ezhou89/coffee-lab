@@ -1,0 +1,36 @@
+# Committed allowlist of packages that may appear in this repo's lockfiles.
+# One "ecosystem:name" per line (npm:<name>, pypi:<normalized-name>).
+# The security-gate-allowed-packages CI check fails on any lockfile package
+# not listed here. Adding a line is a security change: review it like code.
+# Regenerate candidates with: python3 .github/scripts/security_gates.py manifest
+# Seeded 2026-12-10 from main @ 3e12edd69951.
+pypi:annotated-types
+pypi:anyio
+pypi:attrs
+pypi:cffi
+pypi:click
+pypi:cryptography
+pypi:h11
+pypi:httpcore2
+pypi:httpx2
+pypi:httpx2-jsfetch
+pypi:idna
+pypi:jsonschema
+pypi:jsonschema-specifications
+pypi:mcp
+pypi:mcp-types
+pypi:opentelemetry-api
+pypi:pycparser
+pypi:pydantic
+pypi:pydantic-core
+pypi:pyjwt
+pypi:python-multipart
+pypi:pywin32
+pypi:referencing
+pypi:rpds-py
+pypi:sse-starlette
+pypi:starlette
+pypi:truststore
+pypi:typing-extensions
+pypi:typing-inspection
+pypi:uvicorn
