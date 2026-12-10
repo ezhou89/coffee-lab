@@ -31,7 +31,8 @@ escalating temporary blocks (1/5/15 min), permanent block at strike 3,
 request body cap, per-IP concurrency cap, and a global concurrency
 backstop. The client key is X-Real-IP when that header is one valid
 address. If it is absent or invalid, the first X-Forwarded-For entry
-is used when that entry is one valid address. A private, loopback, or
+is used when that entry is one valid address. Otherwise a globally
+reachable TCP peer is the key. A private, loopback, link-local, or
 CGNAT peer is not the key. If no usable address is left, the request
 shares one unknown bucket and is still served. Per-IP state expires
 instead of accumulating. MCP_XFF_TRUSTED_HOPS is ignored when set;

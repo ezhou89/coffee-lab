@@ -60,9 +60,9 @@ Client IP — read this before changing it:
      there, the guard logs unknown_client at most once a minute, with
      no address and no header text.
 
-  MCP_XFF_TRUSTED_HOPS and the trusted_hops argument are ignored. A
-  startup log line warns when the environment variable is set. Neither
-  one changes which address is the key.
+  MCP_XFF_TRUSTED_HOPS is ignored. A startup log line warns when the
+  environment variable is set. It does not change which address is
+  the key.
 
   A service in the same Railway project can open a private-network
   connection and set either header itself. The edge does not rewrite
@@ -276,7 +276,6 @@ class AbuseGuardMiddleware:
                  max_body_bytes: int = 65536,
                  max_concurrency: int = 32,
                  max_concurrency_per_ip: int = 8,
-                 trusted_hops: int = 1,
                  state_ttl: float = 3600.0,
                  max_tracked_ips: int = 10000,
                  clock=time.monotonic):
@@ -288,8 +287,6 @@ class AbuseGuardMiddleware:
         self.max_body_bytes = max_body_bytes
         self.max_concurrency = max_concurrency
         self.max_concurrency_per_ip = max_concurrency_per_ip
-        # Ignored on purpose. See the module docstring.
-        del trusted_hops
         self.state_ttl = state_ttl
         self.max_tracked_ips = max_tracked_ips
         self.clock = clock
@@ -538,8 +535,9 @@ def log_startup_policy(guard: AbuseGuardMiddleware, *,
         "abuse-guard client key is X-Real-IP when that header is one "
         "valid address; if it is absent or invalid, the first "
         "X-Forwarded-For entry is used; the last X-Forwarded-For entry "
-        "is never used; private, loopback, and CGNAT peers are not "
-        "keys; requests with no usable address share one unknown "
+        "is never used; otherwise a globally reachable TCP peer is "
+        "the key; private, loopback, link-local, and CGNAT peers are "
+        "not keys; requests with no usable address share one unknown "
         "bucket and are still served; "
         f"rate_limit={_fmt_num(guard.rate_limit)} per "
         f"{_fmt_num(guard.rate_window)}s; "

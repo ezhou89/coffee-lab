@@ -25,7 +25,7 @@ X-Forwarded-For is "visitor, railway-hop", peer is 100.64.x.x):
     keeping only the last header line
   - a private, loopback, or CGNAT peer with no usable header shares
     one unknown bucket and does not block a real visitor
-  - trusted_hops is ignored
+  - MCP_XFF_TRUSTED_HOPS does not change the client key
   - idle per-IP state expires after the TTL (strikes forgotten)
   - the state table is capped, LRU-evicted, and never evicts a
     permanent block
@@ -39,6 +39,7 @@ Run: uv run python tests/abuse_guard_test.py
 import asyncio
 import json
 import logging
+import os
 import re
 import sys
 from pathlib import Path
@@ -68,6 +69,36 @@ class FakeClock:
 
     def advance(self, seconds):
         self.now += seconds
+
+
+class _GuardLogs:
+    """Capture abuse-guard log records for one block of checks."""
+
+    def __init__(self):
+        self.records = []
+        self._logger = logging.getLogger("coffee_mcp.abuse_guard")
+        self._handler = logging.Handler()
+        self._handler.setLevel(logging.DEBUG)
+        self._handler.emit = self.records.append
+        self._prev_level = logging.NOTSET
+        self._prev_propagate = True
+
+    def __enter__(self):
+        self._prev_level = self._logger.level
+        self._prev_propagate = self._logger.propagate
+        self._logger.addHandler(self._handler)
+        self._logger.setLevel(logging.DEBUG)
+        self._logger.propagate = False
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self._logger.removeHandler(self._handler)
+        self._logger.setLevel(self._prev_level)
+        self._logger.propagate = self._prev_propagate
+        return False
+
+    def clear(self):
+        self.records.clear()
 
 
 async def stub_app(scope, receive, send):
@@ -117,6 +148,7 @@ async def call(app, ip="203.0.113.7", body=b"{}", headers_extra=(),
     X-Real-IP is `ip` and X-Forwarded-For is "`ip`, <railway hop>".
     Passing either header leaves the other unset unless it is passed too.
     None omits a header. A list sends repeated header lines.
+    ip=None sends no X-Real-IP or X-Forwarded-For header.
     """
     if real_ip is _UNSET and xff is _UNSET:
         real_ip = ip
@@ -290,9 +322,10 @@ async def main():
     check("one visitor over limit does not block the other",
           set(guard_two._ips) == {visitor_a, visitor_b})
 
-    # 11. No usable header: private / loopback / CGNAT peers share one
-    #     unknown bucket. A public peer is used only when headers do not
-    #     yield an address. trusted_hops cannot select the last XFF entry.
+    # 11. No usable header: private, loopback, link-local, and CGNAT
+    #     peers share one unknown bucket. A public peer is the key only
+    #     when both headers are unusable. MCP_XFF_TRUSTED_HOPS does not
+    #     change that key.
     clock4 = FakeClock()
     guard4 = make_guard(clock4, rate_limit=3)
     headerless = [
@@ -327,15 +360,25 @@ async def main():
           and "1.2.3.4" in guard_pub._ips)
 
     clock_hops = FakeClock()
-    guard_hops = make_guard(clock_hops, rate_limit=2, trusted_hops=2)
-    await call(guard_hops, ip=victim)
-    await call(guard_hops, ip=victim)
-    check("trusted_hops does not select the shared XFF hop",
-          await call(guard_hops, ip=victim) == 429
-          and victim in guard_hops._ips
-          and RAILWAY_HOP not in guard_hops._ips)
-    check("trusted_hops does not let one visitor block another",
-          await call(guard_hops, ip="198.51.100.77") == 200)
+    guard_hops = make_guard(clock_hops, rate_limit=2)
+    previous_hops = os.environ.get("MCP_XFF_TRUSTED_HOPS")
+    os.environ["MCP_XFF_TRUSTED_HOPS"] = "2"
+    try:
+        check("MCP_XFF_TRUSTED_HOPS set in the environment is ignored",
+              xff_trusted_hops_configured() is True)
+        await call(guard_hops, ip=victim)
+        await call(guard_hops, ip=victim)
+        check("MCP_XFF_TRUSTED_HOPS does not select the shared XFF hop",
+              await call(guard_hops, ip=victim) == 429
+              and victim in guard_hops._ips
+              and RAILWAY_HOP not in guard_hops._ips)
+        check("MCP_XFF_TRUSTED_HOPS does not let one visitor block another",
+              await call(guard_hops, ip="198.51.100.77") == 200)
+    finally:
+        if previous_hops is None:
+            os.environ.pop("MCP_XFF_TRUSTED_HOPS", None)
+        else:
+            os.environ["MCP_XFF_TRUSTED_HOPS"] = previous_hops
 
     # 12. TTL expiry: an idle IP's state (and strikes) is forgotten.
     clock5 = FakeClock()
@@ -565,78 +608,54 @@ async def main():
     #     address and no header text.
     clock_unk = FakeClock()
     guard_unk = make_guard(clock_unk, rate_limit=100)
-    unk_log = logging.getLogger("coffee_mcp.abuse_guard")
-    unk_records = []
-
-    class _UnkCapture(logging.Handler):
-        def emit(self, record):
-            unk_records.append(record)
-
-    unk_handler = _UnkCapture(level=logging.DEBUG)
-    unk_log.addHandler(unk_handler)
-    unk_prev_level = unk_log.level
-    unk_prev_propagate = unk_log.propagate
-    unk_log.setLevel(logging.DEBUG)
-    unk_log.propagate = False
-    try:
+    with _GuardLogs() as logs:
         await call(guard_unk, ip=None)
         await call(guard_unk, ip=None)
-        unk_events = [json.loads(r.getMessage()) for r in unk_records
+        unk_events = [json.loads(r.getMessage()) for r in logs.records
                       if "unknown_client" in r.getMessage()]
         check("unknown bucket logs unknown_client once per burst",
-              len(unk_events) == 1 and unk_events[0].get("event") == "unknown_client")
+              len(unk_events) == 1
+              and unk_events[0].get("event") == "unknown_client")
         check("unknown_client log has no address or header",
               set(unk_events[0]) == {"event", "ts"}
-              and _IPV4.search(unk_records[0].getMessage()) is None
-              and "100.64" not in unk_records[0].getMessage()
-              and "%" not in unk_records[0].getMessage())
+              and _IPV4.search(logs.records[0].getMessage()) is None
+              and "100.64" not in logs.records[0].getMessage()
+              and "%" not in logs.records[0].getMessage())
         clock_unk.advance(59)
         await call(guard_unk, ip=None)
-        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        unk_events = [r for r in logs.records
+                      if "unknown_client" in r.getMessage()]
         check("unknown_client stays quiet inside the minute",
               len(unk_events) == 1)
         clock_unk.advance(1)
         await call(guard_unk, ip=None)
-        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        unk_events = [r for r in logs.records
+                      if "unknown_client" in r.getMessage()]
         check("unknown_client logs again after a minute",
               len(unk_events) == 2)
         await call(guard_unk, ip="203.0.113.81")
-        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        unk_events = [r for r in logs.records
+                      if "unknown_client" in r.getMessage()]
         check("a real visitor does not log unknown_client",
               len(unk_events) == 2
               and set(guard_unk._ips) == {"unknown", "203.0.113.81"})
-    finally:
-        unk_log.removeHandler(unk_handler)
-        unk_log.setLevel(unk_prev_level)
-        unk_log.propagate = unk_prev_propagate
 
     # 21. Startup self-check: one line, no addresses, warning only when
     #     the ignored env var is set. Does not contact the network.
-    log = logging.getLogger("coffee_mcp.abuse_guard")
-    captured = []
-
-    class _Capture(logging.Handler):
-        def emit(self, record):
-            captured.append(record)
-
-    handler = _Capture(level=logging.DEBUG)
-    log.addHandler(handler)
-    previous_level = log.level
-    previous_propagate = log.propagate
-    log.setLevel(logging.DEBUG)
-    log.propagate = False
-    try:
+    with _GuardLogs() as logs:
         sample = make_guard(
             FakeClock(), rate_limit=60, rate_window=60.0,
             max_body_bytes=65536, max_concurrency=32,
             max_concurrency_per_ip=8, state_ttl=3600.0,
             max_tracked_ips=10000)
         log_startup_policy(sample, xff_trusted_hops_set=False)
-        check("startup self-check is one line", len(captured) == 1)
-        line = captured[0].getMessage()
+        check("startup self-check is one line", len(logs.records) == 1)
+        line = logs.records[0].getMessage()
         check("startup line names the header, peer rule, and limits",
               "X-Real-IP" in line
               and "first X-Forwarded-For" in line
+              and "TCP peer" in line
+              and "link-local" in line
               and "unknown" in line
               and "CGNAT" in line
               and "rate_limit=60 per 60s" in line
@@ -649,14 +668,15 @@ async def main():
               "100.64" not in line and _IPV4.search(line) is None
               and "::" not in line)
         check("startup without MCP_XFF_TRUSTED_HOPS is info",
-              captured[0].levelno == logging.INFO)
-        captured.clear()
+              logs.records[0].levelno == logging.INFO)
+        logs.clear()
         log_startup_policy(sample, xff_trusted_hops_set=True)
-        warned = captured[0].getMessage()
+        warned = logs.records[0].getMessage()
         check("startup warns once when MCP_XFF_TRUSTED_HOPS is set",
-              len(captured) == 1
-              and captured[0].levelno == logging.WARNING
+              len(logs.records) == 1
+              and logs.records[0].levelno == logging.WARNING
               and "MCP_XFF_TRUSTED_HOPS is set and ignored" in warned
+              and "link-local" in warned
               and _IPV4.search(warned) is None)
         check("env helper ignores an empty MCP_XFF_TRUSTED_HOPS",
               xff_trusted_hops_configured({}) is False
@@ -666,10 +686,6 @@ async def main():
                   {"MCP_XFF_TRUSTED_HOPS": "  "}) is False
               and xff_trusted_hops_configured(
                   {"MCP_XFF_TRUSTED_HOPS": "1"}) is True)
-    finally:
-        log.removeHandler(handler)
-        log.setLevel(previous_level)
-        log.propagate = previous_propagate
 
     print("\nALL ABUSE GUARD TESTS PASSED")
 
