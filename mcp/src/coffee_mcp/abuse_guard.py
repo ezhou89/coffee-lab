@@ -28,8 +28,10 @@ Client IP — read this before changing it:
      been observed here. A list, a port, junk, or two header lines
      that name different addresses is invalid, and the guard moves on
      to step 2. Whitespace is stripped. Bracketed IPv6 is accepted.
-     An IPv4-mapped IPv6 address is stored as IPv4, so both spellings
-     share a bucket.
+     An IPv4-mapped IPv6 address (::ffff:a.b.c.d) is stored as IPv4 so
+     both spellings share a bucket. A zone id (any "%") or a value
+     longer than 64 characters is invalid: a real address never needs
+     either, and a zone id would otherwise mint a new key per spelling.
 
   2. The FIRST X-Forwarded-For entry, only when step 1 does not yield
      an address, and only when that first entry is one valid IP.
@@ -54,7 +56,9 @@ Client IP — read this before changing it:
      rejected merely for a missing address, and it is not counted in
      a real visitor's bucket. That bucket has the same rate limit and
      concurrency cap as any other key, so unidentified clients share
-     those limits with each other only.
+     those limits with each other only. Each time a request lands
+     there, the guard logs unknown_client at most once a minute, with
+     no address and no header text.
 
   MCP_XFF_TRUSTED_HOPS and the trusted_hops argument are ignored. A
   startup log line warns when the environment variable is set. Neither
@@ -123,14 +127,25 @@ UNKNOWN_CLIENT = "unknown"
 # for it on current CPython; the membership test does not rely on that.
 _CGNAT_V4 = ipaddress.ip_network("100.64.0.0/10")
 
+# Longest normal spelling is an expanded IPv4-mapped address in
+# brackets, under 50 characters. 64 leaves room for surrounding
+# whitespace and rejects a multi-kilobyte zone id or other junk.
+_MAX_IP_TEXT = 64
+
+# How often to report that a request had no usable client address.
+_UNKNOWN_LOG_INTERVAL = 60.0
+
 
 def _parse_single_ip(raw: str) -> str | None:
     """Canonical address, or None when raw is not exactly one IP.
 
     Strips whitespace and one pair of brackets (IPv6). A list, a port,
-    or any other extra text is rejected. IPv4-mapped IPv6 is folded to
-    IPv4 so both spellings share a bucket.
+    a zone id ("%"), a value longer than 64 characters, or any other
+    extra text is rejected. IPv4-mapped IPv6 is folded to IPv4 so both
+    spellings share a bucket.
     """
+    if len(raw) > _MAX_IP_TEXT or "%" in raw:
+        return None
     text = raw.strip()
     if not text or "," in text or any(ch.isspace() for ch in text):
         return None
@@ -281,8 +296,24 @@ class AbuseGuardMiddleware:
         self._ips: dict[str, _IpState] = {}
         self._in_flight = 0
         self._last_purge = 0.0
+        self._last_unknown_log = float("-inf")
 
     # -- logging ------------------------------------------------------
+    def _note_unknown_client(self, now: float) -> None:
+        """Report an unkeyed request, at most once per minute.
+
+        The line has no address and no header text. It exists so an
+        operator can see that visitors are landing in the shared
+        unknown bucket.
+        """
+        if now - self._last_unknown_log < _UNKNOWN_LOG_INTERVAL:
+            return
+        self._last_unknown_log = now
+        logger.warning(json.dumps({
+            "event": "unknown_client",
+            "ts": datetime.now(timezone.utc).isoformat(),
+        }))
+
     def _log(self, event: str, ip: str, state: _IpState | None,
              **extra) -> None:
         record = {
@@ -333,6 +364,8 @@ class AbuseGuardMiddleware:
 
         ip = _client_ip(scope)
         now = self.clock()
+        if ip == UNKNOWN_CLIENT:
+            self._note_unknown_client(now)
         state = self._ips.setdefault(ip, _IpState())
         state.last_seen = now
         # Purge after registering this IP so the table size check

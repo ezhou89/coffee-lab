@@ -30,11 +30,14 @@ X-Forwarded-For is "visitor, railway-hop", peer is 100.64.x.x):
   - the state table is capped, LRU-evicted, and never evicts a
     permanent block
   - the per-IP concurrency cap is per visitor
+  - a zone id or an overlong header value is rejected and falls through
+  - an unknown-bucket request logs unknown_client at most once a minute
   - startup logs one line and warns when MCP_XFF_TRUSTED_HOPS is set
 
 Run: uv run python tests/abuse_guard_test.py
 """
 import asyncio
+import json
 import logging
 import re
 import sys
@@ -527,7 +530,87 @@ async def main():
           and "8.8.8.8" not in guard_win._ips
           and "203.0.113.10" in guard_win._ips)
 
-    # 19. Startup self-check: one line, no addresses, warning only when
+    # 19. Zone ids are not keys. Spellings of one address fall through
+    #     to the first X-Forwarded-For entry, including a multi-kilobyte
+    #     zone id. The bare address is not kept by stripping the zone.
+    clock_zone = FakeClock()
+    guard_zone = make_guard(clock_zone, rate_limit=10)
+    zone_fallback = "203.0.113.80"
+    zone_forms = [
+        "2001:db8::1%eth0",
+        "2001:db8::1%25eth0",
+        "2001:db8::1%a",
+        "2001:db8::1%b",
+        "[2001:db8::1%eth0]",
+    ]
+    for form in zone_forms:
+        await call(guard_zone, real_ip=form,
+                   xff=f"{zone_fallback}, {RAILWAY_HOP}")
+    long_zone = "2001:db8::1%" + ("z" * 8000)
+    check("zone-id spellings fall through to the first XFF entry",
+          await call(guard_zone, real_ip=long_zone,
+                     xff=f"{zone_fallback}, {RAILWAY_HOP}") == 200
+          and set(guard_zone._ips) == {zone_fallback})
+    check("a very long zone id is not stored as a key",
+          long_zone not in guard_zone._ips
+          and "2001:db8::1" not in guard_zone._ips
+          and all(len(key) <= 64 for key in guard_zone._ips))
+    guard_zone_xff = make_guard(FakeClock(), rate_limit=5)
+    await call(guard_zone_xff, real_ip=None,
+               xff=f"2001:db8::1%eth0, {zone_fallback}")
+    check("a zone id in the first XFF entry falls through to unknown",
+          set(guard_zone_xff._ips) == {"unknown"})
+
+    # 20. unknown_client is logged at most once a minute, with no
+    #     address and no header text.
+    clock_unk = FakeClock()
+    guard_unk = make_guard(clock_unk, rate_limit=100)
+    unk_log = logging.getLogger("coffee_mcp.abuse_guard")
+    unk_records = []
+
+    class _UnkCapture(logging.Handler):
+        def emit(self, record):
+            unk_records.append(record)
+
+    unk_handler = _UnkCapture(level=logging.DEBUG)
+    unk_log.addHandler(unk_handler)
+    unk_prev_level = unk_log.level
+    unk_prev_propagate = unk_log.propagate
+    unk_log.setLevel(logging.DEBUG)
+    unk_log.propagate = False
+    try:
+        await call(guard_unk, ip=None)
+        await call(guard_unk, ip=None)
+        unk_events = [json.loads(r.getMessage()) for r in unk_records
+                      if "unknown_client" in r.getMessage()]
+        check("unknown bucket logs unknown_client once per burst",
+              len(unk_events) == 1 and unk_events[0].get("event") == "unknown_client")
+        check("unknown_client log has no address or header",
+              set(unk_events[0]) == {"event", "ts"}
+              and _IPV4.search(unk_records[0].getMessage()) is None
+              and "100.64" not in unk_records[0].getMessage()
+              and "%" not in unk_records[0].getMessage())
+        clock_unk.advance(59)
+        await call(guard_unk, ip=None)
+        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        check("unknown_client stays quiet inside the minute",
+              len(unk_events) == 1)
+        clock_unk.advance(1)
+        await call(guard_unk, ip=None)
+        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        check("unknown_client logs again after a minute",
+              len(unk_events) == 2)
+        await call(guard_unk, ip="203.0.113.81")
+        unk_events = [r for r in unk_records if "unknown_client" in r.getMessage()]
+        check("a real visitor does not log unknown_client",
+              len(unk_events) == 2
+              and set(guard_unk._ips) == {"unknown", "203.0.113.81"})
+    finally:
+        unk_log.removeHandler(unk_handler)
+        unk_log.setLevel(unk_prev_level)
+        unk_log.propagate = unk_prev_propagate
+
+    # 21. Startup self-check: one line, no addresses, warning only when
     #     the ignored env var is set. Does not contact the network.
     log = logging.getLogger("coffee_mcp.abuse_guard")
     captured = []
