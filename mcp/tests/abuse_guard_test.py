@@ -23,8 +23,11 @@ X-Forwarded-For is "visitor, railway-hop", peer is 100.64.x.x):
     entry is the key and the last entry is not
   - repeated or comma-joined header values are handled without
     keeping only the last header line
-  - a private, loopback, or CGNAT peer with no usable header shares
+  - a loopback, link-local, or CGNAT peer with no usable header shares
     one unknown bucket and does not block a real visitor
+  - a Railway private-network peer (fd12 or RFC1918) is keyed on that
+    peer, so a spoofed X-Real-IP or X-Forwarded-For cannot pick or
+    rotate the key; a CGNAT peer still keys on X-Real-IP
   - MCP_XFF_TRUSTED_HOPS does not change the client key
   - idle per-IP state expires after the TTL (strikes forgotten)
   - the state table is capped, LRU-evicted, and never evicts a
@@ -322,31 +325,33 @@ async def main():
     check("one visitor over limit does not block the other",
           set(guard_two._ips) == {visitor_a, visitor_b})
 
-    # 11. No usable header: private, loopback, link-local, and CGNAT
-    #     peers share one unknown bucket. A public peer is the key only
-    #     when both headers are unusable. MCP_XFF_TRUSTED_HOPS does not
-    #     change that key.
+    # 11. No usable header: loopback, link-local, and CGNAT peers share
+    #     one unknown bucket. An RFC1918 peer is its own key (private
+    #     network), with or without headers. A globally reachable peer
+    #     is the key only when both headers are unusable.
+    #     MCP_XFF_TRUSTED_HOPS does not change that key.
     clock4 = FakeClock()
     guard4 = make_guard(clock4, rate_limit=3)
     headerless = [
         ("100.64.1.5", 1111),
         ("100.64.8.8", 2222),
-        ("10.0.0.1", 3333),
         ("127.0.0.1", 4444),
     ]
     headerless_statuses = [
         await call(guard4, ip=None, peer=peer) for peer in headerless]
-    check("headerless private and CGNAT peers share the unknown bucket",
-          headerless_statuses == [200, 200, 200, 429],
+    check("headerless CGNAT and loopback share the unknown bucket",
+          headerless_statuses == [200, 200, 200],
           str(headerless_statuses))
-    check("unknown bucket is not a peer address",
-          set(guard4._ips) == {"unknown"}, str(set(guard4._ips)))
+    check("headerless RFC1918 peer is its own key",
+          await call(guard4, ip=None, peer=("10.0.0.1", 3333)) == 200
+          and set(guard4._ips) == {"unknown", "10.0.0.1"},
+          str(set(guard4._ips)))
     check("link-local peer also uses the unknown bucket",
           await call(guard4, ip=None, peer=("169.254.1.1", 1)) == 429)
     check("unknown bucket does not block a real visitor",
           await call(guard4, ip="203.0.113.40") == 200)
     check("visitor bucket stays separate from unknown",
-          set(guard4._ips) == {"unknown", "203.0.113.40"})
+          set(guard4._ips) == {"unknown", "10.0.0.1", "203.0.113.40"})
 
     clock_pub = FakeClock()
     guard_pub = make_guard(clock_pub, rate_limit=2)
@@ -658,6 +663,8 @@ async def main():
               and "link-local" in line
               and "unknown" in line
               and "CGNAT" in line
+              and "private-network peer" in line
+              and "forwarding headers are ignored" in line
               and "rate_limit=60 per 60s" in line
               and "max_body_bytes=65536" in line
               and "max_concurrency=32" in line
@@ -686,6 +693,82 @@ async def main():
                   {"MCP_XFF_TRUSTED_HOPS": "  "}) is False
               and xff_trusted_hops_configured(
                   {"MCP_XFF_TRUSTED_HOPS": "1"}) is True)
+
+    # 22. A private-network source cannot pick or rotate its key by
+    #     setting X-Real-IP or X-Forwarded-For. The public edge peer
+    #     (100.64) still keys on X-Real-IP, so visitors stay split.
+    clock_priv = FakeClock()
+    guard_priv = make_guard(clock_priv, rate_limit=5)
+    v6_peer = ("fd12:aa0f:ce34:1::20", 9000)
+    v6_key = "fd12:aa0f:ce34:1::20"
+    spoofed = []
+    for i in range(5):
+        spoofed.append(await call(
+            guard_priv,
+            real_ip=f"203.0.113.{i + 1}",
+            xff=f"198.51.100.{i + 1}, 203.0.113.{i + 1}",
+            peer=v6_peer))
+    sixth = await call(
+        guard_priv,
+        real_ip="198.51.100.50",
+        xff="203.0.113.99, 198.51.100.50",
+        peer=("fd12:aa0f:ce34:1:0:0:0:20", 9001))
+    check("private IPv6 spoofed headers stay on one key",
+          spoofed == [200, 200, 200, 200, 200] and sixth == 429,
+          str(spoofed + [sixth]))
+    check("private IPv6 key is the peer, not the spoofed headers",
+          set(guard_priv._ips) == {v6_key}, str(set(guard_priv._ips)))
+
+    clock_v4 = FakeClock()
+    guard_v4 = make_guard(clock_v4, rate_limit=2)
+    v4_peer = ("10.175.254.20", 4000)
+    v4_statuses = [
+        await call(guard_v4, real_ip=None, xff="1.2.3.4, 5.6.7.8",
+                   peer=v4_peer),
+        await call(guard_v4, real_ip=None, xff="9.9.9.9", peer=v4_peer),
+        await call(guard_v4, real_ip="203.0.113.8", xff="203.0.113.8",
+                   peer=v4_peer),
+    ]
+    check("private IPv4 spoof cannot rotate the key",
+          v4_statuses == [200, 200, 429]
+          and set(guard_v4._ips) == {"10.175.254.20"},
+          str(v4_statuses) + " " + str(set(guard_v4._ips)))
+    other_private = await call(
+        guard_v4, real_ip="203.0.113.8", xff="203.0.113.8",
+        peer=("192.168.1.9", 1))
+    check("a different private peer is a different key",
+          other_private == 200
+          and "203.0.113.8" not in guard_v4._ips
+          and "192.168.1.9" in guard_v4._ips,
+          str(other_private) + " " + str(set(guard_v4._ips)))
+
+    clock_172 = FakeClock()
+    guard_172 = make_guard(clock_172, rate_limit=1)
+    first_172 = await call(
+        guard_172, real_ip="203.0.113.1", peer=("172.16.4.4", 1))
+    second_172 = await call(
+        guard_172, real_ip="198.51.100.1", peer=("172.16.4.4", 2))
+    check("172.16 peer ignores a spoofed X-Real-IP",
+          first_172 == 200 and second_172 == 429
+          and set(guard_172._ips) == {"172.16.4.4"},
+          str([first_172, second_172]) + " " + str(set(guard_172._ips)))
+
+    clock_edge = FakeClock()
+    guard_edge = make_guard(clock_edge, rate_limit=2)
+    edge_a = [
+        await call(guard_edge, real_ip="203.0.113.10",
+                   xff="203.0.113.10, 100.64.0.8",
+                   peer=("100.64.0.3", 111))
+        for _ in range(2)]
+    edge_b = await call(
+        guard_edge, real_ip="203.0.113.11",
+        xff="203.0.113.11, 100.64.0.8",
+        peer=("100.64.0.4", 222))
+    check("CGNAT edge peer still keys on X-Real-IP",
+          edge_a == [200, 200] and edge_b == 200
+          and set(guard_edge._ips) == {"203.0.113.10", "203.0.113.11"},
+          str(edge_a) + " " + str(edge_b) + " "
+          + str(set(guard_edge._ips)))
 
     print("\nALL ABUSE GUARD TESTS PASSED")
 
