@@ -1,0 +1,6 @@
+# Secret-file guards (defense in depth — never commit credentials)
+.env
+.env.*
+*.pem
+*.key
+credentials*

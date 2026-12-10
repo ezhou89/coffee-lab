@@ -24,15 +24,26 @@ HTTP-mode environment:
   MCP_ALLOWED_ORIGINS comma-separated Origin allowlist, same idea.
                       Requests without an Origin header (native and
                       server-to-server MCP clients) always pass.
+
+Abuse guard (HTTP mode, see abuse_guard.py): per-IP rate limit with
+escalating temporary blocks (1/5/15 min), permanent block at strike 3,
+request body cap, and a global concurrency cap. Tunables:
+  MCP_RATE_LIMIT           requests per window per IP (default 60).
+  MCP_RATE_WINDOW_SECONDS  rate window in seconds (default 60).
+  MCP_MAX_BODY_BYTES       max request body bytes (default 65536).
+  MCP_MAX_CONCURRENCY      max in-flight requests (default 32).
 """
 from __future__ import annotations
 
 import json
+import logging
 import os
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
+
+from coffee_mcp.abuse_guard import AbuseGuardMiddleware
 
 mcp = MCPServer(
     name="coffee-mcp",
@@ -126,17 +137,59 @@ def _transport_security() -> TransportSecuritySettings:
     )
 
 
-def main() -> None:
-    if os.environ.get("MCP_TRANSPORT", "stdio").lower() == "http":
-        mcp.run(
-            transport="streamable-http",
+def _int_env(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, "") or default)
+    except ValueError:
+        return default
+
+
+def _run_http() -> None:
+    """Serve the Streamable HTTP app behind the abuse guard.
+
+    Mirrors MCPServer.run_streamable_http_async, but wraps the
+    Starlette app in AbuseGuardMiddleware before handing it to
+    uvicorn, and passes our (much smaller than the SDK default 4 MiB)
+    body cap down to the SDK transport as a second layer.
+    """
+    import anyio
+    import uvicorn
+
+    max_body = _int_env("MCP_MAX_BODY_BYTES", 65536)
+
+    async def serve() -> None:
+        app = mcp.streamable_http_app(
+            streamable_http_path="/mcp",
+            json_response=True,
+            stateless_http=True,
+            max_request_body_size=max_body,
+            transport_security=_transport_security(),
+            host="0.0.0.0",
+        )
+        guarded = AbuseGuardMiddleware(
+            app,
+            rate_limit=_int_env("MCP_RATE_LIMIT", 60),
+            rate_window=float(_int_env("MCP_RATE_WINDOW_SECONDS", 60)),
+            max_body_bytes=max_body,
+            max_concurrency=_int_env("MCP_MAX_CONCURRENCY", 32),
+        )
+        config = uvicorn.Config(
+            guarded,
             host="0.0.0.0",
             port=int(os.environ.get("PORT", "8000")),
-            streamable_http_path="/mcp",
-            stateless_http=True,
-            json_response=True,
-            transport_security=_transport_security(),
+            log_level="info",
         )
+        await uvicorn.Server(config).serve()
+
+    anyio.run(serve)
+
+
+def main() -> None:
+    if os.environ.get("MCP_TRANSPORT", "stdio").lower() == "http":
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(asctime)s %(name)s %(levelname)s %(message)s")
+        _run_http()
     else:
         mcp.run(transport="stdio")
 
