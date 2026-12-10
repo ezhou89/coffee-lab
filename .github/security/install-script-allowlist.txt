@@ -1,0 +1,11 @@
+# Install-script allowlist for the security-gate-install-scripts CI check.
+# One "ecosystem:name [allow|blocked]" per line.
+#   allow    reviewed; this package may run its install/build script
+#   blocked  reviewed; it has a script that must not run (pnpm skips it; for npm
+#            this only holds when installs use --ignore-scripts)
+# pnpm's own allowBuilds (true = allow, false = blocked) also counts, and is
+# what pnpm itself enforces at install time.
+# Any change here is a security change and needs review.
+# Seeded 2026-12-10 from main so existing lockfiles pass; every seeded line still needs Eugene's review.
+pypi:mcp allow  # mcp/uv.lock: git/url source is built locally
+pypi:mcp-types allow  # mcp/uv.lock: git/url source is built locally
