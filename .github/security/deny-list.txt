@@ -1,0 +1,37 @@
+# Deny-list: packages and versions that must never appear in a lockfile.
+# The security-gate-deny-list CI check hard-fails on any match. No bypass.
+#
+# Format, one entry per line:
+#   <ecosystem>:<name> <range>   # reason and primary-source link (required)
+# ecosystem: npm or pypi (PyPI names are normalized: lowercase, - for _ and .)
+# name:      exact name; shell-style globs (*) are allowed for scopes
+# range:     *            any version
+#            1.2.3        exactly that version (same as =1.2.3)
+#            >=1.0.0 <1.2.3        all comparators must hold (space = AND)
+#            1.2.3 || 2.0.0        alternatives (|| = OR)
+# Adding or removing an entry is a security change that needs Eugene's review.
+# Seeded Dec 10, 2026 from GitHub Security Advisories / OSV records of
+# confirmed malicious releases. Each line names its advisory.
+
+# --- npm: confirmed malicious releases ---
+npm:event-stream 3.3.6                                  # malicious flatmap-stream dependency; https://github.com/advisories/GHSA-mh6f-8j2x-4483
+npm:flatmap-stream *                                    # malicious package; https://github.com/advisories/GHSA-9x64-5r7x-2q53
+npm:ua-parser-js 0.7.29 || 0.8.0 || 1.0.0               # hijacked releases with malware; https://github.com/advisories/GHSA-pjwm-rvh2-c87w
+npm:coa 2.0.3 || 2.0.4 || 2.1.1 || 2.1.3 || 3.0.1 || 3.1.3   # hijacked releases with malware; https://github.com/advisories/GHSA-73qr-pfmq-6rp8
+npm:rc 1.2.9 || 1.3.9 || 2.3.9                          # hijacked releases with malware; https://github.com/advisories/GHSA-g2q5-5433-rhrf
+npm:eslint-scope 3.7.2                                  # malicious release; https://github.com/advisories/GHSA-hxxf-q3w9-4xgw
+npm:chalk 5.6.1                                         # compromised release (Sept 2025); https://github.com/advisories/GHSA-2v46-p5h4-248w
+npm:debug 4.4.2                                         # compromised release (Sept 2025); https://github.com/advisories/GHSA-8mgj-vmr8-frr6
+npm:nx 20.9.0 || 20.10.0 || 20.11.0 || 20.12.0 || 21.5.0 || 21.6.0 || 21.7.0 || 21.8.0   # compromised releases (Aug 2025); https://github.com/advisories/GHSA-cxm3-wv7p-598c
+npm:@ctrl/tinycolor 4.1.1 || 4.1.2                      # compromised releases (Sept 2025); https://github.com/advisories/GHSA-qjqf-7j6f-82c4
+npm:node-ipc >=10.1.1 <10.1.3                           # embedded malicious code, CVE-2022-23812; https://github.com/advisories/GHSA-97m3-w2cp-4xx6
+npm:node-ipc 9.1.6 || 9.2.3 || 12.0.1                   # malicious releases; https://github.com/advisories/GHSA-pvh2-rg5g-69v7
+
+# --- PyPI: confirmed malicious releases ---
+pypi:ultralytics >=8.3.41 <8.3.47                       # releases shipped a crypto miner; https://osv.dev/vulnerability/PYSEC-2024-154
+pypi:num2words 0.5.15 || 0.5.16                         # malware after maintainer phishing; https://github.com/advisories/GHSA-jxr6-qrxx-2ph2
+pypi:ctx 0.1.2-1 || 0.1.2-2 || 0.1.4 || 0.2 || 0.2.1 || 0.2.2 || 0.2.2.1 || 0.2.3 || 0.2.4 || 0.2.5 || 0.2.6   # account takeover, malicious releases; https://osv.dev/vulnerability/PYSEC-2022-199
+
+# Not listed, pending Eugene's decision:
+#   pypi:orjson  (reported unpatched critical by Trail of Bits). Removing or
+#   banning it is his call; do not add it here without his yes.
