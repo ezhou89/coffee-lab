@@ -11,25 +11,42 @@ clock, proving the approved abuse policy (2026-12-09):
   - a different IP is unaffected by another IP's block
   - the global concurrency backstop rejects excess requests (503)
 
-Plus the 2026-12-10 hardening:
-  - a spoofed first X-Forwarded-For entry does not change the
-    client identity (the proxy-appended last entry is used)
-  - trusted_hops=0 ignores XFF entirely (direct peer is the key)
+Plus the 2026-12-10 hardening, with the client key corrected for
+Railway's described header shape (X-Real-IP is the visitor,
+X-Forwarded-For is "visitor, railway-hop", peer is 100.64.x.x):
+  - distinct X-Real-IP values are distinct buckets even when the
+    last X-Forwarded-For entry and the peer are shared
+  - one visitor exhausting the limit does not 429 another
+  - a spoofed X-Forwarded-For prefix does not change the key while
+    X-Real-IP is present
+  - when X-Real-IP is absent or invalid, the first X-Forwarded-For
+    entry is the key and the last entry is not
+  - repeated or comma-joined header values are handled without
+    keeping only the last header line
+  - a private, loopback, or CGNAT peer with no usable header shares
+    one unknown bucket and does not block a real visitor
+  - trusted_hops is ignored
   - idle per-IP state expires after the TTL (strikes forgotten)
   - the state table is capped, LRU-evicted, and never evicts a
     permanent block
-  - the per-IP concurrency cap rejects one client's excess (503)
-    while another client still gets through
+  - the per-IP concurrency cap is per visitor
+  - startup logs one line and warns when MCP_XFF_TRUSTED_HOPS is set
 
 Run: uv run python tests/abuse_guard_test.py
 """
 import asyncio
+import logging
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from coffee_mcp.abuse_guard import AbuseGuardMiddleware  # noqa: E402
+from coffee_mcp.abuse_guard import (  # noqa: E402
+    AbuseGuardMiddleware,
+    log_startup_policy,
+    xff_trusted_hops_configured,
+)
 
 
 def check(name, cond, detail=""):
@@ -66,20 +83,56 @@ async def stub_app(scope, receive, send):
     await send({"type": "http.response.body", "body": body})
 
 
+# Railway's described public-path shape: visitor first, edge hop second,
+# TCP peer in the shared CGNAT range. Not observed on the live service.
+RAILWAY_HOP = "100.64.0.8"
+RAILWAY_PEER = ("100.64.1.5", 43210)
+_IPV4 = re.compile(r"\d+\.\d+\.\d+\.\d+")
+
+
+class _Unset:
+    pass
+
+
+_UNSET = _Unset()
+
+
+def _append_header(headers, name, value):
+    if value is None:
+        return
+    items = value if isinstance(value, (list, tuple)) else (value,)
+    for item in items:
+        headers.append((name, str(item).encode()))
+
+
 async def call(app, ip="203.0.113.7", body=b"{}", headers_extra=(),
-               chunked=False, xff=None):
+               chunked=False, real_ip=_UNSET, xff=_UNSET,
+               peer=RAILWAY_PEER):
+    """One request.
+
+    With neither real_ip nor xff passed, the headers are Railway-shaped:
+    X-Real-IP is `ip` and X-Forwarded-For is "`ip`, <railway hop>".
+    Passing either header leaves the other unset unless it is passed too.
+    None omits a header. A list sends repeated header lines.
+    """
+    if real_ip is _UNSET and xff is _UNSET:
+        real_ip = ip
+        xff = None if ip is None else f"{ip}, {RAILWAY_HOP}"
+    else:
+        if real_ip is _UNSET:
+            real_ip = None
+        if xff is _UNSET:
+            xff = None
     headers = [(b"host", b"example.test"),
                (b"content-type", b"application/json")]
-    if xff is not None:
-        headers.append((b"x-forwarded-for", xff.encode()))
-    elif ip is not None:
-        headers.append((b"x-forwarded-for", ip.encode()))
+    _append_header(headers, b"x-real-ip", real_ip)
+    _append_header(headers, b"x-forwarded-for", xff)
     if not chunked:
         headers.append((b"content-length", str(len(body)).encode()))
     headers.extend(headers_extra)
     scope = {"type": "http", "http_version": "1.1", "method": "POST",
              "path": "/mcp", "query_string": b"", "headers": headers,
-             "client": ("10.0.0.1", 43210), "server": ("example.test", 80),
+             "client": peer, "server": ("example.test", 80),
              "scheme": "http"}
     sent = []
     if chunked:
@@ -133,8 +186,13 @@ async def main():
     check("over-limit request is 429", await call(guard, ip=ip) == 429)
     check("blocked IP stays 429", await call(guard, ip=ip) == 429)
 
-    # 3. A different IP is unaffected.
+    # 3. A different visitor is unaffected. Both requests use Railway's
+    #    shape, so they share the last XFF entry and the 100.64 peer.
     check("other IP unaffected", await call(guard, ip="198.51.100.9") == 200)
+    check("visitors do not share the railway hop or the peer",
+          ip in guard._ips and "198.51.100.9" in guard._ips
+          and RAILWAY_HOP not in guard._ips
+          and RAILWAY_PEER[0] not in guard._ips)
 
     # 4. Strike 1 lifts after 60 s (not before).
     clock.advance(59)
@@ -191,35 +249,90 @@ async def main():
     release.set()
     check("first request completes 200", await first == 200)
 
-    # 10. Spoofed XFF: the first entry is attacker-controlled. Varying
-    #     it must not mint a fresh identity — the guard keys on the
-    #     proxy-appended LAST entry.
+    # 10. X-Real-IP wins over a spoofed X-Forwarded-For prefix. The
+    #     fallback to the first XFF entry applies only when X-Real-IP
+    #     is absent or invalid.
     clock3 = FakeClock()
     guard3 = make_guard(clock3)
     victim = "203.0.113.7"
     statuses = []
     for i in range(5):
         statuses.append(await call(
-            guard3, xff=f"10.9.9.{i}, {victim}"))
-    check("spoofed-prefix requests under limit pass",
+            guard3, real_ip=victim,
+            xff=f"10.9.9.{i}, {victim}, {RAILWAY_HOP}"))
+    check("spoofed XFF prefix does not change the X-Real-IP key",
           all(s == 200 for s in statuses), str(statuses))
-    check("spoofed prefix does not dodge the limit",
-          await call(guard3, xff=f"8.8.8.8, {victim}") == 429)
-    check("different last entry is a different client",
-          await call(guard3, xff="1.2.3.4, 198.51.100.9") == 200)
-    check("single-entry XFF equals the same client",
-          await call(guard3, ip=victim) == 429)
+    check("spoofed XFF prefix does not dodge the limit",
+          await call(guard3, real_ip=victim,
+                     xff=f"8.8.8.8, {RAILWAY_HOP}") == 429)
+    check("spoofed XFF prefix is not its own bucket",
+          "10.9.9.0" not in guard3._ips and "8.8.8.8" not in guard3._ips
+          and victim in guard3._ips and RAILWAY_HOP not in guard3._ips)
+    check("different X-Real-IP is a different client",
+          await call(guard3, ip="198.51.100.9") == 200)
+    check("X-Real-IP alone matches the Railway-shaped client",
+          await call(guard3, real_ip=victim, xff=None) == 429)
 
-    # 11. trusted_hops=0: XFF ignored, the direct peer (10.0.0.1 in
-    #     this harness) is the only identity.
+    # Two visitors, same last XFF entry, same 100.64 peer.
+    clock_two = FakeClock()
+    guard_two = make_guard(clock_two, rate_limit=3)
+    visitor_a = "203.0.113.21"
+    visitor_b = "203.0.113.22"
+    statuses_a = [await call(guard_two, ip=visitor_a) for _ in range(3)]
+    check("distinct X-Real-IP values get distinct buckets",
+          statuses_a == [200, 200, 200]
+          and await call(guard_two, ip=visitor_a) == 429
+          and await call(guard_two, ip=visitor_b) == 200,
+          str(statuses_a))
+    check("one visitor over limit does not block the other",
+          set(guard_two._ips) == {visitor_a, visitor_b})
+
+    # 11. No usable header: private / loopback / CGNAT peers share one
+    #     unknown bucket. A public peer is used only when headers do not
+    #     yield an address. trusted_hops cannot select the last XFF entry.
     clock4 = FakeClock()
-    guard4 = make_guard(clock4, trusted_hops=0)
-    for i in range(5):
-        await call(guard4, xff=f"203.0.113.{i}")
-    check("trusted_hops=0 keys everything on the peer",
-          await call(guard4, xff="198.51.100.9") == 429)
-    check("trusted_hops=0 tracks only the peer",
-          set(guard4._ips) == {"10.0.0.1"}, str(set(guard4._ips)))
+    guard4 = make_guard(clock4, rate_limit=3)
+    headerless = [
+        ("100.64.1.5", 1111),
+        ("100.64.8.8", 2222),
+        ("10.0.0.1", 3333),
+        ("127.0.0.1", 4444),
+    ]
+    headerless_statuses = [
+        await call(guard4, ip=None, peer=peer) for peer in headerless]
+    check("headerless private and CGNAT peers share the unknown bucket",
+          headerless_statuses == [200, 200, 200, 429],
+          str(headerless_statuses))
+    check("unknown bucket is not a peer address",
+          set(guard4._ips) == {"unknown"}, str(set(guard4._ips)))
+    check("link-local peer also uses the unknown bucket",
+          await call(guard4, ip=None, peer=("169.254.1.1", 1)) == 429)
+    check("unknown bucket does not block a real visitor",
+          await call(guard4, ip="203.0.113.40") == 200)
+    check("visitor bucket stays separate from unknown",
+          set(guard4._ips) == {"unknown", "203.0.113.40"})
+
+    clock_pub = FakeClock()
+    guard_pub = make_guard(clock_pub, rate_limit=2)
+    await call(guard_pub, ip=None, peer=("1.2.3.4", 9))
+    await call(guard_pub, ip=None, peer=("1.2.3.4", 9))
+    check("public peer is the key when headers are absent",
+          await call(guard_pub, ip=None, peer=("1.2.3.4", 9)) == 429)
+    check("a different public peer is a different key",
+          await call(guard_pub, ip=None, peer=("8.8.8.8", 9)) == 200
+          and "unknown" not in guard_pub._ips
+          and "1.2.3.4" in guard_pub._ips)
+
+    clock_hops = FakeClock()
+    guard_hops = make_guard(clock_hops, rate_limit=2, trusted_hops=2)
+    await call(guard_hops, ip=victim)
+    await call(guard_hops, ip=victim)
+    check("trusted_hops does not select the shared XFF hop",
+          await call(guard_hops, ip=victim) == 429
+          and victim in guard_hops._ips
+          and RAILWAY_HOP not in guard_hops._ips)
+    check("trusted_hops does not let one visitor block another",
+          await call(guard_hops, ip="198.51.100.77") == 200)
 
     # 12. TTL expiry: an idle IP's state (and strikes) is forgotten.
     clock5 = FakeClock()
@@ -257,8 +370,10 @@ async def main():
     check("permanent block survives eviction",
           bad in guard6._ips and await call(guard6, ip=bad) == 429)
 
-    # 14. Per-IP concurrency cap: one client's excess is 503 while
-    #     another client still gets through (global cap is higher).
+    # 14. Per-IP concurrency cap is per visitor. Both requests share
+    #     the Railway hop and the 100.64 peer; only the X-Real-IP differs.
+    #     One client's excess is 503 while another client still gets
+    #     through (global cap is higher).
     clock7 = FakeClock()
     release7 = asyncio.Event()
 
@@ -279,9 +394,199 @@ async def main():
           await call(guard7, ip="203.0.113.77") == 503)
     other7 = asyncio.create_task(call(guard7, ip="203.0.113.78"))
     await asyncio.sleep(0.05)
+    check("per-visitor concurrency keys are the visitors, not the hop",
+          set(guard7._ips) == {"203.0.113.77", "203.0.113.78"})
     release7.set()
     check("first same-IP request completes 200", await first7 == 200)
     check("other-IP request completes 200", await other7 == 200)
+
+    # 15. X-Real-IP absent: first XFF entry, never the last.
+    clock_xff = FakeClock()
+    guard_xff = make_guard(clock_xff, rate_limit=2)
+    await call(guard_xff, real_ip=None, xff=f"{victim}, 198.51.100.50")
+    await call(guard_xff, real_ip=None, xff=f"{victim}, 198.51.100.50")
+    check("absent X-Real-IP keys on the first XFF entry",
+          await call(guard_xff, real_ip=None,
+                     xff=f"{victim}, 198.51.100.50") == 429
+          and victim in guard_xff._ips
+          and "198.51.100.50" not in guard_xff._ips)
+    check("absent X-Real-IP does not key on the last XFF entry",
+          await call(guard_xff, real_ip=None,
+                     xff=f"198.51.100.9, {victim}") == 200)
+    guard_blank = make_guard(FakeClock(), rate_limit=5)
+    await call(guard_blank, real_ip=None, xff=f", {victim}")
+    check("blank first XFF entry falls through to unknown, not a later IP",
+          set(guard_blank._ips) == {"unknown"})
+
+    # 16. Malformed X-Real-IP falls through to the first XFF entry.
+    clock_bad = FakeClock()
+    guard_bad = make_guard(clock_bad, rate_limit=3)
+    bad_values = ["not-an-ip", f"{victim}:443", f"{victim}, {RAILWAY_HOP}",
+                  "203.0.113.007", "", "   ", f"[{victim}]:80"]
+    bad_statuses = [
+        await call(guard_bad, real_ip=bad, xff=f"{victim}, {RAILWAY_HOP}")
+        for bad in bad_values]
+    check("malformed X-Real-IP falls through to the first XFF entry",
+          bad_statuses[:3] == [200, 200, 200]
+          and bad_statuses[3] == 429
+          and victim in guard_bad._ips
+          and RAILWAY_HOP not in guard_bad._ips,
+          str(bad_statuses))
+    check("later malformed X-Real-IP values stay on that same XFF key",
+          all(status == 429 for status in bad_statuses[3:]))
+
+    # 17. Repeated headers and comma-joined values.
+    clock_dup = FakeClock()
+    guard_dup = make_guard(clock_dup, rate_limit=5)
+    await call(guard_dup,
+               real_ip=["203.0.113.10", "198.51.100.9"],
+               xff=f"203.0.113.50, {RAILWAY_HOP}")
+    check("conflicting X-Real-IP lines fall through to the first XFF entry",
+          set(guard_dup._ips) == {"203.0.113.50"})
+    clock_mix = FakeClock()
+    guard_mix = make_guard(clock_mix, rate_limit=5)
+    await call(guard_mix, real_ip=["203.0.113.10", "not-an-ip"],
+               xff=f"198.51.100.70, {RAILWAY_HOP}")
+    check("one valid X-Real-IP line plus junk falls through",
+          set(guard_mix._ips) == {"198.51.100.70"})
+
+    clock_same = FakeClock()
+    guard_same = make_guard(clock_same, rate_limit=2)
+    await call(guard_same,
+               real_ip=["203.0.113.10", "  203.0.113.10  "],
+               xff=f"198.51.100.9, {RAILWAY_HOP}")
+    await call(guard_same, real_ip="203.0.113.10",
+               xff=f"8.8.8.8, {RAILWAY_HOP}")
+    check("agreeing X-Real-IP lines win over X-Forwarded-For",
+          await call(guard_same, real_ip="203.0.113.10",
+                     xff=f"1.2.3.4, {RAILWAY_HOP}") == 429
+          and set(guard_same._ips) == {"203.0.113.10"})
+
+    clock_comma = FakeClock()
+    guard_comma = make_guard(clock_comma, rate_limit=5)
+    await call(guard_comma, real_ip="203.0.113.10, 203.0.113.10",
+               xff=f"198.51.100.20, {RAILWAY_HOP}")
+    check("comma-joined X-Real-IP is invalid and falls through",
+          set(guard_comma._ips) == {"198.51.100.20"})
+
+    clock_lines = FakeClock()
+    guard_lines = make_guard(clock_lines, rate_limit=5)
+    await call(guard_lines, real_ip=None,
+               xff=[f"203.0.113.10, {RAILWAY_HOP}", "198.51.100.99"])
+    check("repeated XFF lines keep the first entry, not the last line",
+          set(guard_lines._ips) == {"203.0.113.10"})
+
+    # 18. IPv6 forms, brackets, whitespace, and IPv4-mapped addresses.
+    clock_v6 = FakeClock()
+    guard_v6 = make_guard(clock_v6, rate_limit=4)
+    v6_forms = ["2001:db8::1", "[2001:db8::1]", "  2001:db8::1  ",
+                "2001:0db8:0000::1"]
+    v6_statuses = [
+        await call(guard_v6, real_ip=form,
+                   xff=f"198.51.100.1, {RAILWAY_HOP}")
+        for form in v6_forms]
+    check("IPv6 spellings and brackets share one bucket",
+          v6_statuses == [200, 200, 200, 200]
+          and set(guard_v6._ips) == {"2001:db8::1"},
+          str((v6_statuses, set(guard_v6._ips))))
+    check("another IPv6 visitor is a different bucket",
+          await call(guard_v6, real_ip="2001:db8::2",
+                     xff=f"2001:db8::1, {RAILWAY_HOP}") == 200)
+
+    clock_map = FakeClock()
+    guard_map = make_guard(clock_map, rate_limit=2)
+    await call(guard_map, real_ip="::ffff:203.0.113.7",
+               xff=f"198.51.100.1, {RAILWAY_HOP}")
+    await call(guard_map, real_ip="203.0.113.7",
+               xff=f"8.8.8.8, {RAILWAY_HOP}")
+    check("IPv4-mapped IPv6 shares the IPv4 visitor bucket",
+          await call(guard_map, real_ip="203.0.113.7",
+                     xff=f"1.1.1.1, {RAILWAY_HOP}") == 429
+          and set(guard_map._ips) == {"203.0.113.7"})
+
+    clock_ws = FakeClock()
+    guard_ws = make_guard(clock_ws, rate_limit=2)
+    await call(guard_ws, real_ip="  203.0.113.10  ",
+               xff=f"198.51.100.1, {RAILWAY_HOP}")
+    await call(guard_ws, real_ip="203.0.113.10",
+               xff=f"198.51.100.2, {RAILWAY_HOP}")
+    check("whitespace around X-Real-IP does not split the bucket",
+          await call(guard_ws, real_ip="203.0.113.10") == 429
+          and set(guard_ws._ips) == {"203.0.113.10"})
+
+    # X-Real-IP still wins when the peer itself is a public address.
+    clock_win = FakeClock()
+    guard_win = make_guard(clock_win, rate_limit=2)
+    await call(guard_win, real_ip="203.0.113.10",
+               xff=f"1.2.3.4, {RAILWAY_HOP}", peer=("8.8.8.8", 1))
+    await call(guard_win, real_ip="203.0.113.10",
+               xff=None, peer=("8.8.8.8", 1))
+    check("X-Real-IP wins over a public peer",
+          await call(guard_win, real_ip="203.0.113.10",
+                     peer=("8.8.8.8", 1)) == 429
+          and "8.8.8.8" not in guard_win._ips
+          and "203.0.113.10" in guard_win._ips)
+
+    # 19. Startup self-check: one line, no addresses, warning only when
+    #     the ignored env var is set. Does not contact the network.
+    log = logging.getLogger("coffee_mcp.abuse_guard")
+    captured = []
+
+    class _Capture(logging.Handler):
+        def emit(self, record):
+            captured.append(record)
+
+    handler = _Capture(level=logging.DEBUG)
+    log.addHandler(handler)
+    previous_level = log.level
+    previous_propagate = log.propagate
+    log.setLevel(logging.DEBUG)
+    log.propagate = False
+    try:
+        sample = make_guard(
+            FakeClock(), rate_limit=60, rate_window=60.0,
+            max_body_bytes=65536, max_concurrency=32,
+            max_concurrency_per_ip=8, state_ttl=3600.0,
+            max_tracked_ips=10000)
+        log_startup_policy(sample, xff_trusted_hops_set=False)
+        check("startup self-check is one line", len(captured) == 1)
+        line = captured[0].getMessage()
+        check("startup line names the header, peer rule, and limits",
+              "X-Real-IP" in line
+              and "first X-Forwarded-For" in line
+              and "unknown" in line
+              and "CGNAT" in line
+              and "rate_limit=60 per 60s" in line
+              and "max_body_bytes=65536" in line
+              and "max_concurrency=32" in line
+              and "max_concurrency_per_ip=8" in line
+              and "state_ttl=3600s" in line
+              and "max_tracked_ips=10000" in line)
+        check("startup line contains no addresses",
+              "100.64" not in line and _IPV4.search(line) is None
+              and "::" not in line)
+        check("startup without MCP_XFF_TRUSTED_HOPS is info",
+              captured[0].levelno == logging.INFO)
+        captured.clear()
+        log_startup_policy(sample, xff_trusted_hops_set=True)
+        warned = captured[0].getMessage()
+        check("startup warns once when MCP_XFF_TRUSTED_HOPS is set",
+              len(captured) == 1
+              and captured[0].levelno == logging.WARNING
+              and "MCP_XFF_TRUSTED_HOPS is set and ignored" in warned
+              and _IPV4.search(warned) is None)
+        check("env helper ignores an empty MCP_XFF_TRUSTED_HOPS",
+              xff_trusted_hops_configured({}) is False
+              and xff_trusted_hops_configured(
+                  {"MCP_XFF_TRUSTED_HOPS": ""}) is False
+              and xff_trusted_hops_configured(
+                  {"MCP_XFF_TRUSTED_HOPS": "  "}) is False
+              and xff_trusted_hops_configured(
+                  {"MCP_XFF_TRUSTED_HOPS": "1"}) is True)
+    finally:
+        log.removeHandler(handler)
+        log.setLevel(previous_level)
+        log.propagate = previous_propagate
 
     print("\nALL ABUSE GUARD TESTS PASSED")
 

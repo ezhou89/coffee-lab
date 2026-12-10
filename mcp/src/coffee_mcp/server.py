@@ -29,16 +29,21 @@ HTTP-mode environment:
 Abuse guard (HTTP mode, see abuse_guard.py): per-IP rate limit with
 escalating temporary blocks (1/5/15 min), permanent block at strike 3,
 request body cap, per-IP concurrency cap, and a global concurrency
-backstop. Client IP comes from the END of X-Forwarded-For (the first
-entry is spoofable); per-IP state expires instead of accumulating.
+backstop. The client key is X-Real-IP when that header is one valid
+address. If it is absent or invalid, the first X-Forwarded-For entry
+is used when that entry is one valid address. A private, loopback, or
+CGNAT peer is not the key. If no usable address is left, the request
+shares one unknown bucket and is still served. Per-IP state expires
+instead of accumulating. MCP_XFF_TRUSTED_HOPS is ignored when set;
+startup logs one line naming the key, the peer rule, and the limits.
 Tunables:
   MCP_RATE_LIMIT             requests per window per IP (default 60).
   MCP_RATE_WINDOW_SECONDS    rate window in seconds (default 60).
   MCP_MAX_BODY_BYTES         max request body bytes (default 65536).
   MCP_MAX_CONCURRENCY        global in-flight backstop (default 32).
   MCP_MAX_CONCURRENCY_PER_IP per-IP in-flight cap (default 8).
-  MCP_XFF_TRUSTED_HOPS       trusted proxy hops for XFF (default 1;
-                             0 ignores XFF and uses the direct peer).
+  MCP_XFF_TRUSTED_HOPS       ignored. Startup warns when it is set.
+                             It does not select a client address.
   MCP_STATE_TTL_SECONDS      idle per-IP state lifetime (default 3600).
   MCP_MAX_TRACKED_IPS        per-IP state table cap (default 10000).
 """
@@ -52,7 +57,11 @@ from pathlib import Path
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
-from coffee_mcp.abuse_guard import AbuseGuardMiddleware
+from coffee_mcp.abuse_guard import (
+    AbuseGuardMiddleware,
+    log_startup_policy,
+    xff_trusted_hops_configured,
+)
 
 mcp = MCPServer(
     name="coffee-mcp",
@@ -194,9 +203,13 @@ def _run_http() -> None:
             max_concurrency=_int_env("MCP_MAX_CONCURRENCY", 32),
             max_concurrency_per_ip=_int_env(
                 "MCP_MAX_CONCURRENCY_PER_IP", 8),
-            trusted_hops=_int_env("MCP_XFF_TRUSTED_HOPS", 1),
             state_ttl=float(_int_env("MCP_STATE_TTL_SECONDS", 3600)),
             max_tracked_ips=_int_env("MCP_MAX_TRACKED_IPS", 10000),
+        )
+        # One operator line. Does not probe the network or refuse to start.
+        log_startup_policy(
+            guarded,
+            xff_trusted_hops_set=xff_trusted_hops_configured(),
         )
         config = uvicorn.Config(
             guarded,

@@ -15,17 +15,55 @@ hardened 2026-12-10:
     line (IP, ISO timestamp, strike count — nothing else personal).
 
 Client IP — read this before changing it:
-  The FIRST X-Forwarded-For entry is attacker-controlled (any client
-  can prepend whatever it likes) and is never trusted here. Proxies
-  append the address they observed, so the entry written by the
-  outermost trusted proxy sits near the END of the chain. With
-  TRUSTED_PROXY_HOPS = 1 (the Railway deployment: one edge proxy in
-  front of the app), the client IP is the LAST XFF entry. If more
-  trusted proxies sit in front, raise the hop count: the IP is taken
-  that many entries from the end. With 0, XFF is ignored entirely and
-  the direct TCP peer is used. If the chain is shorter than the hop
-  count, the header cannot be trusted to the required depth and the
-  direct peer is used instead.
+  Each visitor needs their own bucket. Keying on an address every
+  visitor shares (Railway's edge hop, or the 100.64 peer) lets one
+  client use up the limit and the concurrency cap for everyone else.
+
+  1. X-Real-IP, when the header is present and every value is one
+     valid IPv4 or IPv6 address and those values all agree. Railway's
+     public-networking docs name this header as the client IP, and
+     Railway staff say the edge replaces an incoming X-Real-IP, so a
+     caller on the public path does not choose it. This code does not
+     assume the live service always sends the header: that has not
+     been observed here. A list, a port, junk, or two header lines
+     that name different addresses is invalid, and the guard moves on
+     to step 2. Whitespace is stripped. Bracketed IPv6 is accepted.
+     An IPv4-mapped IPv6 address is stored as IPv4, so both spellings
+     share a bucket.
+
+  2. The FIRST X-Forwarded-For entry, only when step 1 does not yield
+     an address, and only when that first entry is one valid IP.
+     Later entries are never the key. A Railway engineer described
+     the edge chain as the visitor first and Railway's own hop
+     second, and said the edge replaces an incoming X-Forwarded-For,
+     which is why the leftmost entry is the visitor rather than a
+     value the caller prepended. Railway does not document or
+     guarantee that chain, so this step is only the fallback.
+     Repeated X-Forwarded-For lines are joined in the order they
+     arrived; they are not collapsed to the last line. A blank or
+     invalid first entry is not skipped in favor of a later one.
+
+  3. The direct TCP peer, only when it is a globally reachable
+     address. Private, loopback, link-local, and CGNAT (100.64.0.0/10)
+     peers are not keys. On Railway the peer is a shared 100.64
+     address, and keying on it would put every visitor in one bucket.
+     Python's ipaddress marks that range as not globally reachable;
+     the CGNAT check is explicit so it does not depend on that.
+
+  4. Otherwise one shared "unknown" bucket. The request is not
+     rejected merely for a missing address, and it is not counted in
+     a real visitor's bucket. That bucket has the same rate limit and
+     concurrency cap as any other key, so unidentified clients share
+     those limits with each other only.
+
+  MCP_XFF_TRUSTED_HOPS and the trusted_hops argument are ignored. A
+  startup log line warns when the environment variable is set. Neither
+  one changes which address is the key.
+
+  A service in the same Railway project can open a private-network
+  connection and set either header itself. The edge does not rewrite
+  those requests. This deployment has one service, so that path is
+  unused today.
 
 State lifecycle:
   Per-IP state is in-memory per process (blocks reset on redeploy —
@@ -44,14 +82,16 @@ Configuration (environment, read by server.py):
   MCP_MAX_BODY_BYTES         max request body bytes (default 65536)
   MCP_MAX_CONCURRENCY        global in-flight backstop (default 32)
   MCP_MAX_CONCURRENCY_PER_IP per-IP in-flight cap (default 8)
-  MCP_XFF_TRUSTED_HOPS       trusted proxy hops for XFF (default 1)
+  MCP_XFF_TRUSTED_HOPS       ignored. Startup warns when it is set.
   MCP_STATE_TTL_SECONDS      idle per-IP state lifetime (default 3600)
   MCP_MAX_TRACKED_IPS        per-IP state table cap (default 10000)
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
+import os
 import time
 from collections import deque
 from datetime import datetime, timezone
@@ -75,28 +115,128 @@ class _IpState:
         self.in_flight = 0
 
 
-def _client_ip(scope, trusted_hops: int = 1) -> str:
-    """Resolve the client IP without trusting attacker-controlled data.
+# One bucket for requests that carry no usable client address.
+# Not an IP, so it cannot collide with a visitor key.
+UNKNOWN_CLIENT = "unknown"
 
-    See the module docstring: the first X-Forwarded-For entry is
-    spoofable and never used. With trusted_hops >= 1 the address is
-    taken that many entries from the END of the XFF chain (the part
-    appended by trusted proxies); trusted_hops = 0 (or a chain shorter
-    than the hop count) falls back to the direct TCP peer.
+# Railway's edge connects from this shared range. is_global is false
+# for it on current CPython; the membership test does not rely on that.
+_CGNAT_V4 = ipaddress.ip_network("100.64.0.0/10")
+
+
+def _parse_single_ip(raw: str) -> str | None:
+    """Canonical address, or None when raw is not exactly one IP.
+
+    Strips whitespace and one pair of brackets (IPv6). A list, a port,
+    or any other extra text is rejected. IPv4-mapped IPv6 is folded to
+    IPv4 so both spellings share a bucket.
+    """
+    text = raw.strip()
+    if not text or "," in text or any(ch.isspace() for ch in text):
+        return None
+    if text.startswith("[") and text.endswith("]"):
+        text = text[1:-1].strip()
+        if (not text or "," in text or any(ch.isspace() for ch in text)
+                or "[" in text or "]" in text):
+            return None
+    elif "[" in text or "]" in text:
+        # "[2001:db8::1]:443" and other port or junk forms.
+        return None
+    # Dotted IPv4 with a port. A bare IPv6 address has more than one colon.
+    if text.count(":") == 1 and "." in text:
+        return None
+    try:
+        parsed = ipaddress.ip_address(text)
+    except ValueError:
+        return None
+    if isinstance(parsed, ipaddress.IPv6Address) and parsed.ipv4_mapped is not None:
+        parsed = parsed.ipv4_mapped
+    return str(parsed)
+
+
+def _header_values(scope, name: bytes) -> list[str]:
+    """Every value of one header, in arrival order.
+
+    Repeated ASGI header lines are all kept. A dict built from the
+    header list would keep only the last line.
+    """
+    wanted = name.lower()
+    values: list[str] = []
+    for key, value in scope.get("headers") or []:
+        if key.lower() == wanted:
+            values.append(value.decode("latin-1"))
+    return values
+
+
+def _from_x_real_ip(scope) -> str | None:
+    """The X-Real-IP address, or None when the header is absent or unusable.
+
+    None covers both cases on purpose: a missing header and an invalid
+    one take the same next step. Conflicting repeated values are
+    unusable even when each value is itself a valid address.
+    """
+    values = _header_values(scope, b"x-real-ip")
+    if not values:
+        return None
+    parsed: list[str] = []
+    for value in values:
+        ip = _parse_single_ip(value)
+        if ip is None:
+            return None
+        parsed.append(ip)
+    if len(set(parsed)) != 1:
+        return None
+    return parsed[0]
+
+
+def _from_x_forwarded_for(scope) -> str | None:
+    """The first X-Forwarded-For entry, when that entry is one valid IP.
+
+    Used only after X-Real-IP did not yield an address. Repeated header
+    lines are joined in order so the leftmost entry stays first.
+    """
+    values = _header_values(scope, b"x-forwarded-for")
+    if not values:
+        return None
+    first = ",".join(values).split(",", 1)[0]
+    return _parse_single_ip(first)
+
+
+def _from_public_peer(scope) -> str | None:
+    """The TCP peer when it is globally reachable, else None.
+
+    Private, loopback, link-local, and CGNAT peers return None so they
+    cannot become a shared bucket.
     """
     client = scope.get("client")
-    peer = client[0] if client else "unknown"
-    if trusted_hops <= 0:
+    if not client:
+        return None
+    host = client[0]
+    if not isinstance(host, str):
+        return None
+    ip_text = _parse_single_ip(host)
+    if ip_text is None:
+        return None
+    addr = ipaddress.ip_address(ip_text)
+    if isinstance(addr, ipaddress.IPv4Address) and addr in _CGNAT_V4:
+        return None
+    if not addr.is_global:
+        return None
+    return ip_text
+
+
+def _client_ip(scope) -> str:
+    """Client key. See the module docstring for the order and why."""
+    real = _from_x_real_ip(scope)
+    if real is not None:
+        return real
+    forwarded = _from_x_forwarded_for(scope)
+    if forwarded is not None:
+        return forwarded
+    peer = _from_public_peer(scope)
+    if peer is not None:
         return peer
-    headers = dict(scope.get("headers") or [])
-    xff = headers.get(b"x-forwarded-for")
-    if not xff:
-        return peer
-    entries = [e.strip() for e in xff.decode("latin-1").split(",")]
-    entries = [e for e in entries if e]
-    if len(entries) < trusted_hops:
-        return peer
-    return entries[-trusted_hops]
+    return UNKNOWN_CLIENT
 
 
 async def _send_json(send, status: int, payload: dict,
@@ -133,7 +273,8 @@ class AbuseGuardMiddleware:
         self.max_body_bytes = max_body_bytes
         self.max_concurrency = max_concurrency
         self.max_concurrency_per_ip = max_concurrency_per_ip
-        self.trusted_hops = trusted_hops
+        # Ignored on purpose. See the module docstring.
+        del trusted_hops
         self.state_ttl = state_ttl
         self.max_tracked_ips = max_tracked_ips
         self.clock = clock
@@ -190,7 +331,7 @@ class AbuseGuardMiddleware:
             await self.app(scope, receive, send)
             return
 
-        ip = _client_ip(scope, self.trusted_hops)
+        ip = _client_ip(scope)
         now = self.clock()
         state = self._ips.setdefault(ip, _IpState())
         state.last_seen = now
@@ -333,3 +474,50 @@ class AbuseGuardMiddleware:
 
 class _OversizedAbort(Exception):
     """Internal: response already replaced with 413; stop the app."""
+
+
+def _fmt_num(value: float | int) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def xff_trusted_hops_configured(environ: dict | None = None) -> bool:
+    """True when MCP_XFF_TRUSTED_HOPS is set to a non-empty value.
+
+    An empty value is treated as unset. The value itself is never
+    applied and is not included in the startup log.
+    """
+    env = os.environ if environ is None else environ
+    raw = env.get("MCP_XFF_TRUSTED_HOPS")
+    return raw is not None and str(raw).strip() != ""
+
+
+def log_startup_policy(guard: AbuseGuardMiddleware, *,
+                       xff_trusted_hops_set: bool) -> None:
+    """Log the client-IP policy and the effective limits, once.
+
+    One line, no addresses, no network call, and no effect on whether
+    the process keeps starting. When MCP_XFF_TRUSTED_HOPS is set the
+    line is a warning and says the variable is ignored.
+    """
+    message = (
+        "abuse-guard client key is X-Real-IP when that header is one "
+        "valid address; if it is absent or invalid, the first "
+        "X-Forwarded-For entry is used; the last X-Forwarded-For entry "
+        "is never used; private, loopback, and CGNAT peers are not "
+        "keys; requests with no usable address share one unknown "
+        "bucket and are still served; "
+        f"rate_limit={_fmt_num(guard.rate_limit)} per "
+        f"{_fmt_num(guard.rate_window)}s; "
+        f"max_body_bytes={_fmt_num(guard.max_body_bytes)}; "
+        f"max_concurrency={_fmt_num(guard.max_concurrency)}; "
+        f"max_concurrency_per_ip={_fmt_num(guard.max_concurrency_per_ip)}; "
+        f"state_ttl={_fmt_num(guard.state_ttl)}s; "
+        f"max_tracked_ips={_fmt_num(guard.max_tracked_ips)}"
+    )
+    if xff_trusted_hops_set:
+        message += "; MCP_XFF_TRUSTED_HOPS is set and ignored"
+        logger.warning(message)
+    else:
+        logger.info(message)
