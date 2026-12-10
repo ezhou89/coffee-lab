@@ -1,0 +1,138 @@
+# Security gates (standing policy): five checks that run on every pull request
+# to the default branch and every push to it, whoever opened the PR (Cursor
+# Agent, Dependabot, Eugene, anyone). Each job name is stable so it can be made
+# a required status check. No secrets; the token is read-only.
+# Details: .github/security/README.md
+name: Security gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-gates-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  lockfile-sync:
+    # Gate 1: lockfiles match manifests (pnpm frozen-lockfile with pnpm's age check off for this step, npm ci --dry-run, uv lock --check).
+    name: security-gate-lockfile-sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0  # full history: the base commit is needed, and persist-credentials is off so a later git fetch could not authenticate on private repos
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.8'
+          enable-cache: false
+      - name: security-gate-lockfile-sync
+        run: |
+          # Run the gate script from the base commit when it exists there, so a PR
+          # cannot weaken the check that judges it by editing the script.
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/security_gates.py" 2>/dev/null; then
+            git show "$BASE_SHA:.github/scripts/security_gates.py" > "$RUNNER_TEMP/security_gates.py"
+          else
+            cp .github/scripts/security_gates.py "$RUNNER_TEMP/security_gates.py"
+          fi
+          python3 "$RUNNER_TEMP/security_gates.py" lockfile-sync
+
+  release-age:
+    # Gate 2: 14-day release age; confirmed security fixes warn; CISA KEV hard-blocks; lookup failures fail.
+    name: security-gate-release-age
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0  # full history: the base commit is needed, and persist-credentials is off so a later git fetch could not authenticate on private repos
+          persist-credentials: false
+      - name: security-gate-release-age
+        run: |
+          # Run the gate script from the base commit when it exists there, so a PR
+          # cannot weaken the check that judges it by editing the script.
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/security_gates.py" 2>/dev/null; then
+            git show "$BASE_SHA:.github/scripts/security_gates.py" > "$RUNNER_TEMP/security_gates.py"
+          else
+            cp .github/scripts/security_gates.py "$RUNNER_TEMP/security_gates.py"
+          fi
+          python3 "$RUNNER_TEMP/security_gates.py" release-age
+
+  install-scripts:
+    # Gate 3: packages with install or build scripts must be allowlisted.
+    name: security-gate-install-scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0  # full history: the base commit is needed, and persist-credentials is off so a later git fetch could not authenticate on private repos
+          persist-credentials: false
+      - name: security-gate-install-scripts
+        run: |
+          # Run the gate script from the base commit when it exists there, so a PR
+          # cannot weaken the check that judges it by editing the script.
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/security_gates.py" 2>/dev/null; then
+            git show "$BASE_SHA:.github/scripts/security_gates.py" > "$RUNNER_TEMP/security_gates.py"
+          else
+            cp .github/scripts/security_gates.py "$RUNNER_TEMP/security_gates.py"
+          fi
+          python3 "$RUNNER_TEMP/security_gates.py" install-scripts
+
+  allowed-packages:
+    # Gate 4: every lockfile package must be in .github/security/allowed-packages.txt.
+    name: security-gate-allowed-packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0  # full history: the base commit is needed, and persist-credentials is off so a later git fetch could not authenticate on private repos
+          persist-credentials: false
+      - name: security-gate-allowed-packages
+        run: |
+          # Run the gate script from the base commit when it exists there, so a PR
+          # cannot weaken the check that judges it by editing the script.
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/security_gates.py" 2>/dev/null; then
+            git show "$BASE_SHA:.github/scripts/security_gates.py" > "$RUNNER_TEMP/security_gates.py"
+          else
+            cp .github/scripts/security_gates.py "$RUNNER_TEMP/security_gates.py"
+          fi
+          python3 "$RUNNER_TEMP/security_gates.py" allowed-packages
+
+  deny-list:
+    # Gate 5: no lockfile entry may match .github/security/deny-list.txt.
+    name: security-gate-deny-list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0  # full history: the base commit is needed, and persist-credentials is off so a later git fetch could not authenticate on private repos
+          persist-credentials: false
+      - name: security-gate-deny-list
+        run: |
+          # Run the gate script from the base commit when it exists there, so a PR
+          # cannot weaken the check that judges it by editing the script.
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/security_gates.py" 2>/dev/null; then
+            git show "$BASE_SHA:.github/scripts/security_gates.py" > "$RUNNER_TEMP/security_gates.py"
+          else
+            cp .github/scripts/security_gates.py "$RUNNER_TEMP/security_gates.py"
+          fi
+          python3 "$RUNNER_TEMP/security_gates.py" deny-list
