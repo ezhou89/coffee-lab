@@ -7,7 +7,10 @@ labelled; no hallucinated combos. Bean-vs-cup frames tagged separately, never
 merged.
 
 Inputs (read-only):
-  - Native FlavorDB: ../system/data/flavordb.sqlite (Coffee 269, Arabica 11)
+  - Native FlavorDB: a flavor-lab checkout's system/data/flavordb.sqlite
+    (Coffee 269, Arabica 11). Path resolution: $FLAVORDB_PATH when set,
+    else ../flavor-lab/system/data/flavordb.sqlite relative to this repo
+    (a sibling flavor-lab checkout).
   - paper-data/roast-molecules-2024.json (Molecules 2024, PMC11477549)
   - paper-data/species-arabica-robusta-2020.json (Food Sci Biotechnol 2020, PMC7492344)
   - paper-data/extraction-methods.json (Foods 2023; Angeloni 2019 via FLORE ms)
@@ -26,9 +29,13 @@ import sqlite3
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)  # ~/workspace/flavor-research
 PAPER = os.path.join(HERE, "paper-data")
-FLAVORDB = os.path.join(ROOT, "system", "data", "flavordb.sqlite")
+# Native FlavorDB lives in the flavor-lab repo, not here. Default to a
+# sibling flavor-lab checkout; override with FLAVORDB_PATH.
+FLAVORDB = os.environ.get(
+    "FLAVORDB_PATH",
+    os.path.join(os.path.dirname(HERE), "flavor-lab", "system", "data",
+                 "flavordb.sqlite"))
 OUT_DB = os.path.join(HERE, "coffee.sqlite")
 OUT_MATRIX = os.path.join(HERE, "coffee_matrix.json")
 OUT_REPORT = os.path.join(HERE, "coffee-matrix-build-2026-12-06.md")
@@ -60,6 +67,11 @@ def native_molecules(name):
 
 
 def main():
+    if not os.path.exists(FLAVORDB):
+        sys.exit(
+            f"Native FlavorDB not found at {FLAVORDB}. Clone the "
+            "flavor-lab repo next to this one, or set FLAVORDB_PATH to "
+            "its system/data/flavordb.sqlite.")
     roast = load_json("roast-molecules-2024.json")
     species = load_json("species-arabica-robusta-2020.json")
     extraction = load_json("extraction-methods.json")

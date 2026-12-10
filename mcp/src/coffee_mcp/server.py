@@ -1,8 +1,9 @@
 """Coffee MCP server (standalone; stdio + Streamable HTTP).
 
 Exposes the Coffee Lab matrix query tools. Data comes from
-coffee_matrix.json at the repo root — the verified build output
-(48 cells, roast/extraction/species tests, mocha pairing counts).
+coffee_matrix.json — the verified build output (48 cells,
+roast/extraction/species tests, mocha pairing counts), bundled into
+the package as package data (see _load_matrix for resolution order).
 No flavor-graph bundle is needed for these tools; the mocha numbers
 are the matrix file's own verified counts, labelled as such.
 
@@ -27,11 +28,19 @@ HTTP-mode environment:
 
 Abuse guard (HTTP mode, see abuse_guard.py): per-IP rate limit with
 escalating temporary blocks (1/5/15 min), permanent block at strike 3,
-request body cap, and a global concurrency cap. Tunables:
-  MCP_RATE_LIMIT           requests per window per IP (default 60).
-  MCP_RATE_WINDOW_SECONDS  rate window in seconds (default 60).
-  MCP_MAX_BODY_BYTES       max request body bytes (default 65536).
-  MCP_MAX_CONCURRENCY      max in-flight requests (default 32).
+request body cap, per-IP concurrency cap, and a global concurrency
+backstop. Client IP comes from the END of X-Forwarded-For (the first
+entry is spoofable); per-IP state expires instead of accumulating.
+Tunables:
+  MCP_RATE_LIMIT             requests per window per IP (default 60).
+  MCP_RATE_WINDOW_SECONDS    rate window in seconds (default 60).
+  MCP_MAX_BODY_BYTES         max request body bytes (default 65536).
+  MCP_MAX_CONCURRENCY        global in-flight backstop (default 32).
+  MCP_MAX_CONCURRENCY_PER_IP per-IP in-flight cap (default 8).
+  MCP_XFF_TRUSTED_HOPS       trusted proxy hops for XFF (default 1;
+                             0 ignores XFF and uses the direct peer).
+  MCP_STATE_TTL_SECONDS      idle per-IP state lifetime (default 3600).
+  MCP_MAX_TRACKED_IPS        per-IP state table cap (default 10000).
 """
 from __future__ import annotations
 
@@ -59,17 +68,28 @@ mcp = MCPServer(
 
 
 def _load_matrix() -> dict:
+    # Resolution order:
+    #   1. COFFEE_MATRIX_PATH, when set (explicit override — e.g. Docker
+    #      points it at the repo-root build output).
+    #   2. The copy bundled inside this package (package data, shipped
+    #      in the wheel) — this is what makes a clean `uvx` install work
+    #      with no env vars and no checkout.
+    #   3. A coffee_matrix.json in a parent directory (running from a
+    #      coffee-lab checkout, where the root file is the build output).
     env = os.environ.get("COFFEE_MATRIX_PATH")
     if env and Path(env).exists():
         return json.loads(Path(env).read_text())
+    bundled = Path(__file__).resolve().parent / "coffee_matrix.json"
+    if bundled.exists():
+        return json.loads(bundled.read_text())
     for parent in Path(__file__).resolve().parents:
         cand = parent / "coffee_matrix.json"
         if cand.exists():
             return json.loads(cand.read_text())
-        cand = parent / "mcp" / ".." / "coffee_matrix.json"
     raise FileNotFoundError(
-        "coffee_matrix.json not found. Run from a coffee-lab checkout or "
-        "set COFFEE_MATRIX_PATH.")
+        "coffee_matrix.json not found. The bundled copy is missing from "
+        "the installed package; reinstall, run from a coffee-lab "
+        "checkout, or set COFFEE_MATRIX_PATH.")
 
 
 MATRIX = _load_matrix()
@@ -172,6 +192,11 @@ def _run_http() -> None:
             rate_window=float(_int_env("MCP_RATE_WINDOW_SECONDS", 60)),
             max_body_bytes=max_body,
             max_concurrency=_int_env("MCP_MAX_CONCURRENCY", 32),
+            max_concurrency_per_ip=_int_env(
+                "MCP_MAX_CONCURRENCY_PER_IP", 8),
+            trusted_hops=_int_env("MCP_XFF_TRUSTED_HOPS", 1),
+            state_ttl=float(_int_env("MCP_STATE_TTL_SECONDS", 3600)),
+            max_tracked_ips=_int_env("MCP_MAX_TRACKED_IPS", 10000),
         )
         config = uvicorn.Config(
             guarded,

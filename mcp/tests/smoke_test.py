@@ -1,6 +1,7 @@
 """Smoke test for the standalone coffee-mcp server.
 
-Run: COFFEE_MATRIX_PATH=/path/to/coffee_matrix.json uv run python tests/smoke_test.py
+Run: uv run python tests/smoke_test.py
+(COFFEE_MATRIX_PATH may be set to override the repo-root matrix.)
 """
 import asyncio
 import json
@@ -15,8 +16,8 @@ PARAMS = StdioServerParameters(
     env={**os.environ,
          "COFFEE_MATRIX_PATH": os.environ.get(
              "COFFEE_MATRIX_PATH",
-             str(__import__("pathlib").Path.home() /
-                 "workspace/flavor-research/coffee/coffee_matrix.json"))})
+             str(__import__("pathlib").Path(__file__).resolve().parents[2] /
+                 "coffee_matrix.json"))})
 
 
 def check(name, cond, detail=""):

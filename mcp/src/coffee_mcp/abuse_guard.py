@@ -1,6 +1,7 @@
 """Abuse guard for the hosted (HTTP) coffee-mcp endpoint.
 
-Pure-ASGI middleware implementing the abuse policy approved 2026-12-09:
+Pure-ASGI middleware implementing the abuse policy approved 2026-12-09,
+hardened 2026-12-10:
 
   - Per-IP rate limiting: RATE_LIMIT requests per RATE_WINDOW seconds
     (defaults: 60 requests / 60 s per IP).
@@ -8,21 +9,44 @@ Pure-ASGI middleware implementing the abuse policy approved 2026-12-09:
     strike 1 -> 60 s, strike 2 -> 300 s, strike 3 -> 900 s AND the IP
     is permanently blocked (the third strike never lifts).
   - Request body size cap (default 64 KiB) -> 413.
-  - Global concurrency cap (default 32 in-flight requests) -> 503.
-  - Every strike / block / oversize event is logged as one JSON line
-    (IP, ISO timestamp, strike count — nothing else personal).
+  - Per-IP concurrency cap (default 8 in-flight requests per IP)
+    -> 503, plus a global concurrency backstop (default 32) -> 503.
+  - Every strike / block / oversize / cap event is logged as one JSON
+    line (IP, ISO timestamp, strike count — nothing else personal).
 
-State is in-memory per process: blocks reset on redeploy, which is an
-accepted v1 trade-off for a read-only public data endpoint.
+Client IP — read this before changing it:
+  The FIRST X-Forwarded-For entry is attacker-controlled (any client
+  can prepend whatever it likes) and is never trusted here. Proxies
+  append the address they observed, so the entry written by the
+  outermost trusted proxy sits near the END of the chain. With
+  TRUSTED_PROXY_HOPS = 1 (the Railway deployment: one edge proxy in
+  front of the app), the client IP is the LAST XFF entry. If more
+  trusted proxies sit in front, raise the hop count: the IP is taken
+  that many entries from the end. With 0, XFF is ignored entirely and
+  the direct TCP peer is used. If the chain is shorter than the hop
+  count, the header cannot be trusted to the required depth and the
+  direct peer is used instead.
 
-Client IP: the first hop of X-Forwarded-For when present (Railway's
-edge sets it), otherwise the direct peer from the ASGI scope.
+State lifecycle:
+  Per-IP state is in-memory per process (blocks reset on redeploy —
+  an accepted trade-off for a read-only public data endpoint), but it
+  does NOT accumulate forever. An entry whose IP has been quiet for
+  STATE_TTL seconds (default 3600), is not permanently blocked, and
+  whose temporary block has expired is forgotten entirely (strikes
+  included). The table is also capped at MAX_TRACKED_IPS entries
+  (default 10000): beyond that, the least-recently-active forgettable
+  entries are evicted first. Permanent blocks are never evicted —
+  evicting one would silently lift it.
 
 Configuration (environment, read by server.py):
-  MCP_RATE_LIMIT           requests per window per IP (default 60)
-  MCP_RATE_WINDOW_SECONDS  window length in seconds (default 60)
-  MCP_MAX_BODY_BYTES       max request body bytes (default 65536)
-  MCP_MAX_CONCURRENCY      max simultaneous in-flight requests (default 32)
+  MCP_RATE_LIMIT             requests per window per IP (default 60)
+  MCP_RATE_WINDOW_SECONDS    window length in seconds (default 60)
+  MCP_MAX_BODY_BYTES         max request body bytes (default 65536)
+  MCP_MAX_CONCURRENCY        global in-flight backstop (default 32)
+  MCP_MAX_CONCURRENCY_PER_IP per-IP in-flight cap (default 8)
+  MCP_XFF_TRUSTED_HOPS       trusted proxy hops for XFF (default 1)
+  MCP_STATE_TTL_SECONDS      idle per-IP state lifetime (default 3600)
+  MCP_MAX_TRACKED_IPS        per-IP state table cap (default 10000)
 """
 from __future__ import annotations
 
@@ -39,22 +63,40 @@ PERMANENT_STRIKE = 3
 
 
 class _IpState:
-    __slots__ = ("hits", "strikes", "blocked_until", "permanent")
+    __slots__ = ("hits", "strikes", "blocked_until", "permanent",
+                 "last_seen", "in_flight")
 
     def __init__(self) -> None:
         self.hits: deque[float] = deque()
         self.strikes = 0
         self.blocked_until = 0.0
         self.permanent = False
+        self.last_seen = 0.0
+        self.in_flight = 0
 
 
-def _client_ip(scope) -> str:
+def _client_ip(scope, trusted_hops: int = 1) -> str:
+    """Resolve the client IP without trusting attacker-controlled data.
+
+    See the module docstring: the first X-Forwarded-For entry is
+    spoofable and never used. With trusted_hops >= 1 the address is
+    taken that many entries from the END of the XFF chain (the part
+    appended by trusted proxies); trusted_hops = 0 (or a chain shorter
+    than the hop count) falls back to the direct TCP peer.
+    """
+    client = scope.get("client")
+    peer = client[0] if client else "unknown"
+    if trusted_hops <= 0:
+        return peer
     headers = dict(scope.get("headers") or [])
     xff = headers.get(b"x-forwarded-for")
-    if xff:
-        return xff.decode("latin-1").split(",")[0].strip() or "unknown"
-    client = scope.get("client")
-    return client[0] if client else "unknown"
+    if not xff:
+        return peer
+    entries = [e.strip() for e in xff.decode("latin-1").split(",")]
+    entries = [e for e in entries if e]
+    if len(entries) < trusted_hops:
+        return peer
+    return entries[-trusted_hops]
 
 
 async def _send_json(send, status: int, payload: dict,
@@ -78,6 +120,10 @@ class AbuseGuardMiddleware:
                  permanent_strike: int = PERMANENT_STRIKE,
                  max_body_bytes: int = 65536,
                  max_concurrency: int = 32,
+                 max_concurrency_per_ip: int = 8,
+                 trusted_hops: int = 1,
+                 state_ttl: float = 3600.0,
+                 max_tracked_ips: int = 10000,
                  clock=time.monotonic):
         self.app = app
         self.rate_limit = rate_limit
@@ -86,9 +132,14 @@ class AbuseGuardMiddleware:
         self.permanent_strike = permanent_strike
         self.max_body_bytes = max_body_bytes
         self.max_concurrency = max_concurrency
+        self.max_concurrency_per_ip = max_concurrency_per_ip
+        self.trusted_hops = trusted_hops
+        self.state_ttl = state_ttl
+        self.max_tracked_ips = max_tracked_ips
         self.clock = clock
         self._ips: dict[str, _IpState] = {}
         self._in_flight = 0
+        self._last_purge = 0.0
 
     # -- logging ------------------------------------------------------
     def _log(self, event: str, ip: str, state: _IpState | None,
@@ -102,15 +153,51 @@ class AbuseGuardMiddleware:
         record.update(extra)
         logger.warning(json.dumps(record))
 
+    # -- state lifecycle ----------------------------------------------
+    def _forgettable(self, state: _IpState, now: float) -> bool:
+        """True when an entry may be dropped without lifting a block."""
+        return (not state.permanent
+                and now >= state.blocked_until
+                and state.in_flight == 0)
+
+    def _maybe_purge(self, now: float) -> None:
+        """Expire idle state (TTL) and cap the table size (LRU).
+
+        Runs when the table is over capacity, or at most once a
+        minute otherwise. Permanent blocks and active blocks are
+        never dropped.
+        """
+        over_cap = len(self._ips) > self.max_tracked_ips
+        if not over_cap and now - self._last_purge < 60.0:
+            return
+        self._last_purge = now
+        expired = [ip for ip, st in self._ips.items()
+                   if self._forgettable(st, now)
+                   and now - st.last_seen > self.state_ttl]
+        for ip in expired:
+            del self._ips[ip]
+        if len(self._ips) > self.max_tracked_ips:
+            droppable = sorted(
+                (st.last_seen, ip) for ip, st in self._ips.items()
+                if self._forgettable(st, now))
+            excess = len(self._ips) - self.max_tracked_ips
+            for _, ip in droppable[:excess]:
+                del self._ips[ip]
+
     # -- main entry ---------------------------------------------------
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
 
-        ip = _client_ip(scope)
+        ip = _client_ip(scope, self.trusted_hops)
         now = self.clock()
         state = self._ips.setdefault(ip, _IpState())
+        state.last_seen = now
+        # Purge after registering this IP so the table size check
+        # includes it; the current entry is the most recently active,
+        # so LRU eviction reaches it last.
+        self._maybe_purge(now)
 
         # Blocked? (permanent, or temporary block still running)
         if state.permanent or now < state.blocked_until:
@@ -150,7 +237,19 @@ class AbuseGuardMiddleware:
                                f"{self.max_body_bytes} bytes."})
                 return
 
-        # Global concurrency cap.
+        # Per-IP concurrency cap: one client must not hold every slot.
+        if state.in_flight >= self.max_concurrency_per_ip:
+            self._log("ip_concurrency_cap", ip, state,
+                      in_flight=state.in_flight)
+            await _send_json(
+                send, 503,
+                {"error": "server_busy",
+                 "detail": "Too many simultaneous requests from this "
+                           "IP; retry shortly."},
+                [(b"retry-after", b"1")])
+            return
+
+        # Global concurrency backstop.
         if self._in_flight >= self.max_concurrency:
             self._log("concurrency_cap", ip, state,
                       in_flight=self._in_flight)
@@ -222,12 +321,14 @@ class AbuseGuardMiddleware:
             await send(message)
 
         self._in_flight += 1
+        state.in_flight += 1
         try:
             await self.app(scope, counting_receive, guarded_send)
         except _OversizedAbort:
             pass
         finally:
             self._in_flight -= 1
+            state.in_flight -= 1
 
 
 class _OversizedAbort(Exception):
