@@ -1,4 +1,4 @@
-"""Coffee MCP server (standalone, stdio).
+"""Coffee MCP server (standalone; stdio + Streamable HTTP).
 
 Exposes the Coffee Lab matrix query tools. Data comes from
 coffee_matrix.json at the repo root — the verified build output
@@ -6,8 +6,24 @@ coffee_matrix.json at the repo root — the verified build output
 No flavor-graph bundle is needed for these tools; the mocha numbers
 are the matrix file's own verified counts, labelled as such.
 
-Run:  coffee-mcp           (after `uv sync` in mcp/)
+Run (stdio, default):  coffee-mcp           (after `uv sync` in mcp/)
        uvx --from "coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp" coffee-mcp
+
+Run (HTTP, for hosting):  MCP_TRANSPORT=http PORT=8000 coffee-mcp
+Serves the MCP endpoint at /mcp on 0.0.0.0:$PORT (Railway sets PORT).
+Stateless JSON-response mode: every request is independent, which is
+the right shape for a public, read-only endpoint behind a proxy.
+
+HTTP-mode environment:
+  MCP_TRANSPORT       "http" selects HTTP; anything else is stdio.
+  PORT                listen port (default 8000).
+  MCP_ALLOWED_HOSTS   comma-separated Host allowlist for the SDK's
+                      DNS-rebinding protection. Default is localhost
+                      only; set it to the public hostname when hosted
+                      (a ":*" suffix allows any port for that host).
+  MCP_ALLOWED_ORIGINS comma-separated Origin allowlist, same idea.
+                      Requests without an Origin header (native and
+                      server-to-server MCP clients) always pass.
 """
 from __future__ import annotations
 
@@ -16,6 +32,7 @@ import os
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 
 mcp = MCPServer(
     name="coffee-mcp",
@@ -85,8 +102,43 @@ def coffee_mocha_pairing() -> str:
     return _ok(MATRIX["tests"]["mocha_pairing"])
 
 
+def _csv_env(name: str) -> list[str]:
+    return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
+
+
+def _transport_security() -> TransportSecuritySettings:
+    """DNS-rebinding / origin protection for the HTTP transport.
+
+    Enabled unconditionally in HTTP mode. Hosts and origins come from
+    the environment so the same build runs locally (localhost default)
+    and hosted (public hostname) without code changes.
+    """
+    hosts = _csv_env("MCP_ALLOWED_HOSTS") or [
+        "127.0.0.1:*", "localhost:*", "[::1]:*",
+    ]
+    origins = _csv_env("MCP_ALLOWED_ORIGINS") or [
+        "http://127.0.0.1:*", "http://localhost:*",
+    ]
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=hosts,
+        allowed_origins=origins,
+    )
+
+
 def main() -> None:
-    mcp.run(transport="stdio")
+    if os.environ.get("MCP_TRANSPORT", "stdio").lower() == "http":
+        mcp.run(
+            transport="streamable-http",
+            host="0.0.0.0",
+            port=int(os.environ.get("PORT", "8000")),
+            streamable_http_path="/mcp",
+            stateless_http=True,
+            json_response=True,
+            transport_security=_transport_security(),
+        )
+    else:
+        mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":
