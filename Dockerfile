@@ -6,7 +6,9 @@
 # `uv sync --frozen`; the runtime image copies the finished tree, has
 # no git, and runs as a non-root user.
 
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
+# Base image pinned by digest (verified against GHCR 2026-12-10) so
+# builds are reproducible; bump the digest deliberately, not by drift.
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 AS builder
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git \
@@ -19,7 +21,7 @@ COPY coffee_matrix.json ./coffee_matrix.json
 WORKDIR /app/mcp
 RUN uv sync --frozen --no-dev
 
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
 
 WORKDIR /app
 COPY --from=builder /app ./

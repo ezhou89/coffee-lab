@@ -16,6 +16,11 @@ extraction ladder, species contrast, mocha pairing. See `mcp/README.md`.
 uvx --from "coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp" coffee-mcp
 ```
 
+The command works as-is: the matrix data is bundled into the package,
+so no checkout and no environment variables are needed.
+(`COFFEE_MATRIX_PATH` exists as an optional override — see
+`mcp/README.md`.)
+
 Configs for Claude Desktop, Claude Code, Cursor, and VS Code are in
 `mcp/clients/`. For flavor pairing, breakdowns, and live coffee-pairing
 computation against the whole graph, use the full server in
@@ -61,10 +66,13 @@ mocha pairing (Coffee ∩ Cocoa 125, verified).
 python3 build_matrix.py
 ```
 
-It reads the native FlavorDB from the Flavor Lab repo
-(`flavor-lab/system/data/flavordb.sqlite`, after `uv run flavor-system ingest`)
-plus `paper-data/*.json` in this repo, and regenerates `coffee.sqlite`,
-`coffee_matrix.json`, and the build report.
+It reads the native FlavorDB from a
+[flavor-lab](https://github.com/ezhou89/flavor-lab) checkout
+(`system/data/flavordb.sqlite` there, after `uv run flavor-system ingest`
+in that repo) plus `paper-data/*.json` in this repo, and regenerates
+`coffee.sqlite`, `coffee_matrix.json`, and the build report. The
+FlavorDB path defaults to a sibling `../flavor-lab` checkout; set
+`FLAVORDB_PATH` to point elsewhere.
 
 ## Related
 

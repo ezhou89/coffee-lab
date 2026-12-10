@@ -1,7 +1,7 @@
 # Roast-level aroma-active compounds — Molecules 2024, 29(19):4723
 
 **Source:** Obando, A.M. & Figueroa, J.G. "Effect of Roasting Level on the Development of Key Aroma-Active Compounds in Coffee." *Molecules* 2024, 29(19), 4723. DOI: 10.3390/molecules29194723 · PMCID: PMC11477549 · PMID: 39407651 · CC BY 4.0. Retrieved 2026-12-06.
-**Structured data:** [roast-molecules-2024.json](sandbox:/workspace/flavor-research/coffee/paper-data/roast-molecules-2024.json)
+**Structured data:** [roast-molecules-2024.json](roast-molecules-2024.json)
 
 ## Measurement frame — read this first
 

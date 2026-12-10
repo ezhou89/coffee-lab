@@ -1,8 +1,10 @@
 # Coffee MCP server (standalone)
 
 The Coffee Lab matrix over MCP — coffee tools only, no flavor-graph
-bundle needed. Data comes from `coffee_matrix.json` at the repo root
-(the verified build output).
+bundle needed. Data comes from `coffee_matrix.json` (the verified
+build output), bundled into the package as package data — an install
+carries its own copy, so no checkout and no environment variables
+are needed.
 
 ## Tools
 
@@ -20,6 +22,9 @@ bundle needed. Data comes from `coffee_matrix.json` at the repo root
 uvx --from "coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp" coffee-mcp
 ```
 
+That command works as-is — no checkout, no environment variables.
+The matrix data is bundled into the package (see above).
+
 Client configs: `clients/` (Claude Desktop, Claude Code, Cursor,
 VS Code — same shapes as flavor-lab's `mcp-server/clients/`).
 
@@ -31,8 +36,21 @@ uv sync
 uv run coffee-mcp
 ```
 
-(`uv.lock` is not shipped — it exceeds the push transport limit;
-`uv sync` regenerates it. The SDK pin lives in `pyproject.toml`.)
+(`uv sync` installs exactly the committed `uv.lock`. The SDK pin
+lives in `pyproject.toml`.)
+
+### Data resolution (override only)
+
+The server loads its matrix in this order:
+
+1. `COFFEE_MATRIX_PATH`, when set — an explicit override, e.g. the
+   Docker image points it at the repo-root build output.
+2. The copy bundled inside the installed package (the normal case).
+3. A `coffee_matrix.json` in a parent directory (running from a
+   coffee-lab checkout).
+
+You only need `COFFEE_MATRIX_PATH` if you deliberately want the
+server to read a different matrix file than the one it shipped with.
 
 ## Full server
 

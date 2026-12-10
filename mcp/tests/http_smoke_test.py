@@ -30,7 +30,7 @@ TOOLS = ["coffee_matrix", "coffee_roast_ladder", "coffee_extraction_ladder",
 
 MATRIX = os.environ.get(
     "COFFEE_MATRIX_PATH",
-    str(Path.home() / "workspace/flavor-research/coffee/coffee_matrix.json"))
+    str(Path(__file__).resolve().parents[2] / "coffee_matrix.json"))
 ENV = {**os.environ, "COFFEE_MATRIX_PATH": MATRIX}
 
 

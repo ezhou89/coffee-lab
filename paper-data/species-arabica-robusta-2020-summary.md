@@ -3,7 +3,7 @@
 **Source:** Procida G, Lagazio C, Cateni F, Zacchigna M, Cichelli A. "Characterization of Arabica and Robusta volatile coffees composition by reverse carrier gas headspace gas chromatography–mass spectrometry based on a statistical approach." *Food Science and Biotechnology* 2020;29(10):1319–1330. DOI: 10.1007/s10068-020-00779-7 · PMCID: PMC7492344 · PMID: 32999739.
 **Correction to the brief:** the journal is *Food Science and Biotechnology*, not *Food Science and Technology International* — same volume/pages/DOI, different journal.
 **Data:** full text via PMC plus the supplementary DOCX (Tables S1–S4, per-sample values for all 68 green and 84 roasted compounds), fetched from Springer static-content. Per-sample means/medians/ranges in the JSON were computed from those supplementary tables except where a note says "main text only". Values not in the paper or supplement are null — nothing was interpolated or guessed.
-**Structured data:** [species-arabica-robusta-2020.json](sandbox://workspace/flavor-research/coffee/paper-data/species-arabica-robusta-2020.json) — 28 compounds.
+**Structured data:** [species-arabica-robusta-2020.json](species-arabica-robusta-2020.json) — 28 compounds.
 
 ## Measurement frame — bean, not cup
 
