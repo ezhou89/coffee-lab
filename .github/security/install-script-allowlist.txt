@@ -6,6 +6,6 @@
 # pnpm's own allowBuilds (true = allow, false = blocked) also counts, and is
 # what pnpm itself enforces at install time.
 # Any change here is a security change and needs review.
-# Seeded 2026-12-10 from main so existing lockfiles pass; every seeded line still needs Eugene's review.
+# Seeded 2026-12-10 from main. Every seeded line still requires maintainer review.
 pypi:mcp allow  # mcp/uv.lock: git/url source is built locally
 pypi:mcp-types allow  # mcp/uv.lock: git/url source is built locally

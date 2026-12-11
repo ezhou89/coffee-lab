@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "paper:iccri-robusta-2024": {
+      "title": "Digital Imaging-Assisted Characterization for Identification of Robusta Coffee Clones",
+      "credit": "Akbar, Kuswanazia, Wibowo and Malik",
+      "url": "https://ccrjournal.com/index.php/ccrj/article/view/607",
+      "version": "2024-12-30",
+      "coverage": "Primary phenotype trial independently identifies BP 534, BP 936 and BP 939.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "paper:nemaya-2024": {
+      "title": "Respuesta de rebrotes de Coffea arabica a la injertación con patrones de Coffea canephora var. Nemaya",
+      "credit": "Bravo Sornoza et al.",
+      "url": "https://doi.org/10.37811/cl_rcm.v8i4.12322",
+      "version": "2024",
+      "coverage": "Primary experimental study identifies Nemaya as C. canephora rootstock.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "wasi:xanh-lun": {
+      "title": "Giới thiệu giống cà phê vối Xanh Lùn",
+      "credit": "Western Highlands Agriculture and Forestry Science Institute (WASI)",
+      "url": "https://wasi.org.vn/gioi-thieu-giong-ca-phe-voi-xanh-lun/",
+      "version": "Public breeder profile",
+      "coverage": "Independent Robusta identity confirmation.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "wcr:breeding-tools": {
+      "title": "Breeding Tools",
+      "credit": "World Coffee Research",
+      "url": "https://worldcoffeeresearch.org/programs/breeding-tools",
+      "version": "2026-12-11 snapshot",
+      "coverage": "Program links for marker and breeding platform releases.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "wcr:medium-density-panel-news": {
+      "title": "Faster Arabica breeding with a medium-density genotyping panel",
+      "credit": "World Coffee Research",
+      "url": "https://worldcoffeeresearch.org/news/new-tool-gives-arabica-breeders-a-faster-cheaper-way-to-select-better-coffee-trees",
+      "version": "2026-11-16",
+      "coverage": "Official release points to the Frontiers study and its data.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "paper:mdp-2026": {
+      "title": "A medium density SNP marker panel for Arabica Coffee (Coffea arabica L.)",
+      "credit": "World Coffee Research and study partners",
+      "url": "https://doi.org/10.3389/fpls.2026.1955056",
+      "version": "2026 version of record",
+      "coverage": "Arabica breeding and genomic identification. Data availability identifies NCBI SRA and Supplementary Table 7.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "paper:mdp-2026-supplement": {
+      "title": "Supplementary workbook for the Arabica medium-density SNP panel",
+      "credit": "World Coffee Research and study partners",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817149.1/Table1.xlsx",
+      "version": "PMC13817149 version 1",
+      "coverage": "Discovery-set germplasm coded names checked against the WCR catalog. Allele calls are in Supplementary Table 7 and were not transferred.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "ncbi:prjna1552268": {
+      "title": "BioProject PRJNA1552268",
+      "credit": "NCBI Sequence Read Archive; World Coffee Research and study partners",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1552268",
+      "version": "Referenced in the 2026 marker panel paper",
+      "coverage": "Published repository identifier for 94 discovery accessions. Raw genomic files are outside the evidence graph.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "genesys:catie-coffee": {
+      "title": "Caracterización de la colección núcleo de café en CATIE",
+      "credit": "CATIE and World Coffee Research",
+      "url": "https://www.genesys-pgr.org/datasets/4279150a-ed61-47bc-abdb-215c95d11259",
+      "version": "2026-12-11 snapshot",
+      "coverage": "Germplasm accession data and descriptor download. Graph reconciliation to named cultivar profiles still requires accession-level matching.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "awaiting_verification",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "paper:fingerprinting-2020": {
+      "title": "Authentication of Coffea arabica Varieties through DNA Fingerprinting and its Significance for the Coffee Sector",
+      "credit": "Pruvot-Woehl et al.",
+      "url": "https://doi.org/10.1093/jaocint/qsz003",
+      "version": "2020",
+      "coverage": "Fingerprinting publication linked from WCR's identity work. Sample table availability and row import remain pending.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "awaiting_verification",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "aroma:dryad-b8993h": {
+      "title": "Consumer preference data for black coffee",
+      "credit": "UC Davis Coffee Center study authors; Dryad",
+      "url": "https://doi.org/10.25338/B8993H",
+      "version": "Published on Dryad in 2023",
+      "coverage": "Independent consumer serving data; CATA, hedonic scales, pH, titratable acidity and brew properties. Coffee Lab's chocolate advisor maintains an aggregate export at paper-data/dryad-chocolate.json. No links to Heo sample IDs or compound concentrations.",
+      "questions": [
+        "tasting",
+        "sensory-vocabulary"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "paper:dryad-sensory": {
+      "title": "Consumer preferences for black coffee are spread over a wide range of brew strengths and extraction yields",
+      "credit": "Cotter et al.",
+      "url": "https://doi.org/10.1111/1750-3841.15561",
+      "version": "2021 journal version",
+      "coverage": "Linked publication for the independent Dryad dataset; key join scope is the deposited study and its serving codes.",
+      "questions": [
+        "tasting",
+        "sensory-vocabulary"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Factual identifier and attribution only. The underlying publication or dataset is linked."
+    },
+    "repo:makerere-kituza": {
+      "title": "Farmer adoption of three improved NARO–Kituza Robusta coffee varieties",
+      "credit": "Makerere University dissertation repository",
+      "url": "https://dissertations.mak.ac.ug/handle/20.500.12281/20765",
+      "version": "Public field survey dissertation",
+      "coverage": "Independent empirical corroboration for catalog identifiers.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual cultivar identifiers only. The source publication and its underlying materials are linked."
+    },
+    "paper:starmaya-2019": {
+      "title": "Starmaya: The First Arabica F1 Coffee Hybrid Produced Using Genetic Male Sterility",
+      "credit": "Georget et al.",
+      "url": "https://doi.org/10.3389/fpls.2019.01344",
+      "version": "2019 version of record",
+      "coverage": "Independent empirical corroboration for catalog identifiers.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual cultivar identifiers only. The source publication and its underlying materials are linked."
+    },
+    "wcr:arabica-release-2018": {
+      "title": "Varieties catalog goes global",
+      "credit": "World Coffee Research",
+      "url": "https://worldcoffeeresearch.org/news/2018/varieties-catalog-goes-global",
+      "version": "2018 release",
+      "coverage": "WCR reports 53 Arabica catalog entries at this historical expansion. Counts are version-specific.",
+      "questions": [
+        "bean-identity",
+        "lineage"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Public bibliographic link."
+    },
+    "paper:dryad-temperature": {
+      "title": "Impact of beverage temperature on consumer preferences for black coffee",
+      "credit": "Ristenpart, Cotter and Guinard",
+      "url": "https://doi.org/10.1038/s41598-022-23904-4",
+      "version": "2022 version of record",
+      "coverage": "Second study linked in the independent Dryad deposit.",
+      "questions": [
+        "tasting"
+      ],
+      "reuse": "metadata_only",
+      "rights": "Public bibliographic link."
+    }
+  },
+  "records": {
+    "cultivar:bp-534": {
+      "type": "cultivar",
+      "source": "paper:iccri-robusta-2024",
+      "locator": "Abstract, clone identifier BP 534",
+      "label": "BP 534",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/bp-534",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:bp-936": {
+      "type": "cultivar",
+      "source": "paper:iccri-robusta-2024",
+      "locator": "Abstract, clone identifier BP 936",
+      "label": "BP 936",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/bp-936",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:bp-939": {
+      "type": "cultivar",
+      "source": "paper:iccri-robusta-2024",
+      "locator": "Abstract, clone identifier BP 939",
+      "label": "BP 939",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/bp-939",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:nemaya": {
+      "type": "cultivar",
+      "source": "paper:nemaya-2024",
+      "locator": "Named C. canephora rootstock in methods and title",
+      "label": "Nemaya",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/nemaya",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:xanh-lun": {
+      "type": "cultivar",
+      "source": "wasi:xanh-lun",
+      "locator": "Vietnamese Robusta cultivar release",
+      "label": "Xanh Lùn",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/xanh-lun",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:bourbon-mayaguez-139": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, BM139",
+      "label": "Bourbon Mayaguez 139",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/bourbon-mayaguez-139",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:casiopea": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, CasiopeaHybrid",
+      "label": "Casiopea",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/casiopea",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:catimor-129": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Catimor129",
+      "label": "Catimor 129",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/catimor-129",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:catuai": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, CatuaiAmarelo_IAC86 and related Catuaí selections",
+      "label": "Catuaí",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/catuai",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:costa-rica-95": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, CostaRica95",
+      "label": "Costa Rica 95",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/costa-rica-95",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:esperanza": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Esperanzahybrid",
+      "label": "Esperanza",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/esperanza",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:iapar-59": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, IAPAR59",
+      "label": "IAPAR 59",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/iapar-59",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:java": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Java_T.21230",
+      "label": "Java",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/java",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:mibirizi": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Mbirizi",
+      "label": "Mibirizi",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/mibirizi",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:mundo-novo": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, MundoNovo379_19, named clone of cultivar",
+      "label": "Mundo Novo",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/mundo-novo",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:rab-c15": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, RABC15",
+      "label": "RAB C15",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/rab-c15",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:sl14": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, SL14_T.2747",
+      "label": "SL14",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/sl14",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:sl34": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Batian ancestry contains SL34",
+      "label": "SL34",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/sl34",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:typica": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, Typica_T.00996",
+      "label": "Typica",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/typica",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:villa-sarchi": {
+      "type": "cultivar",
+      "source": "paper:mdp-2026-supplement",
+      "locator": "Table1.xlsx, Sup Table 1. Germplasm, VillaSarchi",
+      "label": "Villa Sarchí",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/villa-sarchi",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:kr-8": {
+      "type": "cultivar",
+      "source": "repo:makerere-kituza",
+      "locator": "Named cultivar in title and methods",
+      "label": "Kituza Robusta 8",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-8",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:kr-9": {
+      "type": "cultivar",
+      "source": "repo:makerere-kituza",
+      "locator": "Named cultivar in title and methods",
+      "label": "Kituza Robusta 9",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-9",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:kr-10": {
+      "type": "cultivar",
+      "source": "repo:makerere-kituza",
+      "locator": "Named cultivar in title and methods",
+      "label": "Kituza Robusta 10",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-10",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    },
+    "cultivar:starmaya": {
+      "type": "cultivar",
+      "source": "paper:starmaya-2019",
+      "locator": "Named cultivar in title and methods",
+      "label": "Starmaya",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/starmaya",
+          "locator": "Original cultivar profile"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-11",
+  "baseline_source_count": 92,
+  "sources": {
+    "wcr:2024-annual-report": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2019": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2020": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2021": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2022": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2023": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:annual-report-2025": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:strategy-2021-2025": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:about-world-coffee-research": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:wcr-the-first-five-years-2012-2017": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:global-consultation-2020": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:resources": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "organizational",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:brewing-sustainability-quantifying-agricultural-r-d-investment-gaps-in-the-global-coffee-sector": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:coffees-innovation-crisis": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:agricultural-r-d-impact-at-scale": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:is-producing-more-coffee-good-or-bad-for-farmers": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:webinar-the-number-measuring-coffees-investment-gap": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:virtuous-agriculture": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sector_economics",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:a-new-way-to-think-about-climate-change": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:coffee-and-climate-toolbox": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:carbon-accounting-for-coffee-based-farming-systems": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:reducing-carbon": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:rethinking-carbon-accounting": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:the-shade-catalog": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:unlocking-sustainabilitys-collaborative-advantage": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:healthy-productive-and-environmentally-friendly-coffee-trees": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:future-proofing-the-farm-de-risking-coffee-renovation-with-climate-intelligence": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:replanting-arabica-coffee-farms": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:african-coffee-renaissance-summit-proceedings": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "breeding_program",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:global-research-priorities-2026": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "breeding_program",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:opportunities-for-robusta-variety-innovation": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "breeding_program",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:the-future-of-robusta-quality": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "breeding_program",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:good-practice-guide-coffee-nursery-management": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:good-practice-guide-seed-producers": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:good-practice-guides-supporting-videos": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:grafting-robusta": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:guide-for-good-agricultural-practices-for-seed-production-and-nurseries-in-the-phillipines": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:guide-to-running-a-profitable-seed-and-nursery-business": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:road-map-for-prioritized-investment-in-uganda-coffee-r-d-seed-systems": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:robusta-nursery-videos": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:quality-assurance-report": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:la-epidemia-roya-del-cafe": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "field_disease",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:prevention-and-control-of-coffee-leaf-rust": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "field_disease",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:rust-a-history": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "field_disease",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:arabica-roster": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "profile_directory",
+      "asset_status": "link_index",
+      "related": [],
+      "gap": "Use the roster and cultivar queries for identity crosswalks. Bulk traits, figures and notes remain link-only."
+    },
+    "wcr:robusta-roster": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "profile_directory",
+      "asset_status": "link_index",
+      "related": [],
+      "gap": "Use the roster and cultivar queries for identity crosswalks. Bulk traits, figures and notes remain link-only."
+    },
+    "wcr:coffee-varieties-catalog": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "profile_directory",
+      "asset_status": "link_index",
+      "related": [],
+      "gap": "Use the roster and cultivar queries for identity crosswalks. Bulk traits, figures and notes remain link-only."
+    },
+    "wcr:varieties-pdf": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "catalog_editions",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Artifact releases and links. The advertised counts and live listing counts are tracked separately."
+    },
+    "wcr:farmer-catalog": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "catalog_editions",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Artifact releases and links. The advertised counts and live listing counts are tracked separately."
+    },
+    "wcr:robusta-release": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "catalog_editions",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Artifact releases and links. The advertised counts and live listing counts are tracked separately."
+    },
+    "wcr:coffee-varieties-poster": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "figure",
+      "asset_status": "license_limited",
+      "related": [],
+      "gap": "Publisher artwork remains linked."
+    },
+    "wcr:wcr-catie-core-collection": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "germplasm",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:global-coffee-conservation-strategy": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "germplasm",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:checkcafe-nurseries": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "directory",
+      "asset_status": "link_index",
+      "related": [],
+      "gap": "Public lookup for named nurseries or verified seed lots. No reusable sample observations were verified."
+    },
+    "wcr:seed-lot-list": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "seed_and_nursery",
+      "data_class": "directory",
+      "asset_status": "link_index",
+      "related": [],
+      "gap": "Public lookup for named nurseries or verified seed lots. No reusable sample observations were verified."
+    },
+    "wcr:imlvt": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:imlvt-rust-release": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:imlvt-yield-release": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:webinar-imlvt-inital-global-results": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:innovea-cupping": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "innovea",
+      "data_class": "tasting_summary",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "WCR reports sample cupping but a reusable sample-level export was not verified."
+    },
+    "wcr:webinar-innovea-how-it-works": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "innovea",
+      "data_class": "prose_report",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Source supplies public context. No graph observation rows were verified."
+    },
+    "wcr:imlvt-cupping": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "tasting_summary",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "WCR summaries show trial protocols and aggregate results. Reusable sample-level cupping export was not verified."
+    },
+    "wcr:imlvt-cupping-2023": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "tasting_summary",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "WCR summaries show trial protocols and aggregate results. Reusable sample-level cupping export was not verified."
+    },
+    "wcr:sensory-lexicon": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sensory_lexicon",
+      "data_class": "sensory_reference",
+      "asset_status": "license_limited",
+      "related": [],
+      "gap": "Public originals and selected concept mappings. Full attribute list, definitions and recipes retain source terms."
+    },
+    "wcr:lexicon-2-release": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "sensory_lexicon",
+      "data_class": "sensory_reference",
+      "asset_status": "license_limited",
+      "related": [],
+      "gap": "Public originals and selected concept mappings. Full attribute list, definitions and recipes retain source terms."
+    },
+    "wcr:asic-2016-thinning": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "cup_quality",
+      "data_class": "sensory_chemistry_summary",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "The public report describes sensory and instrument work. Sample-level chemistry–sensory join keys, units, and use terms were not verified."
+    },
+    "wcr:sca-quality-2019": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "cup_quality",
+      "data_class": "sensory_chemistry_summary",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "The public report describes sensory and instrument work. Sample-level chemistry–sensory join keys, units, and use terms were not verified."
+    },
+    "wcr:potato-taste-defect": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "cup_quality",
+      "data_class": "literature_review",
+      "asset_status": "publication_only",
+      "related": [],
+      "gap": "Primary concentration evidence is linked through the Cain study and separate supporting file."
+    },
+    "wcr:cafeclima": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "multi_location_trial",
+      "data_class": "model_application",
+      "asset_status": "external_model",
+      "related": [
+        "wcr:imlvt",
+        "paper:imlvt-2026"
+      ],
+      "gap": "Public decision tool; a redistributable trial-level download is not evidenced by the tool."
+    },
+    "wcr:multiclass-classification-of-agro-ecological-zones-for-arabica-coffee": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "climate_and_farming",
+      "data_class": "model_publication",
+      "asset_status": "rows_unverified",
+      "related": [],
+      "gap": "Climate classification paper. Inputs and use terms not verified in the release inventory."
+    },
+    "wcr:coffea-arabica-genome": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "genomics",
+      "data_class": "sequence_files",
+      "asset_status": "license_limited",
+      "related": [],
+      "gap": "Two assembly releases have distinct terms and purposes. WCR identifies limits on Italian partnership data and prepublication terms for Red Bourbon."
+    },
+    "wcr:arabica-ldp-snp-marker-panel": {
+      "baseline": true,
+      "publisher_group": "wcr",
+      "program": "genomics",
+      "data_class": "marker_download",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "paper:fingerprinting-2020"
+      ],
+      "gap": "WCR explicitly offers downloads for research and genetic identification. A reusable assay and calls import was not attempted."
+    },
+    "paper:imlvt-2025": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "multi_location_trial",
+      "data_class": "primary_publication",
+      "asset_status": "identity_records",
+      "related": [
+        "paper:imlvt-2025-supplement",
+        "wcr:imlvt-rust-release"
+      ],
+      "gap": "Published trial measures rust, with cultivar identifiers in the graph."
+    },
+    "paper:imlvt-2025-supplement": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "multi_location_trial",
+      "data_class": "field_trait_workbook",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "paper:imlvt-2025"
+      ],
+      "gap": "Workbook verified with three sheets including row-level trial data. Only corroborating cultivar identifiers entered; separate file terms were not established."
+    },
+    "paper:imlvt-2026": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "multi_location_trial",
+      "data_class": "field_trait_publication",
+      "asset_status": "rows_unverified",
+      "related": [
+        "wcr:imlvt-yield-release",
+        "wcr:cafeclima"
+      ],
+      "gap": "Yield and rust study. Publication links a PDF supplement; artifact-level field row access and reuse not verified."
+    },
+    "sca:flavor-wheel": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "sensory_lexicon",
+      "data_class": "reference_graphic",
+      "asset_status": "license_limited",
+      "related": [
+        "wcr:sensory-lexicon"
+      ],
+      "gap": "Wheel and posters remain under their own terms."
+    },
+    "sca:flavor-perception": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "sensory_lexicon",
+      "data_class": "reference_graphic",
+      "asset_status": "license_limited",
+      "related": [
+        "wcr:sensory-lexicon"
+      ],
+      "gap": "Wheel and posters remain under their own terms."
+    },
+    "paper:chambers-2016": {
+      "baseline": true,
+      "publisher_group": "wcr_partnership",
+      "program": "sensory_lexicon",
+      "data_class": "primary_publication",
+      "asset_status": "rows_unverified",
+      "related": [
+        "wcr:sensory-lexicon"
+      ],
+      "gap": "Published descriptive sensory methods. Sample data and supplement rights unverified."
+    },
+    "lab:descriptor": {
+      "baseline": true,
+      "publisher_group": "coffee_lab",
+      "program": "sensory_lexicon",
+      "data_class": "local_concepts",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:sensory-lexicon"
+      ],
+      "gap": "Original descriptors and links, with no calibration recipes."
+    },
+    "embrapa:rondonia": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "wasi:trs1": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "wasi:xanh-lun": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "naro:kituza": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "paper:arabica-reseq": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "paper:iccri-robusta-2024": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "paper:nemaya-2024": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifiers corroborate named profile links. Trait tables were not imported from this source."
+    },
+    "paper:tadeu-2024": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "independent_chemistry",
+      "data_class": "green_bean_concentration",
+      "asset_status": "observation_rows",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Cultivar-group concentration means from raw beans. No paired sensory evaluations in this graph for those groups."
+    },
+    "paper:heo-2020": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "independent_brew_sensory",
+      "data_class": "compound_and_tasting_tables",
+      "asset_status": "observation_rows",
+      "related": [
+        "paper:heo-2019"
+      ],
+      "gap": "Compound concentration, relative volatile abundance, and observed bitterness on the published coffee preparations."
+    },
+    "paper:heo-2019": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "independent_brew_sensory",
+      "data_class": "tasting_tables",
+      "asset_status": "observation_rows",
+      "related": [
+        "paper:heo-2020"
+      ],
+      "gap": "Shared study codes with Heo 2020. Cocoa CATA participation is documented; cocoa intensity was not an endpoint."
+    },
+    "jecfa:methylpyrazine": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cup_quality",
+      "data_class": "compound_specification",
+      "asset_status": "identity_records",
+      "related": [
+        "pubchem:cids"
+      ],
+      "gap": "Odor report for the material; no coffee sample or dose–response observation."
+    },
+    "pubchem:cids": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "chemistry_registry",
+      "data_class": "public_identifier_registry",
+      "asset_status": "identity_records",
+      "related": [],
+      "gap": "Stable compound identifiers. Identifier records do not count as observations."
+    },
+    "paper:cain-2021": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cup_quality",
+      "data_class": "primary_publication",
+      "asset_status": "publication_only",
+      "related": [
+        "paper:cain-2021-supplement",
+        "wcr:potato-taste-defect"
+      ],
+      "gap": "Summarized sample association in the graph, full concentrations are in the supplement."
+    },
+    "paper:cain-2021-supplement": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cup_quality",
+      "data_class": "supplementary_concentrations",
+      "asset_status": "license_limited",
+      "related": [
+        "paper:cain-2021"
+      ],
+      "gap": "ACS Figshare deposit contains sample-level IPMP measurements under CC BY-NC 4.0."
+    },
+    "paper:jackels-2014": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cup_quality",
+      "data_class": "primary_publication",
+      "asset_status": "rows_unverified",
+      "related": [
+        "wcr:potato-taste-defect"
+      ],
+      "gap": "Related potato-defect research. Reusable sample rows were not verified."
+    },
+    "paper:mutarutwa-2020": {
+      "baseline": true,
+      "publisher_group": "independent",
+      "program": "cup_quality",
+      "data_class": "primary_publication",
+      "asset_status": "rows_unverified",
+      "related": [
+        "wcr:potato-taste-defect"
+      ],
+      "gap": "Related potato-defect research. Reusable sample rows were not verified."
+    },
+    "wcr:breeding-tools": {
+      "baseline": false,
+      "publisher_group": "wcr",
+      "program": "genomics",
+      "data_class": "program_index",
+      "asset_status": "publication_only",
+      "related": [
+        "wcr:medium-density-panel-news",
+        "wcr:arabica-ldp-snp-marker-panel"
+      ],
+      "gap": "See linked publications and repositories."
+    },
+    "wcr:medium-density-panel-news": {
+      "baseline": false,
+      "publisher_group": "wcr",
+      "program": "genomics",
+      "data_class": "release_announcement",
+      "asset_status": "publication_only",
+      "related": [
+        "paper:mdp-2026"
+      ],
+      "gap": "Official release links study and its supporting assets."
+    },
+    "paper:mdp-2026": {
+      "baseline": false,
+      "publisher_group": "wcr_partnership",
+      "program": "genomics",
+      "data_class": "primary_publication",
+      "asset_status": "publication_only",
+      "related": [
+        "paper:mdp-2026-supplement",
+        "ncbi:prjna1552268"
+      ],
+      "gap": "Links discovery-set sequencing and marker workbook."
+    },
+    "paper:mdp-2026-supplement": {
+      "baseline": false,
+      "publisher_group": "wcr_partnership",
+      "program": "genomics",
+      "data_class": "germplasm_and_genotype_workbook",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "paper:mdp-2026"
+      ],
+      "gap": "Workbook and germplasm sheet verified. Only named accession identity corroboration enters the graph."
+    },
+    "ncbi:prjna1552268": {
+      "baseline": false,
+      "publisher_group": "wcr_partnership",
+      "program": "genomics",
+      "data_class": "sequence_repository",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "paper:mdp-2026"
+      ],
+      "gap": "Run-level FASTQ is outside cultivar/flavor observations."
+    },
+    "genesys:catie-coffee": {
+      "baseline": false,
+      "publisher_group": "wcr_partnership",
+      "program": "germplasm",
+      "data_class": "accession_repository",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "wcr:wcr-catie-core-collection"
+      ],
+      "gap": "Has downloadable accession metadata and traits. Per-asset reuse and cultivar equivalence remain unverified."
+    },
+    "paper:fingerprinting-2020": {
+      "baseline": false,
+      "publisher_group": "wcr_partnership",
+      "program": "genomics",
+      "data_class": "primary_publication",
+      "asset_status": "rows_unverified",
+      "related": [
+        "wcr:arabica-ldp-snp-marker-panel"
+      ],
+      "gap": "Fingerprint reference study; full dataset import pending."
+    },
+    "aroma:dryad-b8993h": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "independent_brew_sensory",
+      "data_class": "sensation_and_bulk_brew_csv",
+      "asset_status": "machine_readable_linked",
+      "related": [
+        "paper:dryad-sensory",
+        "paper:dryad-temperature"
+      ],
+      "gap": "Joint tasting and bulk chemistry (pH and titratable acidity) are available in the deposit. The advisor handoff is an aggregate CATA export. Neither is compound-concentration evidence in this graph."
+    },
+    "paper:dryad-sensory": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "independent_brew_sensory",
+      "data_class": "primary_publication",
+      "asset_status": "publication_only",
+      "related": [
+        "aroma:dryad-b8993h"
+      ],
+      "gap": "Primary study for the separate Dryad deposit."
+    },
+    "repo:makerere-kituza": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifier evidence only. The study’s raw data are outside this graph."
+    },
+    "paper:starmaya-2019": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "cultivar_validation",
+      "data_class": "identity_evidence",
+      "asset_status": "identity_records",
+      "related": [
+        "wcr:coffee-varieties-catalog"
+      ],
+      "gap": "Identifier evidence only. The study’s raw data are outside this graph."
+    },
+    "wcr:arabica-release-2018": {
+      "baseline": false,
+      "publisher_group": "wcr",
+      "program": "variety_catalog",
+      "data_class": "catalog_editions",
+      "asset_status": "publication_only",
+      "related": [
+        "wcr:arabica-roster"
+      ],
+      "gap": "2018 historical report predates the advertised 55 and the observed 70 current Arabica listing links."
+    },
+    "paper:dryad-temperature": {
+      "baseline": false,
+      "publisher_group": "independent",
+      "program": "independent_brew_sensory",
+      "data_class": "primary_publication",
+      "asset_status": "publication_only",
+      "related": [
+        "aroma:dryad-b8993h"
+      ],
+      "gap": "Temperature analysis of the linked Dryad dataset; no compound concentration."
+    }
+  }
+}

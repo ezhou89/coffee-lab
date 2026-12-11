@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blend Dial | Coffee Lab</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 48rem; margin-inline: auto; padding: 2rem 1rem; }
+    h1 { font: 700 clamp(2.5rem, 7vw, 4rem)/1.1 Georgia, serif; margin-block: 0; }
+    section, fieldset { margin-block: 1.5rem; }
+    fieldset { padding: .75rem; border: 1px solid; border-radius: .6rem; }
+    label { display: inline-block; padding: .45rem; cursor: pointer; }
+    .method { display: none; }
+    #co-brew:checked ~ #co-brew-plan, #mix:checked ~ #mix-plan { display: block; }
+    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; list-style: none; padding: 0; }
+    .samples li { padding: .7rem; border: 1px solid; border-radius: .6rem; }
+    .samples strong { display: block; font-variant-numeric: tabular-nums; }
+    .ratings { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1rem; }
+    .ratings caption { text-align: left; font-weight: 700; }
+    .ratings th, .ratings td { text-align: left; padding: .25rem; }
+    .ratings input { box-sizing: border-box; width: 100%; font: inherit; padding: .25rem; }
+    @media (max-width: 24rem) { .samples { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Blend Dial</h1>
+  <p>Compare two blends of the same coffees against your usual coffee. The ratios set the recipe. You score what you taste.</p>
+  <p>Use your usual coffee as A and a second coffee as B. Keep the same two bags for both rounds.</p>
+
+  <p>For a starting recipe, steep medium grounds in 93 °C water for 4 minutes, then filter or decant fully.</p>
+
+  <fieldset>
+    <legend>Choose how to prepare the samples</legend>
+    <input id="co-brew" name="method" type="radio" checked><label for="co-brew">Brew together</label>
+    <input id="mix" name="method" type="radio"><label for="mix">Combine brewed liquids</label>
+
+    <div class="method" id="co-brew-plan">
+      <p>Ratios are A to B by dry grounds mass. Grind A and B separately at the same setting.
+        Mix the weighed grounds for each sample before adding water. Make three separate brews
+        with 20 g total grounds and 320 g water each.</p>
+      <ul class="samples" role="list">
+        <li><strong>100:0 baseline</strong> 20 g A + 0 g B</li>
+        <li><strong>80:20 blend</strong> 16 g A + 4 g B</li>
+        <li><strong>50:50 blend</strong> 10 g A + 10 g B</li>
+      </ul>
+    </div>
+
+    <div class="method" id="mix-plan">
+      <p>Ratios are A to B by finished beverage mass. Brew A and B in separate batches,
+        each with 20 g grounds and 320 g water. Then weigh and combine portions from those batches
+        to make three 50 g samples.</p>
+      <ul class="samples" role="list">
+        <li><strong>100:0 baseline</strong> 50 g brewed A + 0 g brewed B</li>
+        <li><strong>80:20 blend</strong> 40 g brewed A + 10 g brewed B</li>
+        <li><strong>50:50 blend</strong> 25 g brewed A + 25 g brewed B</li>
+      </ul>
+    </div>
+  </fieldset>
+
+  <section>
+    <h2>Taste and repeat</h2>
+    <ol>
+      <li>Pick one preparation for both rounds. Keep the brewer, grind setting, water,
+        water temperature and brew timing the same. Stir each finished sample and serve
+        equal 25 g pours at the same tasting temperature in identical cups. Use plain coffee.</li>
+      <li>Ask a helper to label the cups with unrelated codes and shuffle them.
+        Taste in that order, rinsing with water between cups. If you prepare your own cups,
+        cover the labels, shuffle them and record that you prepared the samples yourself.</li>
+      <li>Give each coded cup separate scores for cocoa intensity, liking, and bitterness
+        before revealing the codes.</li>
+      <li>Repeat with fresh brews and a new order. After each reveal, compare each blend
+        with the A-only baseline. Treat higher cocoa intensity in both rounds as a result
+        for your cups. Compare liking separately. Ties or mixed scores give no clear result.</li>
+    </ol>
+    <p id="rating-scale">Cocoa intensity: 0 = absent, 5 = very strong.
+      Liking: 1 = dislike, 5 = like. Bitterness: 1 = low, 5 = high.</p>
+    <table class="ratings" aria-describedby="rating-scale">
+      <caption>Round 1</caption>
+      <thead><tr><th id="r1-code" scope="col">Cup code</th><th id="r1-cocoa" scope="col">Cocoa</th><th id="r1-liking" scope="col">Liking</th><th id="r1-bitter" scope="col">Bitterness</th></tr></thead>
+      <tbody>
+        <tr aria-label="Cup 1">
+          <td><input type="text" aria-label="Round 1, cup 1, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 1, cup 1, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 1, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 1, bitterness"></td>
+        </tr>
+        <tr aria-label="Cup 2">
+          <td><input type="text" aria-label="Round 1, cup 2, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 1, cup 2, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 2, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 2, bitterness"></td>
+        </tr>
+        <tr aria-label="Cup 3">
+          <td><input type="text" aria-label="Round 1, cup 3, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 1, cup 3, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 3, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 1, cup 3, bitterness"></td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="ratings" aria-describedby="rating-scale">
+      <caption>Round 2</caption>
+      <thead><tr><th id="r2-code" scope="col">Cup code</th><th id="r2-cocoa" scope="col">Cocoa</th><th id="r2-liking" scope="col">Liking</th><th id="r2-bitter" scope="col">Bitterness</th></tr></thead>
+      <tbody>
+        <tr aria-label="Cup 1">
+          <td><input type="text" aria-label="Round 2, cup 1, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 2, cup 1, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 1, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 1, bitterness"></td>
+        </tr>
+        <tr aria-label="Cup 2">
+          <td><input type="text" aria-label="Round 2, cup 2, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 2, cup 2, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 2, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 2, bitterness"></td>
+        </tr>
+        <tr aria-label="Cup 3">
+          <td><input type="text" aria-label="Round 2, cup 3, cup code"></td>
+          <td><input type="number" min="0" max="5" aria-label="Round 2, cup 3, cocoa intensity"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 3, liking"></td>
+          <td><input type="number" min="1" max="5" aria-label="Round 2, cup 3, bitterness"></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The two ratios are trial settings. Results describe your cups and palate. To try
+      the other preparation, repeat the two-round test with its own baseline.</p>
+  </section>
+
+  <section>
+    <h2>What the studies tested</h2>
+    <p>A 2019 experiment used four sets of ground-coffee blends at two brew
+      concentrations. Five selected tasters rated the filtered drinks for taste,
+      bitterness and overall impression. This supports testing the cups directly.
+      The panel used specific Arabica, Conilon and commercial coffees.
+      <a href="https://doi.org/10.5935/1806-6690.20190041">Ground-coffee blend study</a></p>
+    <p>A 2025 panel evaluated espresso-based drinks tasted with chocolates of different
+      cocoa percentages. Those results apply to the products served together. Mixing
+      drinks after brewing and extracting ingredients together are different preparations.
+      <a href="https://doi.org/10.21325/jotags.2025.1584">Coffee and chocolate pairing study</a></p>
+    <p>Dry grounds share measures the dose entering the brewer. Finished beverage share
+      measures the pour. Use the tasting scores to describe perceived intensity and liking.
+      Density describes mass per volume.</p>
+  </section>
+</main>
+</body>
+</html>

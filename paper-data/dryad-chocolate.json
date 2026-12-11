@@ -1,0 +1,569 @@
+{
+  "source": {
+    "citation": "Ristenpart, Cotter & Guinard (2023), Consumer preference data for black coffee",
+    "doi": "10.25338/B8993H",
+    "release_date": "2023-01-16",
+    "license": "CC0-1.0",
+    "license_url": "https://datadryad.org/help/guides/reuse",
+    "mirror_url": "https://zenodo.org/records/7542610",
+    "csv": "cotter_dataset.csv",
+    "csv_sha256": "931aff6185381d5079bf93c4727bbbe65ff58ecfb524d2d3b6046eead2009114"
+  },
+  "study": {
+    "coffee": "One washed, medium-roast Honduran coffee, served black",
+    "brewer": "Curtis ThermoPro Single 1 Gallon batch-drip brewer",
+    "consumers": 118,
+    "sessions": 18,
+    "batches": 162,
+    "conditions": 27,
+    "data_rows": 3186,
+    "columns": 48,
+    "row_count_note": "The deposited CSV contains 3,186 data rows and verifies one row per consumer and condition. The repository description also gives 3,168."
+  },
+  "method": {
+    "dark_chocolate": "Binary check-all-that-apply response (1 checked, 0 unchecked) from the Dark.chocolate field. No chocolate intensity scale was collected for this endpoint.",
+    "liking": "Overall liking from the separate 1–9 Liking scale.",
+    "physical_measurements": "Unweighted means over the six session batches for each target condition. The extraction percentage is calculated from measured brew properties. The tasting proxy is the reference cup temperature after 90 seconds.",
+    "paired_contrasts": "Pairs compare 1.0% against 1.5% target TDS for the same consumer at each fixed target extraction and brew temperature. Low-only and high-only are discordant checkbox counts. All nine contrasts reuse the same consumers.",
+    "limits": "Descriptive comparisons for one coffee and one brewer. Actual batch measurements vary around the targets. These comparisons do not establish statistical significance, ideal brew settings, or an effect for other bags."
+  },
+  "observed_batch_ranges": {
+    "tds_pct": [
+      0.93,
+      2.29
+    ],
+    "extraction_pct": [
+      13.971,
+      36.643
+    ],
+    "carafe_temp_c": [
+      77.6,
+      86.7
+    ],
+    "pour_temp_c": [
+      60.8,
+      76.0
+    ],
+    "tasting_proxy_temp_c": [
+      55.9,
+      70.5
+    ]
+  },
+  "conditions": [
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.043,
+        "extraction_pct": 16.888,
+        "carafe_temp_c": 80.65,
+        "pour_temp_c": 69.533,
+        "tasting_proxy_temp_c": 64.967
+      },
+      "dark_chocolate_checked": 16,
+      "mean_liking_1_to_9": 5.881
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.009,
+        "extraction_pct": 20.045,
+        "carafe_temp_c": 81.833,
+        "pour_temp_c": 69.733,
+        "tasting_proxy_temp_c": 63.933
+      },
+      "dark_chocolate_checked": 14,
+      "mean_liking_1_to_9": 6.127
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 0.977,
+        "extraction_pct": 23.911,
+        "carafe_temp_c": 79.133,
+        "pour_temp_c": 68.517,
+        "tasting_proxy_temp_c": 62.617
+      },
+      "dark_chocolate_checked": 14,
+      "mean_liking_1_to_9": 5.542
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.268,
+        "extraction_pct": 16.599,
+        "carafe_temp_c": 80.05,
+        "pour_temp_c": 67.833,
+        "tasting_proxy_temp_c": 62.083
+      },
+      "dark_chocolate_checked": 25,
+      "mean_liking_1_to_9": 5.864
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.292,
+        "extraction_pct": 20.912,
+        "carafe_temp_c": 80.3,
+        "pour_temp_c": 69.05,
+        "tasting_proxy_temp_c": 64.567
+      },
+      "dark_chocolate_checked": 29,
+      "mean_liking_1_to_9": 5.941
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.241,
+        "extraction_pct": 23.862,
+        "carafe_temp_c": 78.383,
+        "pour_temp_c": 66.433,
+        "tasting_proxy_temp_c": 61.083
+      },
+      "dark_chocolate_checked": 29,
+      "mean_liking_1_to_9": 6.068
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.503,
+        "extraction_pct": 16.569,
+        "carafe_temp_c": 79.4,
+        "pour_temp_c": 68.067,
+        "tasting_proxy_temp_c": 63.15
+      },
+      "dark_chocolate_checked": 28,
+      "mean_liking_1_to_9": 5.898
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.463,
+        "extraction_pct": 19.613,
+        "carafe_temp_c": 79.75,
+        "pour_temp_c": 67.6,
+        "tasting_proxy_temp_c": 61.95
+      },
+      "dark_chocolate_checked": 32,
+      "mean_liking_1_to_9": 6.076
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.475,
+        "extraction_pct": 23.445,
+        "carafe_temp_c": 78.783,
+        "pour_temp_c": 67.667,
+        "tasting_proxy_temp_c": 62.817
+      },
+      "dark_chocolate_checked": 31,
+      "mean_liking_1_to_9": 5.856
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.005,
+        "extraction_pct": 16.392,
+        "carafe_temp_c": 82.5,
+        "pour_temp_c": 70.517,
+        "tasting_proxy_temp_c": 64.183
+      },
+      "dark_chocolate_checked": 20,
+      "mean_liking_1_to_9": 5.983
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.05,
+        "extraction_pct": 20.83,
+        "carafe_temp_c": 82.95,
+        "pour_temp_c": 70.0,
+        "tasting_proxy_temp_c": 63.667
+      },
+      "dark_chocolate_checked": 21,
+      "mean_liking_1_to_9": 6.407
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 0.948,
+        "extraction_pct": 22.792,
+        "carafe_temp_c": 82.05,
+        "pour_temp_c": 70.617,
+        "tasting_proxy_temp_c": 65.567
+      },
+      "dark_chocolate_checked": 21,
+      "mean_liking_1_to_9": 5.712
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.265,
+        "extraction_pct": 16.608,
+        "carafe_temp_c": 82.083,
+        "pour_temp_c": 70.117,
+        "tasting_proxy_temp_c": 62.783
+      },
+      "dark_chocolate_checked": 29,
+      "mean_liking_1_to_9": 5.89
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.308,
+        "extraction_pct": 20.989,
+        "carafe_temp_c": 81.35,
+        "pour_temp_c": 69.917,
+        "tasting_proxy_temp_c": 63.617
+      },
+      "dark_chocolate_checked": 26,
+      "mean_liking_1_to_9": 5.924
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.292,
+        "extraction_pct": 24.643,
+        "carafe_temp_c": 81.4,
+        "pour_temp_c": 69.817,
+        "tasting_proxy_temp_c": 63.183
+      },
+      "dark_chocolate_checked": 28,
+      "mean_liking_1_to_9": 5.89
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.575,
+        "extraction_pct": 17.432,
+        "carafe_temp_c": 81.383,
+        "pour_temp_c": 70.35,
+        "tasting_proxy_temp_c": 64.217
+      },
+      "dark_chocolate_checked": 23,
+      "mean_liking_1_to_9": 5.161
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.491,
+        "extraction_pct": 20.021,
+        "carafe_temp_c": 82.3,
+        "pour_temp_c": 69.717,
+        "tasting_proxy_temp_c": 63.817
+      },
+      "dark_chocolate_checked": 29,
+      "mean_liking_1_to_9": 5.627
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.47,
+        "extraction_pct": 23.605,
+        "carafe_temp_c": 80.433,
+        "pour_temp_c": 70.25,
+        "tasting_proxy_temp_c": 64.717
+      },
+      "dark_chocolate_checked": 30,
+      "mean_liking_1_to_9": 5.585
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.013,
+        "extraction_pct": 16.206,
+        "carafe_temp_c": 86.1,
+        "pour_temp_c": 72.983,
+        "tasting_proxy_temp_c": 66.4
+      },
+      "dark_chocolate_checked": 13,
+      "mean_liking_1_to_9": 5.492
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.015,
+        "extraction_pct": 20.593,
+        "carafe_temp_c": 85.683,
+        "pour_temp_c": 72.917,
+        "tasting_proxy_temp_c": 67.267
+      },
+      "dark_chocolate_checked": 19,
+      "mean_liking_1_to_9": 5.907
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.0,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.024,
+        "extraction_pct": 24.35,
+        "carafe_temp_c": 82.35,
+        "pour_temp_c": 69.633,
+        "tasting_proxy_temp_c": 63.667
+      },
+      "dark_chocolate_checked": 23,
+      "mean_liking_1_to_9": 6.085
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.32,
+        "extraction_pct": 17.108,
+        "carafe_temp_c": 83.75,
+        "pour_temp_c": 71.217,
+        "tasting_proxy_temp_c": 65.4
+      },
+      "dark_chocolate_checked": 30,
+      "mean_liking_1_to_9": 6.059
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.33,
+        "extraction_pct": 21.021,
+        "carafe_temp_c": 84.667,
+        "pour_temp_c": 71.417,
+        "tasting_proxy_temp_c": 65.733
+      },
+      "dark_chocolate_checked": 31,
+      "mean_liking_1_to_9": 5.576
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.25,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.225,
+        "extraction_pct": 23.044,
+        "carafe_temp_c": 84.4,
+        "pour_temp_c": 72.1,
+        "tasting_proxy_temp_c": 65.483
+      },
+      "dark_chocolate_checked": 29,
+      "mean_liking_1_to_9": 5.924
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 16,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.586,
+        "extraction_pct": 16.353,
+        "carafe_temp_c": 84.917,
+        "pour_temp_c": 71.7,
+        "tasting_proxy_temp_c": 65.45
+      },
+      "dark_chocolate_checked": 26,
+      "mean_liking_1_to_9": 5.466
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 20,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.512,
+        "extraction_pct": 20.033,
+        "carafe_temp_c": 83.75,
+        "pour_temp_c": 69.083,
+        "tasting_proxy_temp_c": 63.533
+      },
+      "dark_chocolate_checked": 30,
+      "mean_liking_1_to_9": 5.915
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_tds_pct": 1.5,
+      "target_extraction_pct": 24,
+      "tasters": 118,
+      "batches": 6,
+      "batch_means": {
+        "tds_pct": 1.618,
+        "extraction_pct": 25.632,
+        "carafe_temp_c": 82.583,
+        "pour_temp_c": 70.15,
+        "tasting_proxy_temp_c": 63.533
+      },
+      "dark_chocolate_checked": 33,
+      "mean_liking_1_to_9": 6.136
+    }
+  ],
+  "paired_low_vs_high_tds": [
+    {
+      "target_brew_temp_c": 87,
+      "target_extraction_pct": 16,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 14,
+      "dark_chocolate_high_only": 26,
+      "dark_chocolate_low_minus_high_pp": -10.169,
+      "mean_liking_low_minus_high": -0.017
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_extraction_pct": 20,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 8,
+      "dark_chocolate_high_only": 26,
+      "dark_chocolate_low_minus_high_pp": -15.254,
+      "mean_liking_low_minus_high": 0.051
+    },
+    {
+      "target_brew_temp_c": 87,
+      "target_extraction_pct": 24,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 9,
+      "dark_chocolate_high_only": 26,
+      "dark_chocolate_low_minus_high_pp": -14.407,
+      "mean_liking_low_minus_high": -0.314
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_extraction_pct": 16,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 15,
+      "dark_chocolate_high_only": 18,
+      "dark_chocolate_low_minus_high_pp": -2.542,
+      "mean_liking_low_minus_high": 0.822
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_extraction_pct": 20,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 14,
+      "dark_chocolate_high_only": 22,
+      "dark_chocolate_low_minus_high_pp": -6.78,
+      "mean_liking_low_minus_high": 0.78
+    },
+    {
+      "target_brew_temp_c": 90,
+      "target_extraction_pct": 24,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 14,
+      "dark_chocolate_high_only": 23,
+      "dark_chocolate_low_minus_high_pp": -7.627,
+      "mean_liking_low_minus_high": 0.127
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_extraction_pct": 16,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 11,
+      "dark_chocolate_high_only": 24,
+      "dark_chocolate_low_minus_high_pp": -11.017,
+      "mean_liking_low_minus_high": 0.025
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_extraction_pct": 20,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 14,
+      "dark_chocolate_high_only": 25,
+      "dark_chocolate_low_minus_high_pp": -9.322,
+      "mean_liking_low_minus_high": -0.008
+    },
+    {
+      "target_brew_temp_c": 93,
+      "target_extraction_pct": 24,
+      "paired_consumers": 118,
+      "dark_chocolate_low_only": 12,
+      "dark_chocolate_high_only": 22,
+      "dark_chocolate_low_minus_high_pp": -8.475,
+      "mean_liking_low_minus_high": -0.051
+    }
+  ]
+}

@@ -15,6 +15,65 @@ are needed.
 | `coffee_extraction_ladder()` | Concentration/TDS/pH per method |
 | `coffee_species_contrast()` | Arabica vs Robusta markers |
 | `coffee_mocha_pairing()` | Coffee∩Cocoa 125 + context pairs (from the matrix file) |
+| `coffee_chocolate_brew(brewer, roast, baseline, brew_method)` | A sourced tasting comparison for medium-roast automatic drip, or a request for missing details or a scope limit |
+| `coffee_brew_recommendation(bag_name, flavor_goal, brewer, roast, baseline, brew_method)` | Public bag identity, source-linked facts, and one tasting comparison |
+
+### Named bag recommendation
+
+Pass the roaster and name printed on the bag plus the flavor goal. The tool
+tries the reviewed registry first. If the bag is unresolved, it can inspect
+a bounded set of official catalog pages. Catalog requests use fixed public
+URLs without any request fields. The response distinguishes a reviewed
+match, a live listing, an ambiguous identity, or an unverified bag. Live
+listing facts describe the catalog. A user’s bag can differ.
+
+The response contains one comparison, its study scope, and any question
+needed to choose brew settings. A bag lookup can fail offline, outside
+the catalog scope, or when available listings do not establish identity.
+Set `COFFEE_OFFICIAL_LOOKUP=off` to use the reviewed registry only. Requests
+are not recorded. The HTTP guard keeps its transient rate buckets in memory
+and excludes addresses and request URLs from its logs.
+
+### Pike Place example
+
+For “How do I make Starbucks Pike Place more chocolatey?”, pass
+`{"bag_name":"Starbucks Pike Place","flavor_goal":"more chocolatey"}` to
+`coffee_brew_recommendation`. If you already have a black cup, the tool
+suggests splitting it and slightly diluting one sample. The response keeps
+the unconfirmed format and family-level context separate from the exact
+café, ground and whole-bean listings. The drip papers motivate a comparison.
+They did not test Pike Place or this post-brew dilution.
+
+### Chocolate-note example
+
+[Peet's lists Big Bang](https://www.peets.com/products/big-bang) as a medium roast
+with a milk-chocolate note. For that bag in a
+[Moccamaster KBGV Select drip brewer](https://us.moccamaster.com/collections/automatic-drip-stop-coffee-brewers),
+call `coffee_chocolate_brew` with
+`{"brew_method":"automatic_drip","roast":"medium roast"}`. The client maps
+the selected method to `automatic_drip`, `full_immersion`, `espresso`, or
+`other` and supplies the roast stated on the bag. For example, French press
+maps to `full_immersion` and manual pour-over maps to `other`. The client can
+keep the model name for display, or pass a recognized model as optional
+`brewer` context. Older calls that pass `brewer` without `brew_method` still
+accept known labels such as `drip coffee (Moccamaster KBGV Select)`.
+
+Leave unknown inputs empty so the tool can ask for them. The tool does not
+infer roast from a bag name. Pass `baseline` only if the drinker has described
+their cup.
+
+The tool returns a small side-by-side dilution with two study records. A
+trained panel rated dark-chocolate intensity in one medium-roast drip coffee.
+In a separate consumer study, the dark-chocolate checkbox was selected more
+often at higher target strength. The checkbox records whether a note was
+reported. Overall liking was scored separately.
+
+Taste the two cups side by side to compare whether cocoa is noticeable, how
+intense it seems, and which cup you prefer. Neither study tested Big Bang,
+the roaster’s milk-chocolate descriptor, or post-brew dilution. [Trained-panel
+study](https://doi.org/10.1111/1750-3841.15326) · [Consumer data and
+provenance](https://doi.org/10.25338/B8993H) · [Aggregate condition
+table](../paper-data/dryad-chocolate.json).
 
 ## Install
 

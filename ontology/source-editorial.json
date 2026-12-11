@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-11",
+  "reviewed": [
+    {
+      "family": "wcr:policy",
+      "url": "https://varieties.worldcoffeeresearch.org/about-the-catalog",
+      "kind": "reuse_and_method",
+      "name": "About the catalog",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "WCR says cup quality and yield are context-dependent and uses reference cultivars. Preserve comparisons and avoid absolute cup scores.",
+      "evidence": "https://varieties.worldcoffeeresearch.org/about-the-catalog"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/es/programs/quality-trials",
+      "kind": "program",
+      "name": "Quality Trials",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Direct reviews of public tasting work. Identify cohort and use terms per study before importing.",
+      "evidence": "https://worldcoffeeresearch.org/es/programs/quality-trials"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/programs/quality-trials",
+      "kind": "program",
+      "name": "Quality Trials English URL",
+      "status": "inaccessible",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Direct English URL was unavailable. Preserve the verified Spanish language original.",
+      "evidence": "https://worldcoffeeresearch.org/programs/quality-trials"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/news/2022/core-collection-cupping",
+      "kind": "tasting_report",
+      "name": "WCR/CATIE Core Collection cupping",
+      "status": "unresolved",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Public cohort description. No shareable matched chemistry and panel rows verified.",
+      "evidence": "https://worldcoffeeresearch.org/news/2022/core-collection-cupping"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/news/2023/gxe-cupping",
+      "kind": "tasting_report",
+      "name": "IMLVT G×E cupping",
+      "status": "unresolved",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Trial context and cupping protocol links; no verified public paired sample rows.",
+      "evidence": "https://worldcoffeeresearch.org/news/2023/gxe-cupping"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/news/2024/cup-quality-gxe-imlvt",
+      "kind": "tasting_report",
+      "name": "IMLVT cup quality release",
+      "status": "unresolved",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Region and genotype analysis, separate cohort from CATIE and Innovea.",
+      "evidence": "https://worldcoffeeresearch.org/news/2024/cup-quality-gxe-imlvt"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/news/first-member-cupping-innovea-arabica",
+      "kind": "tasting_report",
+      "name": "Innovea candidate tasting release",
+      "status": "unresolved",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Use reported sample cohort and the stated adaptation of SCA CVA. Public observations not verified.",
+      "evidence": "https://worldcoffeeresearch.org/news/first-member-cupping-innovea-arabica"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://sca.coffee/value-assessment/",
+      "kind": "protocol_reference",
+      "name": "Coffee Value Assessment",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Track formal SCA descriptive and affective standards. No inference that a WCR study used an identical version.",
+      "evidence": "https://sca.coffee/value-assessment/"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://sca.coffee/research/coffee-standards/",
+      "kind": "protocol_reference",
+      "name": "SCA Coffee Standards",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Publisher source for cupping standards and versioned protocol references. Full text remains at source.",
+      "evidence": "https://sca.coffee/research/coffee-standards/"
+    },
+    {
+      "family": "wcr:quality_trials",
+      "url": "https://worldcoffeeresearch.org/resources/sensory-lexicon",
+      "kind": "sensory_reference",
+      "name": "WCR Sensory Lexicon",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Personal-use download and linked definitions. Existing graph mappings do not supply measured intensities.",
+      "evidence": "https://worldcoffeeresearch.org/resources/sensory-lexicon"
+    },
+    {
+      "family": "wcr:identity_references",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "kind": "cc0_identity_reference",
+      "name": "KASP variant reference CSV",
+      "status": "imported",
+      "rights": "CC0 1.0 as explicitly declared at the WCR resource landing page",
+      "next_action": "Use country, accession and method when attempting broader identification. No retail bag or taste inference.",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "locator": "Variety column, 1,420 records"
+    },
+    {
+      "family": "onyx:reviewed_recipe_versions",
+      "url": "https://onyxcoffeelab.com/products/monarch",
+      "kind": "recipe_variant",
+      "name": "Monarch Filter — product page",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Keep alongside the alternative Kalita guide; no café service protocol has been verified",
+      "evidence": "https://onyxcoffeelab.com/products/monarch",
+      "selector": "monarch-kalita-25-400",
+      "publisher": "Onyx Coffee Lab",
+      "locator": "Brew Guide → Filter → Featured Equipment"
+    },
+    {
+      "family": "onyx:reviewed_recipe_versions",
+      "url": "https://onyxcoffeelab.com/pages/help-me-brew",
+      "kind": "recipe_variant",
+      "name": "Monarch — dedicated Kalita Wave guide",
+      "status": "conflicting",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Use as a general Kalita method surfaced in the Monarch selector. Preserve the printed ratio and calculated mass ratio.",
+      "evidence": "https://onyxcoffeelab.com/pages/help-me-brew",
+      "selector": "monarch/kalita-wave",
+      "publisher": "Onyx Coffee Lab",
+      "locator": "Monarch selection → Kalita Wave (general method)"
+    },
+    {
+      "family": "onyx:reviewed_recipe_versions",
+      "url": "https://onyxcoffeelab.com/pages/brew-guides",
+      "kind": "recipe_reference",
+      "name": "Monarch Filter — guide index",
+      "status": "duplicate",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "The core Kalita dose, water, grind, and timed pours match the product guide. Retain provenance.",
+      "evidence": "https://onyxcoffeelab.com/pages/brew-guides",
+      "selector": "monarch/block_cecb2566-5ef8-4993-b29e-53fce16572f9",
+      "publisher": "Onyx Coffee Lab",
+      "locator": "Monarch → Filter"
+    },
+    {
+      "family": "onyx:reviewed_recipe_versions",
+      "url": "https://onyxcoffeelab.com/pages/help-me-brew",
+      "kind": "recipe_reference",
+      "name": "Monarch Filter — Help Me Brew filter tab",
+      "status": "duplicate",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Preserve the matching reference to the 25 g / 400 g version.",
+      "evidence": "https://onyxcoffeelab.com/pages/help-me-brew",
+      "selector": "monarch/filter",
+      "publisher": "Onyx Coffee Lab",
+      "locator": "Monarch → Filter (distinct from the dedicated Kalita tab)"
+    },
+    {
+      "family": "starbucks:brewing_methods",
+      "url": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee",
+      "kind": "method_reference",
+      "name": "How to Make Pour-Over Coffee",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Apply only as the published general brew method. No Pike Place product-specific protocol verified.",
+      "evidence": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:brewing_methods",
+      "url": "https://athome.starbucks.com/brewing-guide/how-brew-coffee-press",
+      "kind": "method_reference",
+      "name": "Coffee Press",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Read the official artifact before extracting additional facts",
+      "evidence": "https://athome.starbucks.com/brewing-guide/how-brew-coffee-press"
+    },
+    {
+      "family": "starbucks:brewing_methods",
+      "url": "https://athome.starbucks.com/brewing-guide/how-make-coffee-chemex",
+      "kind": "method_reference",
+      "name": "Chemex",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Read the official artifact before extracting additional facts",
+      "evidence": "https://athome.starbucks.com/brewing-guide/how-make-coffee-chemex"
+    },
+    {
+      "family": "starbucks:brewing_methods",
+      "url": "https://athome.starbucks.com/brewing-guide/how-brew-cold-brew-coffee-press",
+      "kind": "method_reference",
+      "name": "Cold Brew with a Coffee Press",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Read the official artifact before extracting additional facts",
+      "evidence": "https://athome.starbucks.com/brewing-guide/how-brew-cold-brew-coffee-press"
+    },
+    {
+      "family": "starbucks:brewing_methods",
+      "url": "https://athome.starbucks.com/brewing-guide/how-make-iced-pour-over-coffee",
+      "kind": "method_reference",
+      "name": "Iced Pour Over",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Read the official artifact before extracting additional facts",
+      "evidence": "https://athome.starbucks.com/brewing-guide/how-make-iced-pour-over-coffee"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-ground",
+      "kind": "product",
+      "name": "Pike Place Roast Ground",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-ground",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+      "kind": "product",
+      "name": "Pike Place Roast Whole Bean",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods",
+      "kind": "product",
+      "name": "Pike Place Roast K-Cup Pods",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules",
+      "kind": "product",
+      "name": "Pike Place Roast Vertuo Capsules",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules",
+      "kind": "product",
+      "name": "Pike Place Roast Original Line Capsules",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant",
+      "kind": "product",
+      "name": "Pike Place Roast Instant",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant",
+      "publisher": "Starbucks at Home"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://www.starbucks.com/menu/product/24/whole-bean",
+      "kind": "product",
+      "name": "Pike Place Roast Starbucks menu Whole Bean",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://www.starbucks.com/menu/product/24/whole-bean",
+      "publisher": "Starbucks"
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://www.starbucks.com/menu/product/480/hot",
+      "kind": "brewed_menu_item",
+      "name": "Pike Place Roast Brewed Coffee",
+      "status": "imported",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Resolve by format and channel. Lot identity, chain-specific recipes and compound profile are unverified.",
+      "evidence": "https://www.starbucks.com/menu/product/480/hot",
+      "publisher": "Starbucks"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/starbucks-cold-brew-multi-serve-concentrate-flavored-dark-chocolate-hazelnut",
+      "kind": "product_reference",
+      "name": "Dark Chocolate Hazelnut Cold Brew Concentrate",
+      "status": "inaccessible",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/starbucks-cold-brew-multi-serve-concentrate-brown-sugar-cinnamon",
+      "kind": "product_reference",
+      "name": "Brown Sugar Cinnamon Cold Brew Concentrate",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/french-roast-nespresso-vertuo-capsules",
+      "kind": "product_reference",
+      "name": "French Roast Vertuo Capsules",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/cold-brew-multi-serve-concentrate-sweetened-signature-black",
+      "kind": "product_reference",
+      "name": "Sweetened Signature Black Cold Brew Concentrate",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/holiday-blend-nespresso-vertuo-capsules",
+      "kind": "product_reference",
+      "name": "Holiday Blend Vertuo Capsules",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/vanilla-nespresso-vertuo-capsules",
+      "kind": "product_reference",
+      "name": "Vanilla Vertuo Capsules",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/caramel-nespresso-vertuo-capsules",
+      "kind": "product_reference",
+      "name": "Caramel Vertuo Capsules",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/vanilla-nespresso-original-capsules",
+      "kind": "product_reference",
+      "name": "Vanilla Original Line Capsules",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Product-card link from the US index. Verify current detail before further import.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/product-overview?page=1",
+      "kind": "pagination_endpoint",
+      "name": "US product Load more endpoint",
+      "status": "inaccessible",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Public replay returned access failure; subsequent product denominator is unverified.",
+      "evidence": "https://athome.starbucks.com/product-overview"
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe",
+      "kind": "listing",
+      "name": "US recipe overview",
+      "status": "unresolved",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "Published listing says 180 recipes; verify all paginated card URLs before calling this family complete.",
+      "evidence": "https://athome.starbucks.com/recipe"
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/site-map",
+      "kind": "navigation",
+      "name": "US site map",
+      "status": "linked_only",
+      "rights": "Public link and factual identifiers only",
+      "next_action": "US navigation pointers only. Non-US locales and other catalogs remain separate.",
+      "evidence": "https://athome.starbucks.com/site-map"
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/starbucks-blonde-iced-vanilla-latte-caramel-creamer",
+      "name": "starbucks blonde iced vanilla latte caramel creamer",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/caramel-cortado",
+      "name": "caramel cortado",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "inaccessible",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/caramel-macchiato",
+      "name": "caramel macchiato",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/golden-turmeric-latte",
+      "name": "golden turmeric latte",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "inaccessible",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/cinnamon-coffee",
+      "name": "cinnamon coffee",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/iced-latte",
+      "name": "iced latte",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/flat-white",
+      "name": "flat white",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/caramel-frozen-blended-coffee",
+      "name": "caramel frozen blended coffee",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "linked_only",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/irish-coffee",
+      "name": "irish coffee",
+      "publisher": "Starbucks at Home",
+      "kind": "recipe_reference",
+      "status": "inaccessible",
+      "rights": "Link and title metadata only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Read the original publisher recipe before importing any ingredients or method."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Anacafe14",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Anacafe14",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 136 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:anacafe-14"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Bourbon",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Bourbon",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 16 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:bourbon"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Catigua MG2",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Catigua MG2",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 30 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:catigua-mg2"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Catisic",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Catisic",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 65 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:catisic"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Catuai",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Catuai",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 68 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:catuai"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=CatuaiAmarillo",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "CatuaiAmarillo",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 22 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Caturra",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Caturra",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 22 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:caturra"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=CaturraAmarillo",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "CaturraAmarillo",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 78 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=CaturraRojo",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "CaturraRojo",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 6 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Centroamericano",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Centroamericano",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 52 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:centroamericano"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=CostaRica95",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "CostaRica95",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 6 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:costa-rica-95"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Cuscatleco",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Cuscatleco",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 83 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:cuscatleco"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Icatu",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "Icatu",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 31 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Lempira",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Lempira",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 5 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:lempira"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Maragogpe",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "Maragogpe",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 12 reference rows",
+      "next_action": "Spelling differs from Maragogipe. No exact accession crosswalk in the cited file."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Marsellesa",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Marsellesa",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 244 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:marsellesa"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=OroAzteca",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "OroAzteca",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 6 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:oro-azteca"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Pacamara",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Pacamara",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 131 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:pacamara"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=PacasTekisic",
+      "status": "conflicting",
+      "kind": "identity_reference",
+      "name": "PacasTekisic",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 44 reference rows",
+      "next_action": "Composite label does not distinguish Pacas from Tekisic. Verify accession identities before linking either cultivar."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Pache",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Pache",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 38 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:pache"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Parainema",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Parainema",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 185 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:parainema"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=SanPacho",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "SanPacho",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 134 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=Typica",
+      "status": "imported",
+      "kind": "identity_reference",
+      "name": "Typica",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 2 reference rows",
+      "next_action": "Check against the catalog and the sample or accession before reuse. This mapping supplies identity evidence only.",
+      "identity_id": "cultivar:typica"
+    },
+    {
+      "family": "wcr:kasp_variety_codes",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "selector": "Variety=TypicaXanthocarpa",
+      "status": "unresolved",
+      "kind": "identity_reference",
+      "name": "TypicaXanthocarpa",
+      "rights": "CC0 1.0 (WCR waiver)",
+      "evidence": "https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel",
+      "publisher": "World Coffee Research",
+      "locator": "Variety column, 4 reference rows",
+      "next_action": "Preserve the published reference label. Exact equivalence to a catalog identity is unverified."
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/starbucks-mountain-blend-ground",
+      "kind": "product_reference",
+      "name": "Mountain Blend Ground",
+      "publisher": "Starbucks at Home",
+      "status": "linked_only",
+      "rights": "Public link and title only",
+      "evidence": "https://athome.starbucks.com/product-overview",
+      "next_action": "Verify edition and permitted facts before importing more fields."
+    },
+    {
+      "family": "starbucks:product_overview",
+      "url": "https://athome.starbucks.com/products/starbucks-mountain-blend-k-cup-pods",
+      "kind": "product_reference",
+      "name": "Mountain Blend K-Cup Pods",
+      "publisher": "Starbucks at Home",
+      "status": "linked_only",
+      "rights": "Public link and title only",
+      "evidence": "https://athome.starbucks.com/product-overview",
+      "next_action": "Verify edition and permitted facts before importing more fields."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe/iced-brown-sugar-oat-milk-shaken-espresso",
+      "kind": "recipe_reference",
+      "name": "Iced Brown Sugar Oat Milk Shaken Espresso",
+      "publisher": "Starbucks at Home",
+      "status": "linked_only",
+      "rights": "Public link and title only",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Verify edition and permitted facts before importing more fields."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe?page=1",
+      "kind": "listing_attempt",
+      "name": "/recipe?page=1",
+      "rights": "Public publisher link only",
+      "status": "inaccessible",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Retry the public recipe navigation to enumerate remaining recipe cards."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe-overview/cafe-inspired-recipes",
+      "kind": "listing_attempt",
+      "name": "/recipe-overview/cafe-inspired-recipes",
+      "rights": "Public publisher link only",
+      "status": "inaccessible",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Retry the public recipe navigation to enumerate remaining recipe cards."
+    },
+    {
+      "family": "starbucks:recipe_overview",
+      "url": "https://athome.starbucks.com/recipe-overview/cold-coffee-recipes",
+      "kind": "listing_attempt",
+      "name": "/recipe-overview/cold-coffee-recipes",
+      "rights": "Public publisher link only",
+      "status": "inaccessible",
+      "evidence": "https://athome.starbucks.com/recipe",
+      "next_action": "Retry the public recipe navigation to enumerate remaining recipe cards."
+    },
+    {
+      "family": "starbucks:pike_place",
+      "url": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+      "kind": "product",
+      "name": "Pike Place Roast Starbucks Shop Whole Bean",
+      "status": "imported",
+      "rights": "Original link and factual product attributes only",
+      "next_action": "Treat roast and tasting notes as the official listing's descriptions for this whole-bean product.",
+      "evidence": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+      "publisher": "Starbucks"
+    }
+  ],
+  "identities": [
+    {
+      "id": "product:onyx:monarch",
+      "kind": "product",
+      "publisher": "Onyx Coffee Lab",
+      "name": "Monarch",
+      "aliases": [
+        "Onyx Monarch",
+        "Onyx Coffee Lab Monarch"
+      ],
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/products/monarch::monarch-kalita-25-400",
+          "url": "https://onyxcoffeelab.com/products/monarch",
+          "locator": "Brew Guide → Filter → Featured Equipment"
+        }
+      ],
+      "variant_status": "ambiguous",
+      "identity_scope": "Recurring publisher product handle. No lot, bag, roast batch or café menu preparation equivalence is established."
+    },
+    {
+      "id": "recipe:onyx:monarch:kalita-25-400",
+      "kind": "recipe",
+      "name": "Monarch Kalita — 25 g / 400 g",
+      "publisher": "Onyx Coffee Lab",
+      "product_id": "product:onyx:monarch",
+      "method_id": "method:kalita-wave",
+      "aliases": [
+        "Monarch Kalita",
+        "Onyx Monarch Kalita",
+        "Monarch Kalita Wave"
+      ],
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/products/monarch::monarch-kalita-25-400",
+          "url": "https://onyxcoffeelab.com/products/monarch",
+          "locator": "Brew Guide → Filter → Featured Equipment"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/pages/brew-guides::monarch/block_cecb2566-5ef8-4993-b29e-53fce16572f9",
+          "url": "https://onyxcoffeelab.com/pages/brew-guides",
+          "locator": "Monarch → Filter"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/pages/help-me-brew::monarch/filter",
+          "url": "https://onyxcoffeelab.com/pages/help-me-brew",
+          "locator": "Monarch → Filter (distinct from the dedicated Kalita tab)"
+        }
+      ],
+      "facts": {
+        "dose_g": 25,
+        "water_g": 400,
+        "temp_f": 200,
+        "grind_um": 600,
+        "printed_ratio": "1:16",
+        "mass_ratio_water_per_coffee": 16,
+        "pours_seconds_and_cumulative_g": [
+          [
+            0,
+            50
+          ],
+          [
+            30,
+            160
+          ],
+          [
+            45,
+            220
+          ],
+          [
+            65,
+            280
+          ],
+          [
+            90,
+            340
+          ],
+          [
+            120,
+            400
+          ]
+        ],
+        "drain_s": 210
+      },
+      "version_basis": "Publisher selector and visible parameters checked 2026-12-11",
+      "recipe_scope": "product_filter_guide"
+    },
+    {
+      "id": "recipe:onyx:monarch:kalita-16-250",
+      "kind": "recipe",
+      "name": "Monarch Kalita — 16 g / 250 g",
+      "publisher": "Onyx Coffee Lab",
+      "product_id": "product:onyx:monarch",
+      "method_id": "method:kalita-wave",
+      "aliases": [
+        "Monarch Kalita",
+        "Onyx Monarch Kalita",
+        "Monarch Kalita Wave"
+      ],
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/pages/help-me-brew::monarch/kalita-wave",
+          "url": "https://onyxcoffeelab.com/pages/help-me-brew",
+          "locator": "Monarch selection → Kalita Wave (general method)"
+        }
+      ],
+      "facts": {
+        "dose_g": 16,
+        "water_g": 250,
+        "temp_f": 207,
+        "grind_um": 540,
+        "printed_ratio": "1:15",
+        "mass_ratio_water_per_coffee": 15.625,
+        "pours_seconds_and_cumulative_g": [
+          [
+            0,
+            50
+          ],
+          [
+            20,
+            100
+          ],
+          [
+            40,
+            200
+          ],
+          [
+            80,
+            250
+          ]
+        ],
+        "drain_s": 130
+      },
+      "version_basis": "Publisher selector and visible parameters checked 2026-12-11",
+      "recipe_scope": "general_method_shown_for_product"
+    },
+    {
+      "id": "recipe:starbucks:generic-pour-over",
+      "kind": "recipe",
+      "name": "Starbucks at Home Pour-Over Coffee",
+      "publisher": "Starbucks at Home",
+      "aliases": [
+        "Starbucks pour over"
+      ],
+      "method_id": "method:pour-over",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee",
+          "url": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee"
+        }
+      ],
+      "facts": {
+        "dose_g": 10,
+        "water_ml": 180
+      },
+      "version_basis": "General guide checked 2026-12-11"
+    },
+    {
+      "id": "product:starbucks:pike-place:ground",
+      "kind": "product",
+      "name": "Pike Place Roast Ground",
+      "publisher": "Starbucks at Home",
+      "format": "ground",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place Roast Ground",
+        "Starbucks Pike Place Ground"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "locator": "Medium roast product section and official product-page description metadata"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "toasted nuts"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      }
+    },
+    {
+      "id": "product:starbucks:pike-place:whole-bean",
+      "kind": "product",
+      "name": "Pike Place Roast Whole Bean",
+      "publisher": "Starbucks at Home",
+      "format": "whole_bean",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks at Home Pike Place Whole Bean"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "locator": "Medium roast product section and official product-page description metadata"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "toasted nuts"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      }
+    },
+    {
+      "id": "product:starbucks:pike-place:k-cup",
+      "kind": "product",
+      "name": "Pike Place Roast K-Cup Pods",
+      "publisher": "Starbucks at Home",
+      "format": "k_cup",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned."
+    },
+    {
+      "id": "product:starbucks:pike-place:vertuo",
+      "kind": "product",
+      "name": "Pike Place Roast Vertuo Capsules",
+      "publisher": "Starbucks at Home",
+      "format": "vertuo",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned."
+    },
+    {
+      "id": "product:starbucks:pike-place:original",
+      "kind": "product",
+      "name": "Pike Place Roast Original Line Capsules",
+      "publisher": "Starbucks at Home",
+      "format": "nespresso_original",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned."
+    },
+    {
+      "id": "product:starbucks:pike-place:instant",
+      "kind": "product",
+      "name": "Pike Place Roast Instant",
+      "publisher": "Starbucks at Home",
+      "format": "instant",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned."
+    },
+    {
+      "id": "product:starbucks:pike-place:cafe-grounds",
+      "kind": "product",
+      "name": "Pike Place Roast Starbucks menu Whole Bean",
+      "publisher": "Starbucks",
+      "format": "whole_bean",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "references": [
+        {
+          "source_id": "https://www.starbucks.com/menu/product/24/whole-bean",
+          "url": "https://www.starbucks.com/menu/product/24/whole-bean"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned."
+    },
+    {
+      "id": "product:starbucks:pike-place:cafe-brew",
+      "kind": "brewed_menu_item",
+      "name": "Pike Place Roast Brewed Coffee",
+      "publisher": "Starbucks",
+      "format": "brewed",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place Brewed Coffee",
+        "Starbucks Pike Place Café Cup",
+        "Pike Place Brewed Coffee"
+      ],
+      "references": [
+        {
+          "source_id": "https://www.starbucks.com/menu/product/480/hot",
+          "url": "https://www.starbucks.com/menu/product/480/hot",
+          "locator": "Official menu title and product description"
+        }
+      ],
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "praline"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      }
+    },
+    {
+      "id": "product:starbucks:pike-place:shop-whole-bean",
+      "kind": "product",
+      "publisher": "Starbucks",
+      "name": "Starbucks Shop Pike Place Roast Whole Bean",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Pike Place Roast Starbucks Shop Whole Bean"
+      ],
+      "format": "whole_bean",
+      "identity_scope": "Starbucks Shop whole-bean listing. Roaster descriptors are not measured tasting results or a claim about other formats.",
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "rich praline"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      },
+      "references": [
+        {
+          "source_id": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "url": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "locator": "Product header, roast, flavor notes and grind type"
+        }
+      ]
+    }
+  ],
+  "family_notes": {
+    "starbucks:recipe_overview": {
+      "denominator_note": "US publisher advertises 180 recipes. This snapshot tracks confirmed first-page links and the index. Later pages remain unresolved.",
+      "advertised": 180,
+      "scope_status": "partial",
+      "checked_recipe_links": 10
+    },
+    "starbucks:product_overview": {
+      "denominator_note": "10 visible first-page cards, all 10 source URLs accounted for. Later pages and total count unavailable to this intake.",
+      "observed_first_page_cards": 10,
+      "scope_status": "partial"
+    },
+    "starbucks:brewing_methods": {
+      "denominator_note": "Confirmed original guides in US Starbucks at Home; the overview could not be independently fetched.",
+      "scope_status": "partial"
+    },
+    "starbucks:pike_place": {
+      "denominator_note": "Known US At Home format links and Starbucks Menu product, at-home whole bean and brewed menu identities remain separate.",
+      "scope_status": "bounded_links"
+    },
+    "onyx:reviewed_recipe_versions": {
+      "denominator_note": "Manually verified Monarch Kalita variants and matching appearances. Guide cards do not include every historical revision or service recipe."
+    },
+    "wcr:quality_trials": {
+      "denominator_note": "Program, 2022 core-collection, 2023–24 IMLVT, 2026 Innovea, and linked protocol and vocabulary leads in the discovery scope."
+    },
+    "primary:existing_graph": {
+      "denominator_note": "All public source URLs in the Coffee Lab evidence graph, including primary studies, repositories, supplements and registered identifiers. External reference trees are not recursive."
+    },
+    "wcr:kasp_variety_codes": {
+      "denominator_note": "All 24 unique labels from 1420 deposited rows. Four exact WCR profile crosswalks supplement the existing typed graph. Numerical counts are genotype reference rows, not taste or chemical observations.",
+      "source_rows": 1420
+    }
+  },
+  "product_families": {
+    "family:starbucks:pike-place": {
+      "id": "family:starbucks:pike-place",
+      "name": "Starbucks Pike Place Roast",
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place",
+        "Starbucks Pike Place Roast"
+      ],
+      "member_ids": [
+        "product:starbucks:pike-place:cafe-brew",
+        "product:starbucks:pike-place:cafe-grounds",
+        "product:starbucks:pike-place:ground",
+        "product:starbucks:pike-place:instant",
+        "product:starbucks:pike-place:k-cup",
+        "product:starbucks:pike-place:original",
+        "product:starbucks:pike-place:shop-whole-bean",
+        "product:starbucks:pike-place:vertuo",
+        "product:starbucks:pike-place:whole-bean"
+      ],
+      "shared_label_context": "Starbucks describes the café brew and several retail formats as medium roast with cocoa notes.",
+      "format_note_context": "The café menu and Starbucks Shop whole beans list praline. Starbucks at Home ground and whole beans describe toasted nuts.",
+      "references": [
+        {
+          "source_id": "https://www.starbucks.com/menu/product/480/hot",
+          "url": "https://www.starbucks.com/menu/product/480/hot",
+          "locator": "Official menu title and product description",
+          "product_id": "product:starbucks:pike-place:cafe-brew",
+          "roast": "medium",
+          "tasting_notes": [
+            "cocoa",
+            "praline"
+          ]
+        },
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "locator": "Medium roast product section and official product-page description metadata",
+          "product_id": "product:starbucks:pike-place:ground",
+          "roast": "medium",
+          "tasting_notes": [
+            "cocoa",
+            "toasted nuts"
+          ]
+        },
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "locator": "Medium roast product section and official product-page description metadata",
+          "product_id": "product:starbucks:pike-place:whole-bean",
+          "roast": "medium",
+          "tasting_notes": [
+            "cocoa",
+            "toasted nuts"
+          ]
+        },
+        {
+          "source_id": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "url": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "locator": "Product header, roast, flavor notes and grind type",
+          "product_id": "product:starbucks:pike-place:shop-whole-bean",
+          "roast": "medium",
+          "tasting_notes": [
+            "cocoa",
+            "rich praline"
+          ]
+        }
+      ]
+    }
+  }
+}
