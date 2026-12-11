@@ -54,6 +54,20 @@ class IntentEvidenceTest(unittest.TestCase):
         result = run("This Pike Place Roast Ground bag is labeled dark roast. How do I brew it to get more chocolate taste in my drip machine?")
         self.assertIsNone(result["trial"])
 
+    def test_rejected_replacement_keeps_the_existing_bag(self):
+        prompt = "How do I brew this bag of Starbucks Pike Place Roast Ground in my drip machine for more chocolate taste?"
+        baseline = run(prompt)
+        for wording in (
+            "Rather than buying another bag, " + prompt,
+            "I don't want to buy another bag. " + prompt,
+            prompt + " I don't want to buy another bag.",
+            "Without buying a new bag, " + prompt,
+        ):
+            with self.subTest(wording=wording):
+                actual = run(wording)
+                self.assertEqual(actual["intent_scope"]["operation"], "brew")
+                self.assertEqual(actual["trial"], baseline["trial"])
+
     def test_alternative_and_blend_are_not_brew_trials(self):
         cases = [
             ("I have this bag of Starbucks Pike Place Roast, but I'd like something more chocolatey.", "clarify"),

@@ -45,9 +45,19 @@ def scope_request(request: str) -> IntentScope:
     next_brew = has(r"\b(?:next (?:brew|batch)|during brewing|when (?:i |you )?brew|brew (?:it|this|my|another)|how (?:do i|should i) brew)\b")
     explicit_finished = has(r"\b(?:already brewed|already made|as served|finished cup|cup in front of me|after brewing|only (?:one|this) (?:cup|brew))\b")
     water = has(r"\b(?:dilut\w+|add(?:ing)? (?:some |more )?water)\b") and not has(r"\b(?:no|without|don't)\s+(?:any |adding |add )?(?:water|dilut\w+)\b")
+    # A rejected action is not the requested action. Remove only the matched
+    # mention, so an independent positive request can still be recognized.
+    replacement_product = r"(?:another|different|new|alternative|other) (?:bag|coffee|beans?|roast)"
+    replacement_text = re.sub(
+        r"\b(?:rather than|instead of|without|don't(?: want to)?|do not(?: want to)?|not)\s+"
+        r"(?:(?:buy(?:ing)?|get(?:ting)?|order(?:ing)?|pick(?:ing)?|find(?:ing)?)\s+)?(?:an?\s+)?"
+        + replacement_product + r"\b",
+        "", text,
+    )
     if has(r"\b(?:blend|mix) (?:this|it|my |the |with|[a-z]+).*?\bwith\b|\bwhat can i blend with\b|\b(?:suggest|make|build) (?:me )?a blend\b"):
         operation, comparator = "blend", "current_coffee"
-    elif has(r"\b(?:another|different|new|alternative|other) (?:bag|coffee|beans?|roast)\b|\b(?:replace|instead of)\s+(?:this|my|the)\b"):
+    elif re.search(r"\b" + replacement_product + r"\b|\b(?:replace|instead of)\s+(?:this|my|the)\b",
+                   replacement_text):
         operation, comparator = "replace", "current_coffee"
     elif not next_brew and has(r"\b(?:something|one) (?:a bit |much )?(?:more|less)\b"):
         operation, comparator = "clarify", "current_coffee"
