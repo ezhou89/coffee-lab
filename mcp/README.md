@@ -17,6 +17,24 @@ are needed.
 | `coffee_mocha_pairing()` | Coffee∩Cocoa 125 + context pairs (from the matrix file) |
 | `coffee_chocolate_brew(brewer, roast, baseline, brew_method)` | A sourced tasting comparison for medium-roast automatic drip, or a request for missing details or a scope limit |
 | `coffee_brew_recommendation(bag_name, flavor_goal, brewer, roast, baseline, brew_method)` | Public bag identity, source-linked facts, and one tasting comparison |
+| `coffee_brew_experiment(request, subject_name, reference_name)` | A controlled comparison for distinct flavor goals, preservation constraints and reference coffees |
+
+### Design a tasting experiment
+
+Call `coffee_brew_experiment` with the actual brewer, whether the cup is
+already brewed, and which flavors you want to change or keep. Include public
+product names if relevant. Put the subject and reference names in their
+optional separate fields when you know their exact labels.
+
+```json
+{"request": "I've brewed a black V60. I'd like more floral and citrus character without losing cocoa. I can split this cup."}
+```
+
+The response gives a first comparison, what to hold fixed, what to score
+separately and what to do next. A published tasting note describes a source's
+coffee. Your comparison evaluates your cup. Unknown identity or a different
+brew method can limit which research applies. The route uses the existing
+optional official-catalog lookup and leaves the comparison in your hands.
 
 ### Named bag recommendation
 
