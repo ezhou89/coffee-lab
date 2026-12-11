@@ -5,8 +5,11 @@ from typing import Literal, NotRequired, TypedDict
 
 from coffee_mcp.experiment_identity import ComparativeIdentity, resolve_experiment_products
 from coffee_mcp.experiment_intent import parse_experiment_intent
+from coffee_mcp.intent_scope import IntentScope, scope_request
+from coffee_mcp.chocolate import drip_chocolate_studies
+from coffee_mcp.brew_evidence import drip_transfer_study
 from coffee_mcp.experiment_selection import SelectionIntent, select_intervention
-from coffee_mcp.recommendation import _recipe_variant, recommend_brew
+from coffee_mcp.recommendation import _recipe_variant
 
 
 class Observation(TypedDict):
@@ -46,8 +49,9 @@ class Decision(TypedDict):
 
 
 class BrewExperiment(TypedDict):
-    status: Literal["ready", "clarify", "out_of_scope"]
+    status: Literal["ready", "clarify", "out_of_scope", "insufficient_evidence"]
     identity: ComparativeIdentity
+    intent_scope: NotRequired[IntentScope]
     trial: Trial | None
     observations: list[Observation]
     decisions: list[Decision]
@@ -67,14 +71,33 @@ _METHODS = {
 }
 
 
-def _split_trial() -> Trial:
+def _brew_dose_trial() -> Trial:
     return Trial(
-        variable="serving_temperature",
-        control="Pour a little of the same plain black brew into each of two matching cups. Taste A at your usual drinking temperature.",
-        comparison="Taste B slightly cooler in the same short session.",
-        fixed=["Same brew, cup type, sample volume and additives."],
-        procedure="Split the coffee you have into two equal portions. Try A as served and B slightly cooler.",
+        variable="brew_dose", control="Brew A with your usual coffee dose.",
+        comparison="For B, use about 5% less ground coffee with the same amount of brew water.",
+        fixed=["Same bag, grind, brewer, water, and serving temperature."],
+        procedure="Brew two small batches. Change only the dose setting, then taste them at the same temperature. "
+                  "Score chocolate taste and bitterness separately. A lighter dose may also change extraction; "
+                  "the comparison tests the recipe change, not the effect of strength alone.",
     )
+
+
+def _chocolate_dose_evidence() -> list[dict]:
+    studies = drip_chocolate_studies()
+    if not studies:
+        return []
+    frost = next(row for row in studies if "15326" in row["url"])
+    dryad = next(row for row in studies if row is not frost)
+    return [{"control": "brew_dose", "status": "conditional",
+             "reason": "A study of medium-roast drip coffee supports testing a lower-strength recipe, not a predicted dose response.",
+             "evidence": [
+                 {"source": frost["source"], "source_url": frost["url"], "conditions": frost["applicability"],
+                  "endpoint": "dark chocolate flavor intensity", "finding": frost["finding"], "limits": frost["limitations"],
+                  "fit": "recipe_transfer"},
+                 {"source": dryad["source"], "source_url": dryad["url"], "conditions": dryad["applicability"],
+                  "endpoint": "consumer dark chocolate detection", "finding": dryad["finding"], "limits": dryad["limitations"],
+                  "fit": "different_sensory_endpoint"},
+             ]}]
 
 
 def _espresso_trial(has_scale: bool) -> Trial:
@@ -192,37 +215,6 @@ def _kalita_trial(product: dict) -> Trial | None:
     )
 
 
-def _pike_place_trial(
-    subject: dict, product: dict, method: str, finished: bool,
-) -> tuple[Trial, list[dict], list[str]] | None:
-    if not product["candidates"] or not all(
-        row.get("id", "").startswith("product:starbucks:pike-place:")
-        for row in product["candidates"]
-    ):
-        return None
-    if method != "other" and not (method == "automatic_drip" and finished):
-        return None
-    if method == "other" and subject.get("brew_method"):
-        return None
-    advice = recommend_brew(
-        subject["name"], "more cocoa", baseline="already brewed" if finished else "",
-        brew_method="automatic_drip" if method == "automatic_drip" else None,
-    )
-    experiment = advice["experiment"]
-    if experiment["intervention"] != "post_brew_dilution":
-        return None
-    steps = experiment["steps"]
-    return (
-        Trial(variable="serving_strength", control="A: Keep one 60 mL sample as served.",
-              comparison=steps[1], fixed=["Same finished black brew, starting volume and tasting temperature."],
-              procedure=" ".join(steps)),
-        [{"control": "serving_strength", "status": "context_only",
-          "reason": "The cited studies inform the comparison without establishing the effect of this split in Pike Place.",
-          "evidence": advice["studies"]}],
-        advice["study_limits"],
-    )
-
-
 def _decision_rules(
     observations: list[Observation], reference_question: str | None, trial_variable: str | None,
 ) -> list[Decision]:
@@ -261,6 +253,7 @@ def design_experiment(
     request: str, *, subject_name: str = "", reference_name: str = "",
 ) -> BrewExperiment:
     """Plan a first trial without storing user inputs or estimating their cup."""
+    scope = scope_request(request)
     intent = parse_experiment_intent(request, subject_name=subject_name, reference_name=reference_name)
     identity = resolve_experiment_products(intent)
     observations = [
@@ -282,20 +275,53 @@ def design_experiment(
     if method in {"espresso", "moka"}:
         limits.append("Filter-coffee or immersion results do not establish the effect of this change for your method.")
 
+    def stop(status, reason, question=None, measures=None, evidence=None):
+        return BrewExperiment(status=status, identity=identity, intent_scope=scope, trial=None,
+                              observations=observations if measures is None else measures,
+                              decisions=[], source_evidence=evidence or [], limitations=[*limits, reason],
+                              question=question)
+
+    if scope["measurement"] != "sensory":
+        measurement = scope["measurement"]
+        descriptor = {"ph": "pH", "titratable_acidity": "titratable_acidity",
+                      "chemical_acidity": "chemical_acidity"}[measurement]
+        question = ("By measured acidity, do you mean pH or titratable acidity?"
+                    if measurement == "chemical_acidity" else None)
+        return stop("clarify" if question else "insufficient_evidence",
+                    "A tasting comparison cannot measure pH or titratable acidity. "
+                    "No matched measurement for a recipe change in this setup was verified.",
+                    question, [Observation(descriptor=descriptor, direction="observe", modality="measurement")])
+
+    if scope["operation"] == "clarify":
+        return stop("clarify", "The bag may be the coffee to improve or just the reference for another coffee.",
+                    "Do you want to bring out the note in this bag, or find another bag with more of it?")
+    if scope["operation"] == "replace":
+        return stop("insufficient_evidence",
+                    "Roaster descriptions can suggest candidates, but a stronger note relative to this bag needs comparable tasting evidence.")
+    if scope["operation"] == "blend":
+        return stop("clarify", "A blend outcome cannot be inferred from shared molecules or roaster notes.",
+                    "What other coffee do you have in mind to blend with this bag?")
+    if scope["preserve_body"] and not any(o["descriptor"] == "body" for o in observations):
+        observations.append(Observation(descriptor="body", direction="preserve",
+                                        modality="mouthfeel", constraint_polarity="avoid_decrease"))
+
     if intent["status"] == "out_of_scope":
         return BrewExperiment(status="out_of_scope", identity=identity, trial=None, observations=[],
                               decisions=[], source_evidence=[], limitations=limits,
                               question="What sensory change would you like to compare in black coffee?")
 
-    if (intent["relation"] in {"compare", "match"} and identity["same_product"] is False
+    if scope["method_pair"]:
+        method, comparison_method = scope["method_pair"]
+        reference = {}
+    if (scope["operation"] != "method_comparison" and intent["relation"] in {"compare", "match"} and identity["same_product"] is False
             and identity["subject"]["status"] == identity["reference"]["status"] == "graph_match"
             and identity["subject"]["candidates"][0].get("format")
             and identity["reference"]["candidates"][0].get("format") == "brewed"):
-        return _served_reference_experiment(identity, observations, limits)
+        return {**_served_reference_experiment(identity, observations, limits), "intent_scope": scope}
 
     question = None
     reference_status = identity["reference"]["status"]
-    if reference or intent["relation"] in {"compare", "match"}:
+    if scope["operation"] != "method_comparison" and (reference or intent["relation"] in {"compare", "match"}):
         unresolved_format = any(
             identity[role]["reason"] == "format_unverified"
             and (mention.get("format") not in {"whole_bean", "ground"} or identity["same_product"] is not False)
@@ -323,8 +349,8 @@ def design_experiment(
     single_brew = bool(constraints & {"finished_brew_only", "one_brew_only"})
     keep_recipe = single_brew or "same_recipe" in constraints
     brewer_labels = {item["wording"].casefold() for item in intent["constraints"] if item["kind"] == "brewer"}
-    trial = _split_trial() if observations else None
-    if method == "espresso" and "two_shots_available" in constraints and not keep_recipe and not question:
+    trial = None
+    if method == "espresso" and "two_shots_available" in constraints and not keep_recipe and not question and re.search(r"\b(?:shot timing|shot length|stop point)\b", request, re.I):
         trial = _espresso_trial("scale_available" in constraints)
 
     recipe_trial = (
@@ -334,11 +360,27 @@ def design_experiment(
     )
     reference_trial = bool(reference and not question and not single_brew
                            and identity["same_product"] is False)
-    pike_trial = None
-    if not reference and not question and len(observations) == 1 and directional and (
-        directional[0]["descriptor"], directional[0]["direction"]
-    ) == ("cocoa", "increase"):
-        pike_trial = _pike_place_trial(subject, identity["subject"], method, "finished_brew_only" in constraints)
+    medium_roast = bool(re.search(r"\bmedium[ -]roast\b(?![ -]dark)", request.casefold()))
+    candidates = identity["subject"]["candidates"]
+    reviewed_roasts = {row.get("facts", {}).get("roast") for row in candidates
+                       if row.get("format") in {"ground", "whole_bean"}}
+    different_roast = bool(re.search(r"\b(?:light|dark|medium[ -]dark)[ -]roast\b", request.casefold()))
+    medium_roast = not different_roast and (medium_roast or reviewed_roasts == {"medium"})
+    cocoa_evidence = _chocolate_dose_evidence()
+    cocoa_dose = (
+        scope["sensory_goal"] == "intensity" and bool(cocoa_evidence) and
+        scope["operation"] == "brew" and scope["brew_dose_allowed"] and not keep_recipe and not question
+        and method == "automatic_drip" and medium_roast and not scope["preserve_body"]
+        and len(directional) == 1 and directional[0]["descriptor"] == "cocoa"
+        and directional[0]["direction"] == "increase"
+        and directional[0]["modality"] in {"flavor", "unspecified"}
+    )
+    strong_sour_brew = (
+        scope["operation"] == "brew" and scope["cup_strength"] == "strong"
+        and not scope["preserve_body"] and scope["brew_dose_allowed"] and not keep_recipe and not question
+        and method == "automatic_drip" and len(directional) == 1
+        and (directional[0]["descriptor"], directional[0]["direction"]) == ("sourness", "decrease")
+    )
     if recipe_trial:
         trial = recipe_trial
         limits.append("This compares recipe bundles. The guides change multiple settings and provide no measured cocoa or bitterness outcome for this bag.")
@@ -348,18 +390,33 @@ def design_experiment(
             "With two different coffees, the comparison cannot isolate roast, lot, processing or composition. "
             "Use forms and equipment you can confirm at home."
         )
-    elif pike_trial:
-        trial, evidence, study_limits = pike_trial
-        limits.extend(study_limits)
-    elif directional and trial is not None and not question:
+    elif cocoa_dose:
+        trial, evidence = _brew_dose_trial(), cocoa_evidence
+        limits.append("This is a transfer from one medium-roast drip study, not a result for your bag. "
+                      "Intensity and detection are different outcomes. Less bitterness alone is not proof of stronger cocoa.")
+    elif strong_sour_brew and (drip := drip_transfer_study("automatic_drip", "", "acidity or brightness")):
+        study, conditions = drip
+        trial = _brew_dose_trial()
+        trial["procedure"] = (
+            "Use the same recipe except for dose, then compare at the same serving temperature. "
+            "Score sourness and body separately. Dose can change both strength and extraction, so the exact direction is uncertain."
+        )
+        evidence = [{"control": "brew_dose", "status": "conditional",
+                     "reason": "The cup was described as strong. This tests a lower-dose recipe, not strength in isolation.",
+                     "evidence": [{**study, "source_url": study["url"], "endpoint": conditions["panel_outcome"]}]}]
+        limits.append("The research links sourness to both strength and extraction. It did not test this dose change or this bag.")
+    elif directional and trial is None and not question:
         primary = directional[0]
-        feasible = ["serving_strength"]
-        if not keep_recipe and {method, comparison_method} == {"hot_immersion", "cold_immersion"}:
+        feasible = []
+        if scope["operation"] == "finished_cup" and scope["water_allowed"] and not scope["preserve_body"]:
+            feasible.append("serving_strength")
+        if not keep_recipe and scope["operation"] == "method_comparison":
             feasible.append("method")
         selection = select_intervention(SelectionIntent(
             method=method, endpoint=primary["descriptor"], direction=primary["direction"],
             preserve_flavor=protected[0] if protected else None,
             additional_targets=tuple(target["descriptor"] for target in directional[1:]),
+            target_directions=tuple((t["descriptor"], t["direction"]) for t in directional[1:]),
             additional_guardrails=tuple(protected[1:]), feasible=tuple(feasible), comparator_method=comparison_method,
         ))
         evidence = selection["comparisons"]
@@ -373,6 +430,33 @@ def design_experiment(
         else:
             limits.append(selection["reason"])
 
+    if trial is None:
+        if not question and not observations:
+            question = "Which flavor would you like to increase, decrease, or keep?"
+        if not question and method == "other" and scope["operation"] == "brew" and not keep_recipe:
+            question = "How do you brew this coffee?"
+        primary_notes = {o["descriptor"] for o in directional}
+        if "acidity" in primary_notes and "sourness" not in primary_notes and not question:
+            question = "Do you want it to taste less sour, or do you mean a measured change such as pH?"
+        if method in {"automatic_drip", "manual_filter"} and "sourness" in primary_notes:
+            drip = drip_transfer_study("automatic_drip" if method == "automatic_drip" else "other",
+                                       "pour over" if method == "manual_filter" else "",
+                                       "acidity or brightness")
+            if drip:
+                study, _ = drip
+                evidence.append({"control": "brew_recipe", "status": "no_direction", "evidence": [study],
+                                 "reason": "Strength and extraction both matter; this does not select a recipe."})
+            if scope["preserve_body"]:
+                limits.append("Your cup is already thin or you need to keep its body. Don't dilute it first. "
+                              "In the hot-drip study sourness could change with extraction even at comparable strength.")
+            else:
+                limits.append("Strength and extraction can both affect sourness. Changing a recipe is not the same as diluting the finished cup.")
+        if scope["sensory_goal"] == "detection":
+            limits.append("Being easier to notice is not the same as tasting stronger. Record whether you notice "
+                          "the note, its intensity, and possible masking notes separately.")
+        return stop("clarify" if question else "insufficient_evidence",
+                    "No defensible first change was selected for all of the requested outcomes.", question, evidence=evidence)
+
     if observations and trial:
         if any(target.get("constraint_polarity") == "avoid_increase" for target in observations):
             limits.append("For any no-increase guardrail, reject B if that attribute is stronger than in A.")
@@ -384,7 +468,7 @@ def design_experiment(
         )
     status = "clarify" if question or trial is None else "ready"
     return BrewExperiment(
-        status=status, identity=identity, trial=trial, observations=observations,
+        status=status, identity=identity, intent_scope=scope, trial=trial, observations=observations,
         decisions=_decision_rules(observations, question, trial["variable"] if trial else None), source_evidence=evidence, limitations=limits,
         question=question or (None if observations else "Which flavor would you like to increase, decrease, or keep?"),
     )
