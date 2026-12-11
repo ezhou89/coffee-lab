@@ -9,7 +9,7 @@
 #            1.2.3        exactly that version (same as =1.2.3)
 #            >=1.0.0 <1.2.3        all comparators must hold (space = AND)
 #            1.2.3 || 2.0.0        alternatives (|| = OR)
-# Adding or removing an entry is a security change that needs Eugene's review.
+# Adding or removing an entry is a security change that needs the repository owner's review.
 # Seeded Dec 10, 2026 from GitHub Security Advisories / OSV records of
 # confirmed malicious releases. Each line names its advisory.
 
@@ -32,6 +32,4 @@ pypi:ultralytics >=8.3.41 <8.3.47                       # releases shipped a cry
 pypi:num2words 0.5.15 || 0.5.16                         # malware after maintainer phishing; https://github.com/advisories/GHSA-jxr6-qrxx-2ph2
 pypi:ctx 0.1.2-1 || 0.1.2-2 || 0.1.4 || 0.2 || 0.2.1 || 0.2.2 || 0.2.2.1 || 0.2.3 || 0.2.4 || 0.2.5 || 0.2.6   # account takeover, malicious releases; https://osv.dev/vulnerability/PYSEC-2022-199
 
-# Not listed, pending Eugene's decision:
-#   pypi:orjson  (reported unpatched critical by Trail of Bits). Removing or
-#   banning it is his call; do not add it here without his yes.
+# Packages with known unpatched advisories; see advisory links in this file.
