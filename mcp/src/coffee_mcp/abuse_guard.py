@@ -60,14 +60,24 @@ Client IP — read this before changing it:
      there, the guard logs unknown_client at most once a minute, with
      no address and no header text.
 
+  Private network, checked before any header. Railway private
+  networking uses fd12::/16. Newer environments also have internal
+  IPv4; the ranges that are not the public edge are the RFC1918
+  blocks 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. When the TCP
+  peer is in one of those ranges, that peer is the key and X-Real-IP
+  and X-Forwarded-For are not read. A caller on that path cannot
+  pick or rotate its key by setting either header. Two different
+  private peers stay two keys.
+
+  The public path is not in those ranges. The app sees Railway's
+  edge as a shared 100.64.0.0/10 address, which is CGNAT, and the
+  steps above still apply. Ignoring the headers for every
+  non-global peer would put those visitors in one bucket. CGNAT,
+  loopback, and link-local peers are still not keys.
+
   MCP_XFF_TRUSTED_HOPS is ignored. A startup log line warns when the
   environment variable is set. It does not change which address is
   the key.
-
-  A service in the same Railway project can open a private-network
-  connection and set either header itself. The edge does not rewrite
-  those requests. This deployment has one service, so that path is
-  unused today.
 
 State lifecycle:
   Per-IP state is in-memory per process (blocks reset on redeploy —
@@ -125,7 +135,18 @@ UNKNOWN_CLIENT = "unknown"
 
 # Railway's edge connects from this shared range. is_global is false
 # for it on current CPython; the membership test does not rely on that.
+# It is not a private-network peer: public requests keep the header key.
 _CGNAT_V4 = ipaddress.ip_network("100.64.0.0/10")
+
+# Railway private networking. fd12::/16 is the IPv6 range. Internal
+# IPv4 on newer environments is RFC1918, which does not include the
+# CGNAT edge range above. Only the ASGI client address is classified.
+_RAILWAY_PRIVATE_V6 = ipaddress.ip_network("fd12::/16")
+_RFC1918 = (
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+)
 
 # Longest normal spelling is an expanded IPv4-mapped address in
 # brackets, under 50 characters. 64 leaves room for surrounding
@@ -217,19 +238,39 @@ def _from_x_forwarded_for(scope) -> str | None:
     return _parse_single_ip(first)
 
 
-def _from_public_peer(scope) -> str | None:
-    """The TCP peer when it is globally reachable, else None.
-
-    Private, loopback, link-local, and CGNAT peers return None so they
-    cannot become a shared bucket.
-    """
+def _peer_text(scope) -> str | None:
+    """Canonical TCP peer, or None when the client address is unusable."""
     client = scope.get("client")
     if not client:
         return None
     host = client[0]
     if not isinstance(host, str):
         return None
-    ip_text = _parse_single_ip(host)
+    return _parse_single_ip(host)
+
+
+def _is_railway_private_peer(ip_text: str) -> bool:
+    """True for a Railway private-network peer, false for the CGNAT edge.
+
+    fd12::/16 and RFC1918 are the private network. 100.64.0.0/10 is
+    the address the app sees for public requests, so it is not included.
+    """
+    addr = ipaddress.ip_address(ip_text)
+    if isinstance(addr, ipaddress.IPv6Address):
+        return addr in _RAILWAY_PRIVATE_V6
+    if isinstance(addr, ipaddress.IPv4Address):
+        return any(addr in net for net in _RFC1918)
+    return False
+
+
+def _from_public_peer(scope) -> str | None:
+    """The TCP peer when it is globally reachable, else None.
+
+    Private, loopback, link-local, and CGNAT peers return None so they
+    cannot become a shared bucket. A Railway private-network peer is
+    handled earlier and does not reach this function.
+    """
+    ip_text = _peer_text(scope)
     if ip_text is None:
         return None
     addr = ipaddress.ip_address(ip_text)
@@ -241,7 +282,14 @@ def _from_public_peer(scope) -> str | None:
 
 
 def _client_ip(scope) -> str:
-    """Client key. See the module docstring for the order and why."""
+    """Client key. See the module docstring for the order and why.
+
+    A Railway private-network peer is returned before any header is
+    read, so that caller cannot select the key.
+    """
+    peer = _peer_text(scope)
+    if peer is not None and _is_railway_private_peer(peer):
+        return peer
     real = _from_x_real_ip(scope)
     if real is not None:
         return real
@@ -532,13 +580,15 @@ def log_startup_policy(guard: AbuseGuardMiddleware, *,
     line is a warning and says the variable is ignored.
     """
     message = (
-        "abuse-guard client key is X-Real-IP when that header is one "
-        "valid address; if it is absent or invalid, the first "
+        "abuse-guard client key: a private-network peer (IPv6 fd12 or "
+        "an RFC1918 address) is the key and forwarding headers are "
+        "ignored; otherwise X-Real-IP when that header is one valid "
+        "address; if it is absent or invalid, the first "
         "X-Forwarded-For entry is used; the last X-Forwarded-For entry "
         "is never used; otherwise a globally reachable TCP peer is "
-        "the key; private, loopback, link-local, and CGNAT peers are "
-        "not keys; requests with no usable address share one unknown "
-        "bucket and are still served; "
+        "the key; loopback, link-local, and CGNAT peers are not keys; "
+        "requests with no usable address share one unknown bucket and "
+        "are still served; "
         f"rate_limit={_fmt_num(guard.rate_limit)} per "
         f"{_fmt_num(guard.rate_window)}s; "
         f"max_body_bytes={_fmt_num(guard.max_body_bytes)}; "
