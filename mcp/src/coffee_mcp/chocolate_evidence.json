@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "source": "Frost, Ristenpart & Guinard (2020), Journal of Food Science 85, 2530–2543",
+      "url": "https://doi.org/10.1111/1750-3841.15326",
+      "applicability": "Drip-brewed black coffee from one wet-washed Arabica. The study tested light, medium, and dark roasts, with nine target brews per roast spanning total dissolved solids (TDS, or brew strength) and percent extraction (PE, or extraction yield).",
+      "finding": "In descriptive sensory analysis of the medium roast, dark chocolate flavor intensity declined as TDS increased within the tested conditions. Perceived sweetness also declined with increasing TDS across all three roasts.",
+      "limitations": "The chocolate trend supports a lower-strength comparison for a similar medium-roast drip coffee. It does not establish the same effect for light or dark roasts, other coffees, immersion, or espresso. The endpoint was perceived flavor intensity. Individual liking and a specific recipe or optimum for another bag cannot be inferred from TDS."
+    },
+    {
+      "source": "Ristenpart, Cotter & Guinard (2023), Consumer preference data for black coffee (Dryad data deposit)",
+      "url": "https://doi.org/10.25338/B8993H",
+      "applicability": "118 consumers tasted black coffee from one washed, medium-roast Honduran coffee brewed under 27 conditions in a batch drip brewer.",
+      "finding": "Consumers checked dark chocolate more often at 1.5% than at 1.0% target total dissolved solids in each of nine descriptive comparisons matched on target brew temperature and extraction yield.",
+      "limitations": "The dark chocolate checkbox recorded whether consumers reported the note. There was no chocolate intensity rating for this endpoint. Overall liking was a separate rating. The comparisons reused the same consumers, actual strength varied around targets, and the study did not test post-brew dilution, this bag, or an ideal setting."
+    },
+    {
+      "source": "Liang et al. (2024), Scientific Reports 14, 19298",
+      "url": "https://doi.org/10.1038/s41598-024-69867-6",
+      "applicability": "Full-immersion brewing of one blend of El Salvador Cerro Las Ranas and Nicaragua Parainema, roasted light and at the darker end of medium-dark. The study tested 30 combinations of roast, temperature (4, 22, or 92 °C), and extraction stage (five time points). Brews were diluted twofold for sensory evaluation.",
+      "finding": "Across the immersion samples, panel-rated cocoa intensity correlated positively with TDS before and after dilution and with extraction yield (Figure 4). Cocoa intensity was also higher overall in the darker roast.",
+      "limitations": "Cocoa was a descriptive sensory endpoint in a different brewer family. The pooled correlations span roasts, temperatures, and brew times. They cannot isolate the effect of lowering TDS within one roast or predict dark chocolate flavor in a particular drip brew. It does not establish consumer liking."
+    }
+  ]
+}

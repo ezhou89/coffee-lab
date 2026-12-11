@@ -1,10 +1,8 @@
 # Recipe-Percentage Pilot — weighted profiles & reverse-engineering (2026-12-06)
 
-Eugene's call (voice, 2026-12-06): percentages must work in the food graph
-too, for recipes. His example: a curry at 1:1000 ratio to rice loses its
-flavor — ratios decide which notes come through. He wants reverse-engineering
-back and forth with existing recipes: what should be accented, and which
-flavor notes a recipe actually brings out.
+The food graph should support ingredient percentages in recipes. A small amount
+of curry in a large serving of rice may be hard to taste. The pilot tests which
+notes a recipe brings out and which ingredients could accent those notes.
 
 This pilot mirrors the coffee "Blend model" (coffee-project-scope-2026-12-06.md),
 adapted from blends to recipes. One key difference, stated up front: a blend
@@ -106,7 +104,7 @@ sugar 0.11×, water 0.08×, salt 0.08×.
    tsp in 4.6 kg, both are below the model's resolution — which matches their
    culinary role here (background seasoning, not accent).
 
-### Eugene's 1:1000 illustration (formula, not data)
+### Curry-to-rice illustration (formula, not data)
 
 At a 1:1000 ratio (0.1% mass), a 250-molecule ingredient's voice is 0.25
 against a 199-molecule rice at 99.9% mass (voice 198.8) — a voice share of
@@ -192,9 +190,9 @@ Core pairs: Tomato∩Onion **118**, Tomato∩Vinegar 35, Vinegar∩Onion 21.
 
 ## Calibration & content
 
-- **His palate is ground truth** (same loop as coffee): he cooks/tastes,
-  rates richness per note, verdict feeds the curation layer — the model
-  learns his richness, not just chemistry.
+- **Taster calibration:** the taster cooks the recipe and rates perceived
+  richness for each note. The curation layer uses those ratings alongside
+  the chemical profile.
 - **Content angle — "the ratio dial":** same recipe, different ratios,
   taste the shift. Hainan with ginger doubled; ketchup with onion powder
   stepped up. Each ratio step is a card, and each card is a test of the

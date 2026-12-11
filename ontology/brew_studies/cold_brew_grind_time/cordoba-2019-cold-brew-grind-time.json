@@ -1,0 +1,2165 @@
+{
+  "adaptation": "All published numbers in Tables 1–3 normalized. Figure 3 is linked by study DOI and excluded from the numeric adaptation.",
+  "attribute_panel_intensities": {
+    "acidity_medium": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Acidity: Medium",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.7,
+          "reported_95_percent_confidence_half_width": 0.76,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "aftertaste_astringent": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aftertaste: Astringent",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aftertaste_bitter": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aftertaste: Bitter",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.6,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "aftertaste_long_after_taste": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aftertaste: Long-after taste",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.83,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 3.5,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 3.5,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "b,c,d"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "hot:huila": {
+          "mean": 3.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 3.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "aftertaste_sweet": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aftertaste: Sweet",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 4.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 3.83,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 3.5,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 3.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "b"
+        },
+        "hot:huila": {
+          "mean": 3.17,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 3.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aroma_almonds": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Almonds",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aroma_black_fruity": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Black fruity",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b,c,d"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.17,
+          "reported_95_percent_confidence_half_width": 0.4,
+          "reported_comparison_group": "d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "hot:huila": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "aroma_cocoa": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Cocoa",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.83,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        },
+        "hot:huila": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:narino": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.4,
+          "reported_comparison_group": "c"
+        }
+      }
+    },
+    "aroma_dark_chocolate": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Dark chocolate",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "aroma_honey": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Honey",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 2.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aroma_malt": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Malt",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "b,c,d"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.66,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b,c,d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "c,d"
+        },
+        "hot:narino": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.6,
+          "reported_comparison_group": "d"
+        }
+      }
+    },
+    "aroma_pepper": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Pepper",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.17,
+          "reported_95_percent_confidence_half_width": 0.4,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.17,
+          "reported_95_percent_confidence_half_width": 0.4,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.66,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "hot:narino": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aroma_vanilla": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: Vanilla",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "c"
+        },
+        "hot:huila": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "aroma_white_chocolate": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Aroma: White chocolate",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "body_creamy_body": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Body: Creamy body",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 3.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a"
+        },
+        "hot:huila": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "body_smooth_body": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Body: Smooth body",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 3.17,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.83,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:narino": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "taste_almonds": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Almonds",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "taste_astringent": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Astringent",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "taste_bitter": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Bitter",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.6,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "taste_citric_fruity": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Citric fruity",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 2.0,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 2.2,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 2.1,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "taste_cocoa": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Cocoa",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 3.33,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    },
+    "taste_dark_chocolate": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Dark chocolate",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.7,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "taste_floral": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Floral",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.9,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.8,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.67,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b,c"
+        },
+        "hot:huila": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "c"
+        },
+        "hot:narino": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "b,c"
+        }
+      }
+    },
+    "taste_malt": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Malt",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.33,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 0.4,
+          "reported_comparison_group": "a"
+        },
+        "hot:huila": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "hot:narino": {
+          "mean": 0.67,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "b"
+        }
+      }
+    },
+    "taste_red_fruity": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: Red fruity",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.17,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 3.33,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.33,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.4,
+          "reported_comparison_group": "a,b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.5,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 2.83,
+          "reported_95_percent_confidence_half_width": 0.8,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a,b,c"
+        }
+      }
+    },
+    "taste_white_chocolate": {
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Taste: White chocolate",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 1.1,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 0.5,
+          "reported_95_percent_confidence_half_width": 1.3,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 1.2,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:huila": {
+          "mean": 2.17,
+          "reported_95_percent_confidence_half_width": 1.6,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 1.67,
+          "reported_95_percent_confidence_half_width": 1.9,
+          "reported_comparison_group": "a,b"
+        }
+      }
+    }
+  },
+  "availability": {
+    "binary_cocoa_detection": "not_measured",
+    "consumer_liking": "not_measured",
+    "matched_tasting_temperature": "not_controlled",
+    "matched_whole_panel_to_compound_assay_sensitivity": "not_verified",
+    "molecular_concentration": "not_imported; Figure 3 reports relative headspace signals for two selected cold treatments only"
+  },
+  "conditions": {
+    "cold": {
+      "brew_temperature_c": 20,
+      "coffee_g": 60,
+      "method": "room_temperature_immersion",
+      "serving_temperature_c": 19,
+      "water_g": 700
+    },
+    "cold_grinds": [
+      "coarse",
+      "medium"
+    ],
+    "cold_hours": [
+      14,
+      22
+    ],
+    "hot": {
+      "brew_water": "boiling",
+      "coffee_g": 42.5,
+      "method": "french_press",
+      "serving_temperature_c": 70,
+      "water_g": 500
+    },
+    "sensory_session_control": "separate hot and cold sessions; randomized within session and block",
+    "shared_origin_labels": [
+      "huila",
+      "narino"
+    ]
+  },
+  "global_panel_scores": {
+    "global_acidity": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Acidity",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.7,
+          "reported_95_percent_confidence_half_width": 0.76,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "global_aftertaste": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Aftertaste",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.08,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.2,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.8,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 3.8,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "global_aroma": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Aroma",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.3,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.8,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c,d"
+        },
+        "hot:huila": {
+          "mean": 3.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 3.7,
+          "reported_95_percent_confidence_half_width": 0.76,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "global_body": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Body",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 1.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 1.8,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 2.3,
+          "reported_95_percent_confidence_half_width": 0.76,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 1.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "global_overall_impact": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Overall impact",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 3.8,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 3.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "e"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 3.2,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "d"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 4.3,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 3.8,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 3.3,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 3.8,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b,c"
+        },
+        "hot:huila": {
+          "mean": 4.3,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 4.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "global_taste": {
+      "kind": "trained_panel_quality_score",
+      "source_locator": "Table 2, Taste",
+      "unit": "0-5",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.5,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 3.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 2.8,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 2.8,
+          "reported_95_percent_confidence_half_width": 0.58,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 2.7,
+          "reported_95_percent_confidence_half_width": 0.29,
+          "reported_comparison_group": "b"
+        },
+        "hot:huila": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 4.0,
+          "reported_95_percent_confidence_half_width": 0.5,
+          "reported_comparison_group": "a"
+        }
+      }
+    }
+  },
+  "id": "cordoba-2019-cold-brew-grind-time",
+  "join_evidence": "Published treatment names occur in each table; different abbreviations and one Coars14h label are normalized. There is no shared assay, vessel or tasting-cup record ID.",
+  "join_scope": "same_preparation_condition",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "physicochemical": {
+    "extraction_yield": {
+      "kind": "calculated_metric",
+      "source_locator": "Table 1, EY (%)",
+      "unit": "mass_percent",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 15.21,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "b"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 20.39,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 7.06,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 9.4,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 15.73,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 19.05,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 9.36,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 10.72,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "hot:huila": {
+          "mean": 14.9,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "b"
+        },
+        "hot:narino": {
+          "mean": 15.2,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b"
+        }
+      }
+    },
+    "ph": {
+      "kind": "chemical_bulk_measurement",
+      "source_locator": "Table 1, pH",
+      "unit": "pH",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 4.88,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 4.84,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 4.92,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 4.92,
+          "reported_95_percent_confidence_half_width": 0.02,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 4.81,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 4.82,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 4.9,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 4.86,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "a"
+        },
+        "hot:huila": {
+          "mean": 4.36,
+          "reported_95_percent_confidence_half_width": 0.09,
+          "reported_comparison_group": "b"
+        },
+        "hot:narino": {
+          "mean": 4.44,
+          "reported_95_percent_confidence_half_width": 0.11,
+          "reported_comparison_group": "b"
+        }
+      }
+    },
+    "total_dissolved_solids": {
+      "kind": "physical_measurement",
+      "source_locator": "Table 1, TDS (%)",
+      "unit": "mass_percent",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 1.54,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "c"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 2.04,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a,b"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.71,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "e"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.94,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "d,e"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 1.61,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.96,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "b"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 0.94,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "d,e"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 1.09,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "d"
+        },
+        "hot:huila": {
+          "mean": 1.83,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        },
+        "hot:narino": {
+          "mean": 1.87,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "total_phenolic_content": {
+      "kind": "chemical_bulk_measurement",
+      "source_locator": "Table 1, TPC (g/L gallic acid)",
+      "unit": "g gallic acid equivalents/L",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.38,
+          "reported_95_percent_confidence_half_width": 0.09,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.73,
+          "reported_95_percent_confidence_half_width": 0.35,
+          "reported_comparison_group": "b,c"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.08,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "d"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.14,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "d"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 0.56,
+          "reported_95_percent_confidence_half_width": 0.04,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 1.5,
+          "reported_95_percent_confidence_half_width": 0.37,
+          "reported_comparison_group": "a"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 0.08,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "d"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.16,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "d"
+        },
+        "hot:huila": {
+          "mean": 1.24,
+          "reported_95_percent_confidence_half_width": 0.0,
+          "reported_comparison_group": "a,b"
+        },
+        "hot:narino": {
+          "mean": 1.36,
+          "reported_95_percent_confidence_half_width": 0.14,
+          "reported_comparison_group": "a"
+        }
+      }
+    },
+    "total_titratable_acidity": {
+      "kind": "chemical_bulk_measurement",
+      "source_locator": "Table 1, TA (mg/g chlorogenic acid)",
+      "unit": "mg chlorogenic acid equivalents/g",
+      "values": {
+        "cold:huila:coarse:14h": {
+          "mean": 0.61,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "e"
+        },
+        "cold:huila:coarse:22h": {
+          "mean": 0.83,
+          "reported_95_percent_confidence_half_width": 0.01,
+          "reported_comparison_group": "c,d"
+        },
+        "cold:huila:medium:14h": {
+          "mean": 0.33,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "f"
+        },
+        "cold:huila:medium:22h": {
+          "mean": 0.37,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "f"
+        },
+        "cold:narino:coarse:14h": {
+          "mean": 0.75,
+          "reported_95_percent_confidence_half_width": 0.05,
+          "reported_comparison_group": "d"
+        },
+        "cold:narino:coarse:22h": {
+          "mean": 0.9,
+          "reported_95_percent_confidence_half_width": 0.04,
+          "reported_comparison_group": "c"
+        },
+        "cold:narino:medium:14h": {
+          "mean": 0.38,
+          "reported_95_percent_confidence_half_width": 0.02,
+          "reported_comparison_group": "f"
+        },
+        "cold:narino:medium:22h": {
+          "mean": 0.54,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "e"
+        },
+        "hot:huila": {
+          "mean": 1.81,
+          "reported_95_percent_confidence_half_width": 0.03,
+          "reported_comparison_group": "b"
+        },
+        "hot:narino": {
+          "mean": 2.0,
+          "reported_95_percent_confidence_half_width": 0.06,
+          "reported_comparison_group": "a"
+        }
+      }
+    }
+  },
+  "replay_source": {
+    "sha256": "7402a893f3b9f0b1d1a977ea0e2a0688c51ce7ed82cda84c91f21bb85cf07181",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6560105.1/PMC6560105.1.xml"
+  },
+  "schema_version": 1,
+  "source": "Córdoba et al. (2019), Scientific Reports 9, 8440",
+  "url": "https://doi.org/10.1038/s41598-019-44886-w"
+}

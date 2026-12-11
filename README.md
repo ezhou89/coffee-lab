@@ -10,7 +10,9 @@ FlavorDB CC BY-NC-SA 3.0); the MCP server code is MIT.
 ## MCP server — connect from any platform
 
 `mcp/` exposes the matrix over MCP (stdio): matrix overview, roast ladder,
-extraction ladder, species contrast, mocha pairing. See `mcp/README.md`.
+extraction ladder, species contrast, and mocha pairing. It also offers a
+guided chocolate-note tasting comparison for medium-roast automatic drip
+coffee. See `mcp/README.md`.
 
 ```bash
 uvx --from "coffee-mcp @ git+https://github.com/ezhou89/coffee-lab#subdirectory=mcp" coffee-mcp
@@ -25,6 +27,36 @@ Configs for Claude Desktop, Claude Code, Cursor, and VS Code are in
 `mcp/clients/`. For flavor pairing, breakdowns, and live coffee-pairing
 computation against the whole graph, use the full server in
 [flavor-lab/mcp-server](https://github.com/ezhou89/flavor-lab/tree/main/mcp-server).
+
+## Coffee evidence index
+
+Query the local index for a descriptor, identified study sample, or named
+cultivar. The index links to World Coffee Research originals and attributes
+chemistry and tasting observations to the primary studies that reported them.
+
+```sh
+python3 ontology/index.py flavor cocoa --sample heo2020:sample:kenyacb
+python3 ontology/index.py record cultivar:caturra
+python3 ontology/index.py record cultivar:brs-2299
+```
+
+See [source coverage and reuse terms](ontology/README.md) and the expanded
+[WCR catalog and preparation coverage report](ontology/WCR-COVERAGE.md).
+
+## Product and source coverage
+
+Use the [reviewed source registry](ontology/SOURCE-COVERAGE.md) to look up
+specific products and recipe variants. The installed MCP also exposes
+`coffee_brew_recommendation` for one tasting comparison grounded in the
+available bag identity and evidence.
+
+## Tasting prototypes
+
+- [Onyx Monarch filter lookup](docs/coffee-reverse-lookup/README.md) shows the
+  public home-brew recipe and its open measurements.
+- [Blend Dial](coffee-cards/blend-dial.html) compares two blend ratios with
+  the unblended coffee. Open the card in a browser and score cocoa intensity,
+  liking, and bitterness separately.
 
 ## Scope
 

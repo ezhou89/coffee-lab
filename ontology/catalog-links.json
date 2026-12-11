@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-11",
+  "summary_url": "https://worldcoffeeresearch.org/resources/coffee-varieties-catalog",
+  "listing_urls": {
+    "arabica": "https://varieties.worldcoffeeresearch.org/arabica/varieties",
+    "robusta": "https://varieties.worldcoffeeresearch.org/robusta/varieties"
+  },
+  "reported_catalog_totals": {
+    "arabica": 55,
+    "robusta": 47
+  },
+  "ambiguous_names": {
+    "catimor": [
+      "catimor-129",
+      "costa-rica-95",
+      "lempira",
+      "t8667"
+    ],
+    "bourbon": [
+      "bourbon",
+      "bourbon-mayaguez-139",
+      "bourbon-mayaguez-71"
+    ],
+    "sarchimor": [
+      "t5296",
+      "iapar-59",
+      "marsellesa",
+      "parainema"
+    ],
+    "roubi4": [
+      "roubi-3",
+      "roubi-4"
+    ]
+  },
+  "links": {
+    "ab3": {
+      "listing": "arabica"
+    },
+    "anacafe-14": {
+      "listing": "arabica"
+    },
+    "batian": {
+      "listing": "arabica"
+    },
+    "bourbon": {
+      "listing": "arabica"
+    },
+    "bourbon-mayaguez-139": {
+      "listing": "arabica",
+      "aliases": [
+        "BM139"
+      ]
+    },
+    "bourbon-mayaguez-71": {
+      "listing": "arabica",
+      "aliases": [
+        "BM71"
+      ]
+    },
+    "bpl10": {
+      "listing": "arabica"
+    },
+    "caripe": {
+      "listing": "arabica"
+    },
+    "casiopea": {
+      "listing": "arabica"
+    },
+    "catigua-mg2": {
+      "listing": "arabica",
+      "aliases": [
+        "Catigua MG2"
+      ]
+    },
+    "catimor-129": {
+      "listing": "arabica"
+    },
+    "catisic": {
+      "listing": "arabica"
+    },
+    "catuai": {
+      "listing": "arabica"
+    },
+    "caturra": {
+      "listing": "arabica"
+    },
+    "centroamericano": {
+      "listing": "arabica",
+      "aliases": [
+        "H1",
+        "H1 Centroamericano"
+      ]
+    },
+    "costa-rica-95": {
+      "listing": "arabica"
+    },
+    "cuscatleco": {
+      "listing": "arabica"
+    },
+    "ec15": {
+      "listing": "arabica",
+      "aliases": [
+        "EC 15"
+      ]
+    },
+    "esperanza": {
+      "listing": "arabica"
+    },
+    "evaluna": {
+      "listing": "arabica"
+    },
+    "fronton": {
+      "listing": "arabica"
+    },
+    "geisha-panama": {
+      "listing": "arabica",
+      "aliases": [
+        "Geisha Panama",
+        "Gesha Panama"
+      ]
+    },
+    "h3": {
+      "listing": "arabica"
+    },
+    "harar-rwanda": {
+      "listing": "arabica"
+    },
+    "iapar-59": {
+      "listing": "arabica"
+    },
+    "ihcafe-90": {
+      "listing": "arabica"
+    },
+    "ipr-103": {
+      "listing": "arabica"
+    },
+    "ipr-107": {
+      "listing": "arabica"
+    },
+    "jackson-2-1257": {
+      "listing": "arabica",
+      "issue": "accession_crosswalk_unverified",
+      "note": "The marker workbook reports a Jackson accession without the 2/1257 suffix. No exact accession equivalence was verified."
+    },
+    "java": {
+      "listing": "arabica"
+    },
+    "k7": {
+      "listing": "arabica"
+    },
+    "kartika-1": {
+      "listing": "arabica"
+    },
+    "kp423": {
+      "listing": "arabica"
+    },
+    "lempira": {
+      "listing": "arabica"
+    },
+    "limani": {
+      "listing": "arabica"
+    },
+    "maragogipe": {
+      "listing": "arabica"
+    },
+    "marsellesa": {
+      "listing": "arabica"
+    },
+    "mibirizi": {
+      "listing": "arabica"
+    },
+    "milenio": {
+      "listing": "arabica"
+    },
+    "monte-claro": {
+      "listing": "arabica"
+    },
+    "mundo-maya": {
+      "listing": "arabica",
+      "aliases": [
+        "EC16"
+      ]
+    },
+    "mundo-novo": {
+      "listing": "arabica"
+    },
+    "nayarita": {
+      "listing": "arabica"
+    },
+    "nemaya": {
+      "listing": "arabica",
+      "species": "robusta",
+      "note": "WCR serves this profile under Arabica navigation for rootstock use. The profile and independent grafting study identify C. canephora.",
+      "aliases": [
+        "Nemaya (Coffea canephora)"
+      ]
+    },
+    "nyasaland": {
+      "listing": "arabica"
+    },
+    "obata-red": {
+      "listing": "arabica",
+      "aliases": [
+        "Obatã Red"
+      ],
+      "issue": "accession_crosswalk_unverified",
+      "note": "The marker workbook names more than one Obatã line. The exact match to this catalog profile was not verified."
+    },
+    "oro-azteca": {
+      "listing": "arabica"
+    },
+    "pacamara": {
+      "listing": "arabica"
+    },
+    "pacas": {
+      "listing": "arabica"
+    },
+    "pache": {
+      "listing": "arabica"
+    },
+    "parainema": {
+      "listing": "arabica"
+    },
+    "paraiso": {
+      "listing": "arabica"
+    },
+    "pop3303": {
+      "listing": "arabica",
+      "aliases": [
+        "Pop3303/21"
+      ]
+    },
+    "rab-c15": {
+      "listing": "arabica",
+      "aliases": [
+        "RAB C15"
+      ]
+    },
+    "ruiru-11": {
+      "listing": "arabica"
+    },
+    "s4808": {
+      "listing": "arabica"
+    },
+    "s795": {
+      "listing": "arabica"
+    },
+    "sl14": {
+      "listing": "arabica"
+    },
+    "sl28": {
+      "listing": "arabica"
+    },
+    "sl34": {
+      "listing": "arabica"
+    },
+    "sln-5b": {
+      "listing": "arabica",
+      "aliases": [
+        "Sln.5B"
+      ]
+    },
+    "sln-6": {
+      "listing": "arabica",
+      "aliases": [
+        "Sln.6"
+      ]
+    },
+    "starmaya": {
+      "listing": "arabica"
+    },
+    "t5175": {
+      "listing": "arabica"
+    },
+    "t5296": {
+      "listing": "arabica"
+    },
+    "t8667": {
+      "listing": "arabica"
+    },
+    "tekisic": {
+      "listing": "arabica"
+    },
+    "typica": {
+      "listing": "arabica"
+    },
+    "venecia": {
+      "listing": "arabica"
+    },
+    "villa-sarchi": {
+      "listing": "arabica"
+    },
+    "bp-534": {
+      "listing": "robusta"
+    },
+    "bp-936": {
+      "listing": "robusta"
+    },
+    "bp-939": {
+      "listing": "robusta"
+    },
+    "brs-1216": {
+      "listing": "robusta"
+    },
+    "brs-2299": {
+      "listing": "robusta"
+    },
+    "brs-2314": {
+      "listing": "robusta"
+    },
+    "brs-2336": {
+      "listing": "robusta"
+    },
+    "brs-2357": {
+      "listing": "robusta"
+    },
+    "brs-3137": {
+      "listing": "robusta"
+    },
+    "brs-3193": {
+      "listing": "robusta"
+    },
+    "brs-3210": {
+      "listing": "robusta"
+    },
+    "brs-3213": {
+      "listing": "robusta"
+    },
+    "brs-3220": {
+      "listing": "robusta"
+    },
+    "inifap-00-24": {
+      "listing": "robusta"
+    },
+    "inifap-00-28": {
+      "listing": "robusta"
+    },
+    "inifap-95-9": {
+      "listing": "robusta"
+    },
+    "inifap-97-14": {
+      "listing": "robusta"
+    },
+    "inifap-97-15": {
+      "listing": "robusta"
+    },
+    "kr-1": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 1",
+        "Kituza Robusta 1",
+        "KR 1"
+      ]
+    },
+    "kr-10": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 10",
+        "Kituza Robusta 10",
+        "KR 10"
+      ]
+    },
+    "kr-2": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 2",
+        "Kituza Robusta 2",
+        "KR 2"
+      ]
+    },
+    "kr-3": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 3",
+        "Kituza Robusta 3",
+        "KR 3"
+      ]
+    },
+    "kr-4": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 4",
+        "Kituza Robusta 4",
+        "KR 4"
+      ]
+    },
+    "kr-5": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 5",
+        "Kituza Robusta 5",
+        "KR 5"
+      ]
+    },
+    "kr-6": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 6",
+        "Kituza Robusta 6",
+        "KR 6"
+      ]
+    },
+    "kr-7": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 7",
+        "Kituza Robusta 7",
+        "KR 7"
+      ]
+    },
+    "kr-8": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 8",
+        "Kituza Robusta 8",
+        "KR 8"
+      ]
+    },
+    "kr-9": {
+      "listing": "robusta",
+      "aliases": [
+        "NARO-Kituza Robusta 9",
+        "Kituza Robusta 9",
+        "KR 9"
+      ]
+    },
+    "perdenia": {
+      "listing": "robusta"
+    },
+    "roubi-1": {
+      "listing": "robusta"
+    },
+    "roubi-10": {
+      "listing": "robusta"
+    },
+    "roubi-2": {
+      "listing": "robusta"
+    },
+    "roubi-3": {
+      "listing": "robusta",
+      "issue": "alias_conflict",
+      "aliases": [
+        "Roubi 4"
+      ],
+      "note": "This URL displays Roubi 4 in the card and profile. The URL segment says Roubi 3. No breeder-level clone crosswalk was verified."
+    },
+    "roubi-4": {
+      "listing": "robusta",
+      "issue": "alias_conflict",
+      "aliases": [
+        "Roubi 5"
+      ],
+      "note": "This URL displays Roubi 5 in the card and profile. The URL segment says Roubi 4. The separately guessed Roubi 5 URL did not resolve."
+    },
+    "roubi-6": {
+      "listing": "robusta"
+    },
+    "roubi-7": {
+      "listing": "robusta"
+    },
+    "roubi-8": {
+      "listing": "robusta"
+    },
+    "roubi-9": {
+      "listing": "robusta"
+    },
+    "sa-237": {
+      "listing": "robusta"
+    },
+    "sln-1-r": {
+      "listing": "robusta"
+    },
+    "sln-2-r": {
+      "listing": "robusta"
+    },
+    "sln-3-r": {
+      "listing": "robusta"
+    },
+    "tr11": {
+      "listing": "robusta"
+    },
+    "tr4": {
+      "listing": "robusta"
+    },
+    "tr9": {
+      "listing": "robusta"
+    },
+    "trs1": {
+      "listing": "robusta"
+    },
+    "xanh-lun": {
+      "listing": "robusta"
+    }
+  }
+}

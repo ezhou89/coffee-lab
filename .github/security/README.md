@@ -1,8 +1,8 @@
 # Security gates
 
 These files drive the `security-gates.yml` workflow. It runs on every pull
-request to the default branch and every push to it, whoever the author is
-(Cursor Agent, Dependabot, Eugene, anyone). It needs no secrets.
+request to the default branch and every push to it, regardless of author.
+The workflow needs no secrets.
 
 | Check name | What fails it |
 |---|---|

@@ -1,0 +1,171 @@
+{
+  "coverage_scope": "Coffee crop landing page institute facets, highlighted publication lists, and workbooks advertised by highlighted datasets.",
+  "publication_counts": {
+    "diversityTrees": 0,
+    "recentDatasets": 2,
+    "recentDescriptorLists": 1,
+    "recentSubsets": 0
+  },
+  "records": [
+    {
+      "accession_count": 2029,
+      "artifact_rows_imported": 0,
+      "current_version": null,
+      "declared_license": "CC BY-NC 4.0",
+      "disposition": "linked_only",
+      "edition": "1.0",
+      "evaluation_end": null,
+      "evaluation_start": null,
+      "evidence_class": "plant_morphology_and_caffeine_content",
+      "id": "genesys:0cf17564-3962-4f8b-b9ac-f67223c0a0b7",
+      "kind": "dataset",
+      "metadata_revision": 20,
+      "provider": "CNRA",
+      "reference_page_size": 50,
+      "reference_pages": 41,
+      "title": "Phenotypic characterization of coffee accessions",
+      "trait_count": 7,
+      "url": "https://www.genesys-pgr.org/datasets/0cf17564-3962-4f8b-b9ac-f67223c0a0b7"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:0cf17564-3962-4f8b-b9ac-f67223c0a0b7:mcpd",
+      "kind": "generated_passport_workbook",
+      "parent_id": "genesys:0cf17564-3962-4f8b-b9ac-f67223c0a0b7",
+      "title": "MCPD - 0cf17564-3962-4f8b-b9ac-f67223c0a0b7.xlsx",
+      "url": "https://www.genesys-pgr.org/datasets/0cf17564-3962-4f8b-b9ac-f67223c0a0b7"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:0f28c253-16d7-4658-86e0-1a92cd7dcc8d",
+      "kind": "workbook",
+      "metadata_revision": 1,
+      "parent_id": "genesys:0cf17564-3962-4f8b-b9ac-f67223c0a0b7",
+      "title": "Metadata.xlsx",
+      "url": "https://www.genesys-pgr.org/amphibian/0f28c253-16d7-4658-86e0-1a92cd7dcc8d"
+    },
+    {
+      "accession_count": 34,
+      "artifact_rows_imported": 0,
+      "current_version": null,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "edition": null,
+      "evaluation_end": "201712--",
+      "evaluation_start": "201710--",
+      "evidence_class": "plant_morphology",
+      "id": "genesys:4279150a-ed61-47bc-abdb-215c95d11259",
+      "kind": "dataset",
+      "metadata_revision": 12,
+      "provider": "CATIE",
+      "reference_page_size": 50,
+      "reference_pages": 1,
+      "title": "Caracterización de la colección núcleo de café en CATIE",
+      "trait_count": 7,
+      "url": "https://www.genesys-pgr.org/datasets/4279150a-ed61-47bc-abdb-215c95d11259"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:4279150a-ed61-47bc-abdb-215c95d11259:mcpd",
+      "kind": "generated_passport_workbook",
+      "parent_id": "genesys:4279150a-ed61-47bc-abdb-215c95d11259",
+      "title": "MCPD - 4279150a-ed61-47bc-abdb-215c95d11259.xlsx",
+      "url": "https://www.genesys-pgr.org/datasets/4279150a-ed61-47bc-abdb-215c95d11259"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:4e64dd61-48d2-4bb2-8fbb-3a4ba69f76b3",
+      "kind": "workbook",
+      "metadata_revision": 1,
+      "parent_id": "genesys:4279150a-ed61-47bc-abdb-215c95d11259",
+      "title": "Metadata.xlsx",
+      "url": "https://www.genesys-pgr.org/amphibian/4e64dd61-48d2-4bb2-8fbb-3a4ba69f76b3"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:81751870-229b-4874-872e-6919ba8d8610",
+      "kind": "workbook",
+      "metadata_revision": 1,
+      "parent_id": "genesys:4279150a-ed61-47bc-abdb-215c95d11259",
+      "title": "Base de datos Core Collection Café 2017.xlsx",
+      "url": "https://www.genesys-pgr.org/amphibian/81751870-229b-4874-872e-6919ba8d8610"
+    },
+    {
+      "accession_count": 7830,
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "id": "genesys:CIV063",
+      "kind": "holding_institute_facet",
+      "url": "https://www.genesys-pgr.org/wiews/CIV063"
+    },
+    {
+      "accession_count": 1890,
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "id": "genesys:CRI001",
+      "kind": "holding_institute_facet",
+      "url": "https://www.genesys-pgr.org/wiews/CRI001"
+    },
+    {
+      "accession_count": 1,
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "id": "genesys:UGA528",
+      "kind": "holding_institute_facet",
+      "url": "https://www.genesys-pgr.org/wiews/UGA528"
+    },
+    {
+      "accession_count": 1,
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "id": "genesys:ZMB048",
+      "kind": "holding_institute_facet",
+      "url": "https://www.genesys-pgr.org/wiews/ZMB048"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "declared_license": null,
+      "disposition": "linked_only",
+      "id": "genesys:b69e502b-8d4a-4770-ba25-b4df7df46d86",
+      "kind": "workbook",
+      "metadata_revision": 1,
+      "parent_id": "genesys:0cf17564-3962-4f8b-b9ac-f67223c0a0b7",
+      "title": "Observations.xlsx",
+      "url": "https://www.genesys-pgr.org/amphibian/b69e502b-8d4a-4770-ba25-b4df7df46d86"
+    },
+    {
+      "accession_count": 9722,
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "holding_institute_facet_total": 9722,
+      "holding_institute_unlisted_count": 0,
+      "id": "genesys:coffee",
+      "kind": "crop_index",
+      "url": "https://www.genesys-pgr.org/c/coffee"
+    },
+    {
+      "artifact_rows_imported": 0,
+      "disposition": "linked_only",
+      "edition": "2916",
+      "id": "genesys:dd0ee454-a4e3-4627-a78d-883c3ee9a518",
+      "kind": "plant_descriptor_list",
+      "metadata_revision": null,
+      "title": "Descriptores para café",
+      "url": "https://www.genesys-pgr.org/descriptorlists/dd0ee454-a4e3-4627-a78d-883c3ee9a518"
+    }
+  ],
+  "rights_reviewed_on": "2026-12-11",
+  "rights_url": "https://docs.genesys-pgr.org/docs/manual/legal/terms-and-conditions/",
+  "schema_version": 1,
+  "source_family": "genesys_coffee_crop_highlight"
+}

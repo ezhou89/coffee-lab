@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "wcr:kasp-cc0-reference-2023": {
+      "title": "Coffea arabica KASP genetic markers for low-density genotyping (CC0 reference CSV)",
+      "credit": "World Coffee Research",
+      "url": "https://worldcoffeeresearch.org/download/50d65150-1428-4ded-9852-61f23f9c10f8",
+      "version": "2023 source, retrieved 2026-12-11",
+      "coverage": "1420 public reference records and 24 distinct deposited labels; exact cultivar matches only. Not a retail bag or tasting study.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "CC0 1.0; waiver published at https://worldcoffeeresearch.org/resources/arabica-ldp-snp-marker-panel"
+    }
+  },
+  "records": {
+    "cultivar:anacafe-14": {
+      "type": "cultivar",
+      "source": "wcr:kasp-cc0-reference-2023",
+      "locator": "Variety=Anacafe14 (136 reference rows)",
+      "label": "Anacafe 14",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/anacafe-14",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:catisic": {
+      "type": "cultivar",
+      "source": "wcr:kasp-cc0-reference-2023",
+      "locator": "Variety=Catisic (65 reference rows)",
+      "label": "Catisic",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/catisic",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:cuscatleco": {
+      "type": "cultivar",
+      "source": "wcr:kasp-cc0-reference-2023",
+      "locator": "Variety=Cuscatleco (83 reference rows)",
+      "label": "Cuscatleco",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/cuscatleco",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:pache": {
+      "type": "cultivar",
+      "source": "wcr:kasp-cc0-reference-2023",
+      "locator": "Variety=Pache (38 reference rows)",
+      "label": "Pache",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/pache",
+          "locator": "Original variety profile"
+        }
+      ]
+    }
+  }
+}

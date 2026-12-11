@@ -1,7 +1,7 @@
 # Coffee Mystery Pairing — Week 1: Coffee + Tea
 
 **Date:** 2026-12-06
-**Status:** open — awaiting Eugene's verdict (keep / kill)
+**Status:** open — awaiting the taster's verdict (keep / kill)
 
 ## The thesis
 

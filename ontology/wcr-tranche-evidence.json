@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "paper:euphytica-2020-f1": {
+      "title": "G × E interactions on yield and quality in Coffea arabica",
+      "credit": "CIRAD and field-trial partners",
+      "url": "https://doi.org/10.1007/s10681-020-02608-8",
+      "version": "2020",
+      "coverage": "F1 variety trials, Methods and Results. Exact cultivar naming and experiment codes corroborated.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "paper:plants-2026-arabica-cuttings": {
+      "title": "Auxin Treatment Enhances Adventitious Rooting in Coffea arabica Cuttings",
+      "credit": "Plant propagation research team",
+      "url": "https://www.mdpi.com/2673-7655/6/4/63",
+      "version": "2026",
+      "coverage": "Methods and Table 1 name F1 hybrids and give their exact parentage.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "paper:metabolites-2020-arabica-parents": {
+      "title": "5-CQA and Mangiferin, Two Leaf Biomarkers of Adaptation to Full Sun or Shade Conditions in Coffea arabica",
+      "credit": "CIRAD and trial partners",
+      "url": "https://doi.org/10.3390/metabo10100383",
+      "version": "2020",
+      "coverage": "Table 1 separately names CATIE parental lines T8667 and T5296 and their pedigree.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "paper:agronomy-2025-coffee-identities": {
+      "title": "Assisted Stacking of Fungal Disease Resistance Genes in Central American Coffee Cultivars",
+      "credit": "Plant breeding research team",
+      "url": "https://doi.org/10.3390/agronomy15010230",
+      "version": "2025",
+      "coverage": "Arabica cultivar trials, country populations and named experimental accessions.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "iac:maragogipe-bragantia-1942": {
+      "title": "Genética de Coffea VII: hereditariedade dos caracteres de Coffea arabica L. var. maragogipe",
+      "credit": "Instituto Agronômico, Bragantia",
+      "url": "https://doi.org/10.1590/S0006-87051942000600003",
+      "version": "1942",
+      "coverage": "Genetic experiments on Arabica var. Maragogipe and origin in Bahia.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "iac:arabica-descriptors-2004": {
+      "title": "Caracterização de cultivares de Coffea arabica mediante utilização de descritores mínimos",
+      "credit": "Instituto Agronômico and Bragantia",
+      "url": "https://www.scielo.br/j/brag/a/Zvd9WTQHFxhMyV97MV7Rg3n/?lang=pt",
+      "version": "2004",
+      "coverage": "Independent characterization identifies Obatã IAC 1669-20 as the red-exocarp line.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "upr:adjuntas-coffee-2022": {
+      "title": "Multistate research activity, Adjuntas coffee breeding report",
+      "credit": "University of Puerto Rico Agricultural Experiment Station via NIMSS",
+      "url": "https://nimss.org/seas/52156",
+      "version": "2022 report",
+      "coverage": "Breeder report covers named 1994 Puerto Rican Coffee selections and subsequent accession work.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "ons:costa-rica-cafe": {
+      "title": "Certificación de Semilla de Café",
+      "credit": "Oficina Nacional de Semillas, Costa Rica",
+      "url": "https://nuevo.ofinase.go.cr/certificacion-de-semillas/certificacion-de-semilla-de-cafe/",
+      "version": "Public registry checked 2026-12-11",
+      "coverage": "Costa Rica national seed certification lists named registered coffee selections, including Venecia.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "tacri:released-varieties": {
+      "title": "Characteristics of Improved Coffee Varieties in comparison to Traditional Coffee Varieties",
+      "credit": "Tanzania Coffee Research Institute",
+      "url": "https://www.tacri.or.tz/fileadmin/03_uploads/03_documents/TaCRI.documents/Released_varieties.pdf",
+      "version": "Verified 2026-12-11",
+      "coverage": "TaCRI records the unsuffixed traditional KP 423 as Kent-type and lists KP 423-1, KP 423-2 and KP 423-3 separately. WCR names the Tanzanian Kent selection KP423.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "ucda:robusta-handbook-2019": {
+      "title": "Robusta Coffee Handbook",
+      "credit": "Uganda Coffee Development Authority and Ministry of Agriculture, Animal Industry and Fisheries",
+      "url": "https://greeninguganda.com/images/product/coffee/robusta.pdf",
+      "version": "Verified 2026-12-11",
+      "coverage": "UCDA records the exact expansion of KR2 as NARO-Kituza Robusta 2, a Ugandan Robusta clone, distinctly from KR1 and KR3. WCR names the same NaCORI Ugandan clone.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "catie:jackson-t04257": {
+      "title": "Coffea arabica T.04257",
+      "credit": "CATIE via GLIS of the International Treaty on Plant Genetic Resources for Food and Agriculture",
+      "url": "https://agris.fao.org/search/en/providers/123417/records/6474603396fdec8b71b7ca1a",
+      "version": "Verified 2026-12-11",
+      "coverage": "CATIE’s passport supplies the exact Jackson 2-1257 designation and Coffea arabica, corroborating the WCR cultivar numbered Jackson 2/1257 independently of loose Jackson aliases.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "catie:muschler-shade-2001": {
+      "title": "Shade improves coffee quality in a sub-optimal coffee-zone of Costa Rica",
+      "credit": "CATIE / GTZ agroforestry project, Agroforestry Systems",
+      "url": "https://agris.fao.org/search/en/records/65de46fd0f3e94b9e5ccd3eb",
+      "version": "Verified 2026-12-11",
+      "coverage": "The CATIE trial identifies Coffea arabica Catimor 5175 at Turrialba, agreeing with WCR’s T5175 Catimor designation and location.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "ues:procafe-tekisic-2002": {
+      "title": "Estudio de inducción a callo embriogénico en variedades comerciales de café (Coffea arabica) de El Salvador",
+      "credit": "Universidad de El Salvador",
+      "url": "https://repositorio.ues.edu.sv/items/dd6360eb-fbfc-423b-bdc9-5204d46f8f3a",
+      "version": "Verified 2026-12-11",
+      "coverage": "The UES experiment lists Tekisic separately from Pacas and Catisic among Arabica variety samples collected at the PROCAFE garden in Santa Tecla, El Salvador. WCR identifies Tekisic as the Salvadoran cultivar.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "paper:robusta-improvement-india": {
+      "title": "Genetic improvement of robusta coffee in the 20th and 21st centuries",
+      "credit": "Frontiers in Plant Science, international coffee breeding research team",
+      "url": "https://doi.org/10.3389/fpls.2025.1719980",
+      "version": "Verified 2026-12-11",
+      "coverage": "The review identifies Paradeniya Robusta as the Sri Lankan introduction to India renamed Old Robusta. WCR labels its Perdenia profile Old Robusta and independently describes its transfer through Sri Lankan estates into India.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "iibcri:sa237-pakuwon-2017": {
+      "title": "Attack Intensity of Twig Borer on Four Robusta Coffee Clones",
+      "credit": "Indonesian Industrial and Beverages Crops Research Institute via Ministry of Agriculture Repository",
+      "url": "https://repository.pertanian.go.id/handle/123456789/2531",
+      "version": "Verified 2026-12-11",
+      "coverage": "The IIBCRI field study names exact Robusta clone SA 237 separately from BP 308, BP 358 and RBGN 371 in Indonesia. The Indonesian breeding history corroborates its distinct code and release series.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    }
+  },
+  "records": {
+    "cultivar:evaluna": {
+      "type": "cultivar",
+      "source": "paper:euphytica-2020-f1",
+      "locator": "Materials and Methods, experimental lines; Results, Evaluna–H18",
+      "label": "Evaluna",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/evaluna",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:nayarita": {
+      "type": "cultivar",
+      "source": "paper:euphytica-2020-f1",
+      "locator": "Materials and Methods, experimental lines; Results, Nayarita–H19",
+      "label": "Nayarita",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/nayarita",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:h3": {
+      "type": "cultivar",
+      "source": "paper:plants-2026-arabica-cuttings",
+      "locator": "Methods and Table 1, H3",
+      "label": "H3",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/h3",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:milenio": {
+      "type": "cultivar",
+      "source": "paper:plants-2026-arabica-cuttings",
+      "locator": "Methods and Table 1, Milenio",
+      "label": "Milenio",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/milenio",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:t5296": {
+      "type": "cultivar",
+      "source": "paper:metabolites-2020-arabica-parents",
+      "locator": "Table 1, T5296",
+      "label": "T5296",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/t5296",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:t8667": {
+      "type": "cultivar",
+      "source": "paper:metabolites-2020-arabica-parents",
+      "locator": "Table 1, T8667",
+      "label": "T8667",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/t8667",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:ihcafe-90": {
+      "type": "cultivar",
+      "source": "paper:agronomy-2025-coffee-identities",
+      "locator": "Results, IHCAFE 90-5 and 90-6; Honduran cultivar group",
+      "label": "IHCAFE 90",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/ihcafe-90",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:pacas": {
+      "type": "cultivar",
+      "source": "paper:agronomy-2025-coffee-identities",
+      "locator": "Table 2, Pacas_1 and Pacas_2",
+      "label": "Pacas",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/pacas",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:maragogipe": {
+      "type": "cultivar",
+      "source": "iac:maragogipe-bragantia-1942",
+      "locator": "Abstract, first paragraph and methods",
+      "label": "Maragogipe",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/maragogipe",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:obata-red": {
+      "type": "cultivar",
+      "source": "iac:arabica-descriptors-2004",
+      "locator": "Results, Fruit, Obatã IAC 1669-20",
+      "label": "Obatã (Red)",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/obata-red",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:fronton": {
+      "type": "cultivar",
+      "source": "upr:adjuntas-coffee-2022",
+      "locator": "Puerto Rico report, Coffee section, Adjuntas",
+      "label": "Frontón",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/fronton",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:limani": {
+      "type": "cultivar",
+      "source": "upr:adjuntas-coffee-2022",
+      "locator": "Puerto Rico report, Coffee section, Adjuntas",
+      "label": "Limani",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/limani",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:venecia": {
+      "type": "cultivar",
+      "source": "ons:costa-rica-cafe",
+      "locator": "Certified coffee seed list, Venecia",
+      "label": "Venecia",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/venecia",
+          "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:kp423": {
+      "type": "cultivar",
+      "source": "tacri:released-varieties",
+      "locator": "Appendix III, pp. 1–2",
+      "label": "KP423",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kp423",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:kr-2": {
+      "type": "cultivar",
+      "source": "ucda:robusta-handbook-2019",
+      "locator": "2019 handbook, Table 1, printed p. 6",
+      "label": "NARO-Kituza Robusta 2",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-2",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:jackson-2-1257": {
+      "type": "cultivar",
+      "source": "catie:jackson-t04257",
+      "locator": "FAO AGRIS passport, Other names, Taxonomy and Conserved by",
+      "label": "Jackson 2/1257",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/jackson-2-1257",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:t5175": {
+      "type": "cultivar",
+      "source": "catie:muschler-shade-2001",
+      "locator": "Abstract and author-posted Methods, El Cañal, Turrialba trial",
+      "label": "T5175",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/t5175",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:tekisic": {
+      "type": "cultivar",
+      "source": "ues:procafe-tekisic-2002",
+      "locator": "2002 thesis title and abstract, PROCAFE variety garden materials",
+      "label": "Tekisic",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/tekisic",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:perdenia": {
+      "type": "cultivar",
+      "source": "paper:robusta-improvement-india",
+      "locator": "Section 2.2, Breeding in India",
+      "label": "Perdenia",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/perdenia",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:sa-237": {
+      "type": "cultivar",
+      "source": "iibcri:sa237-pakuwon-2017",
+      "locator": "Description and field materials, Pakuwon 2016",
+      "label": "SA 237",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/sa-237",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    }
+  }
+}

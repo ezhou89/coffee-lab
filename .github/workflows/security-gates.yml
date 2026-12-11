@@ -1,7 +1,5 @@
-# Security gates (standing policy): five checks that run on every pull request
-# to the default branch and every push to it, whoever opened the PR (Cursor
-# Agent, Dependabot, Eugene, anyone). Each job name is stable so it can be made
-# a required status check. No secrets; the token is read-only.
+# Security gates run on every pull request to the default branch and every push to it.
+# Job names are stable for required checks. The token is read-only and no secrets are required.
 # Details: .github/security/README.md
 name: Security gates
 

@@ -39,8 +39,15 @@ jobs:
       - name: Abuse guard tests
         run: uv run python tests/abuse_guard_test.py
 
+      - name: Advisor tests
+        run: uv run python -m unittest discover -s tests -p '*_test.py'
+
       - name: Smoke test
         run: uv run python tests/smoke_test.py
+
+      - name: Evidence index tests
+        working-directory: .
+        run: python -B -m unittest discover -s ontology -p 'test_*.py'
 
       - name: HTTP smoke test
         run: uv run python tests/http_smoke_test.py

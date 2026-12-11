@@ -12,7 +12,7 @@ hardened 2026-12-10:
   - Per-IP concurrency cap (default 8 in-flight requests per IP)
     -> 503, plus a global concurrency backstop (default 32) -> 503.
   - Every strike / block / oversize / cap event is logged as one JSON
-    line (IP, ISO timestamp, strike count — nothing else personal).
+    line with event details and timestamp. The client address stays in memory.
 
 Client IP — read this before changing it:
   Each visitor needs their own bucket. Keying on an address every
@@ -359,11 +359,10 @@ class AbuseGuardMiddleware:
             "ts": datetime.now(timezone.utc).isoformat(),
         }))
 
-    def _log(self, event: str, ip: str, state: _IpState | None,
+    def _log(self, event: str, state: _IpState | None,
              **extra) -> None:
         record = {
             "event": event,
-            "ip": ip,
             "ts": datetime.now(timezone.utc).isoformat(),
             "strikes": state.strikes if state is not None else 0,
         }
@@ -423,7 +422,7 @@ class AbuseGuardMiddleware:
             retry_after = None
             if not state.permanent:
                 retry_after = max(1, int(state.blocked_until - now) + 1)
-            self._log("blocked_request", ip, state,
+            self._log("blocked_request", state,
                       permanent=state.permanent)
             headers = []
             if retry_after is not None:
@@ -446,7 +445,7 @@ class AbuseGuardMiddleware:
             except ValueError:
                 declared = 0
             if declared > self.max_body_bytes:
-                self._log("oversized_body", ip, state,
+                self._log("oversized_body", state,
                           content_length=declared,
                           cap=self.max_body_bytes)
                 await _send_json(
@@ -458,7 +457,7 @@ class AbuseGuardMiddleware:
 
         # Per-IP concurrency cap: one client must not hold every slot.
         if state.in_flight >= self.max_concurrency_per_ip:
-            self._log("ip_concurrency_cap", ip, state,
+            self._log("ip_concurrency_cap", state,
                       in_flight=state.in_flight)
             await _send_json(
                 send, 503,
@@ -470,7 +469,7 @@ class AbuseGuardMiddleware:
 
         # Global concurrency backstop.
         if self._in_flight >= self.max_concurrency:
-            self._log("concurrency_cap", ip, state,
+            self._log("concurrency_cap", state,
                       in_flight=self._in_flight)
             await _send_json(
                 send, 503,
@@ -495,7 +494,7 @@ class AbuseGuardMiddleware:
                 state.blocked_until = (
                     now + self.block_durations[state.strikes - 1])
             hits.clear()
-            self._log("strike", ip, state,
+            self._log("strike", state,
                       permanent=state.permanent,
                       block_seconds=(None if state.permanent else
                                      int(state.blocked_until - now)))
@@ -528,7 +527,7 @@ class AbuseGuardMiddleware:
             # started, replace the response with a 413.
             if (counted["rejected"]
                     and message["type"] == "http.response.start"):
-                self._log("oversized_body", ip, state,
+                self._log("oversized_body", state,
                           streamed_bytes=counted["n"],
                           cap=self.max_body_bytes)
                 await _send_json(

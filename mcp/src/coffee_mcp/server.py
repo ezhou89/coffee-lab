@@ -53,19 +53,24 @@ Tunables:
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
 from pathlib import Path
+from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import Field
 
 from coffee_mcp.abuse_guard import (
     AbuseGuardMiddleware,
     log_startup_policy,
     xff_trusted_hops_configured,
 )
+from coffee_mcp.chocolate import BrewMethod, ChocolateAdvice, suggest_chocolate_brew
+from coffee_mcp.recommendation import BrewRecommendation, recommend_brew
 
 mcp = MCPServer(
     name="coffee-mcp",
@@ -146,6 +151,42 @@ def coffee_mocha_pairing() -> str:
     return _ok(MATRIX["tests"]["mocha_pairing"])
 
 
+@mcp.tool(description=(
+    "How to brew a bag to explore chocolate notes in black coffee. "
+    "Map the user’s selected method to brew_method and pass the roast listed on the bag. "
+    "Leave unknown labels empty. A bag name alone does not identify the roast or brewer. "
+    "Pass a baseline only if the person has described their usual cup."
+))
+def coffee_chocolate_brew(
+    brewer: Annotated[str, Field(description="Optional known model or legacy brewer label.")] = "",
+    roast: Annotated[str, Field(description="Roast level stated on the bag.")] = "",
+    baseline: Annotated[str, Field(description="User-reported taste, if known.")] = "",
+    brew_method: Annotated[BrewMethod | None, Field(
+        description="Selected brew method. Map a drip machine to automatic_drip, French press "
+        "to full_immersion, espresso to espresso, and manual pour-over to other. "
+        "Leave it unset if the method is unknown.",
+    )] = None,
+) -> ChocolateAdvice:
+    return suggest_chocolate_brew(brewer, roast, baseline, brew_method=brew_method)
+
+
+@mcp.tool(description=(
+    "Find a named coffee bag in the reviewed graph or an official roaster catalog "
+    "and suggest one black-coffee tasting comparison with its evidence and scope. "
+    "Pass only the bag's public name, leaving personal context out of that field."
+))
+async def coffee_brew_recommendation(
+    bag_name: Annotated[str, Field(description="Coffee name and roaster, as printed on the bag.")],
+    flavor_goal: Annotated[str, Field(description="The flavor you want to notice or change, such as more floral or less bitter.")],
+    brewer: Annotated[str, Field(description="Brewer or model, if known.")] = "",
+    roast: Annotated[str, Field(description="Roast printed on the bag, if known.")] = "",
+    baseline: Annotated[str, Field(description="How the usual black cup tastes, or whether it is already served, if known.")] = "",
+    brew_method: Annotated[BrewMethod | None, Field(description="The method you actually use.")] = None,
+    cultivar_label: Annotated[str, Field(description="If printed on the bag, an optional separate cultivar claim to check against the catalog.")] = "",
+) -> BrewRecommendation:
+    return await asyncio.to_thread(recommend_brew, bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label)
+
+
 def _csv_env(name: str) -> list[str]:
     return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
 
@@ -220,6 +261,7 @@ def _run_http() -> None:
             host="0.0.0.0",
             port=int(os.environ.get("PORT", "8000")),
             log_level="info",
+            access_log=False,
         )
         await uvicorn.Server(config).serve()
 
@@ -231,6 +273,8 @@ def main() -> None:
         logging.basicConfig(
             level=logging.INFO,
             format="%(asctime)s %(name)s %(levelname)s %(message)s")
+        # The SDK's transport-security logger includes raw Host and Origin values.
+        logging.getLogger("mcp.server.transport_security").disabled = True
         _run_http()
     else:
         mcp.run(transport="stdio")

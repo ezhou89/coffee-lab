@@ -1,0 +1,1584 @@
+{
+  "identities": {
+    "product:counter-culture:hologram": {
+      "aliases": [
+        "Counter Culture Hologram",
+        "Counter Culture Coffee Hologram"
+      ],
+      "composition_coverage": {
+        "limits": "Two selector rows reviewed. Year and lot are unverified. Supplier names are not cultivar IDs.",
+        "observed_on": "2026-12-11",
+        "options_discovered": 41,
+        "rows_reviewed": 2
+      },
+      "composition_status": "dated_source_labels_year_unverified",
+      "composition_versions": [
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Jigesa Natural"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:e6f96efe4b9b0d03",
+          "locator": "Blend Components panel with data-date=November 24–Present",
+          "observed_on": "2026-12-11",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "source_label": "November 24–Present",
+          "source_selected_at_observation": true,
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Laba Gesha"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:66f0ee398158b9da",
+          "locator": "Blend Components panel with data-date=November 19–November 23",
+          "observed_on": "2026-12-11",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "source_label": "November 19–November 23",
+          "source_selected_at_observation": false,
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        }
+      ],
+      "id": "product:counter-culture:hologram",
+      "identity_scope": "Recurring retail blend. Ask for the bag label or roast-date selector context before assigning components.",
+      "kind": "product",
+      "name": "Hologram",
+      "publisher": "Counter Culture Coffee",
+      "references": [
+        {
+          "locator": "Hologram product page, Blend Components selector",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "locator": "Blend Components panel with data-date=November 24–Present",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "locator": "Blend Components panel with data-date=November 19–November 23",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        }
+      ]
+    },
+    "product:onyx-eu:circadian": {
+      "aliases": [],
+      "id": "product:onyx-eu:circadian",
+      "kind": "product",
+      "name": "Colombia Las Moras",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/circadian",
+          "url": "https://onyxcoffeelab.eu/products/circadian"
+        }
+      ]
+    },
+    "product:onyx-eu:cold-brew": {
+      "aliases": [],
+      "id": "product:onyx-eu:cold-brew",
+      "kind": "product",
+      "name": "Cold Brew",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/cold-brew",
+          "url": "https://onyxcoffeelab.eu/products/cold-brew"
+        }
+      ]
+    },
+    "product:onyx-eu:colombia-altos-de-quitumpamba-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:colombia-altos-de-quitumpamba-26",
+      "kind": "product",
+      "name": "Colombia Altos de Quitumpamba",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/colombia-altos-de-quitumpamba-26",
+          "url": "https://onyxcoffeelab.eu/products/colombia-altos-de-quitumpamba-26"
+        }
+      ]
+    },
+    "product:onyx-eu:colombia-altos-de-quitumpamba-chiroso": {
+      "aliases": [],
+      "id": "product:onyx-eu:colombia-altos-de-quitumpamba-chiroso",
+      "kind": "product",
+      "name": "Colombia Altos de Quitumpamba Chiroso",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/colombia-altos-de-quitumpamba-chiroso",
+          "url": "https://onyxcoffeelab.eu/products/colombia-altos-de-quitumpamba-chiroso"
+        }
+      ]
+    },
+    "product:onyx-eu:colombia-aponte-village-honey-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:colombia-aponte-village-honey-26",
+      "kind": "product",
+      "name": "Colombia Aponte Village Honey",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/colombia-aponte-village-honey-26",
+          "url": "https://onyxcoffeelab.eu/products/colombia-aponte-village-honey-26"
+        }
+      ]
+    },
+    "product:onyx-eu:colombia-inmaculada-eugenioides-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:colombia-inmaculada-eugenioides-26",
+      "kind": "product",
+      "name": "Colombia Inmaculada Eugenioides",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/colombia-inmaculada-eugenioides-26",
+          "url": "https://onyxcoffeelab.eu/products/colombia-inmaculada-eugenioides-26"
+        }
+      ]
+    },
+    "product:onyx-eu:costa-rica-las-lajas-natural-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:costa-rica-las-lajas-natural-26",
+      "kind": "product",
+      "name": "Costa Rica Las Lajas Natural",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/costa-rica-las-lajas-natural-26",
+          "url": "https://onyxcoffeelab.eu/products/costa-rica-las-lajas-natural-26"
+        }
+      ]
+    },
+    "product:onyx-eu:decaf-colombia-inza-san-antonio": {
+      "aliases": [],
+      "id": "product:onyx-eu:decaf-colombia-inza-san-antonio",
+      "kind": "product",
+      "name": "Decaf Colombia Inzá San Antonio",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/decaf-colombia-inza-san-antonio",
+          "url": "https://onyxcoffeelab.eu/products/decaf-colombia-inza-san-antonio"
+        }
+      ]
+    },
+    "product:onyx-eu:decaf-colombia-sebastian-ramirez": {
+      "aliases": [],
+      "id": "product:onyx-eu:decaf-colombia-sebastian-ramirez",
+      "kind": "product",
+      "name": "Decaf Colombia Sebastian Ramirez Red Fruits",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/decaf-colombia-sebastian-ramirez",
+          "url": "https://onyxcoffeelab.eu/products/decaf-colombia-sebastian-ramirez"
+        }
+      ]
+    },
+    "product:onyx-eu:eclipse": {
+      "aliases": [],
+      "id": "product:onyx-eu:eclipse",
+      "kind": "product",
+      "name": "Eclipse",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/eclipse",
+          "url": "https://onyxcoffeelab.eu/products/eclipse"
+        }
+      ]
+    },
+    "product:onyx-eu:ecuador-finca-soledad-sidra-natural": {
+      "aliases": [],
+      "id": "product:onyx-eu:ecuador-finca-soledad-sidra-natural",
+      "kind": "product",
+      "name": "Ecuador Finca Soledad Sidra Natural",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/ecuador-finca-soledad-sidra-natural",
+          "url": "https://onyxcoffeelab.eu/products/ecuador-finca-soledad-sidra-natural"
+        }
+      ]
+    },
+    "product:onyx-eu:ecuador-jose-jijon-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:ecuador-jose-jijon-26",
+      "kind": "product",
+      "name": "Ecuador Jose Jijon",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/ecuador-jose-jijon-26",
+          "url": "https://onyxcoffeelab.eu/products/ecuador-jose-jijon-26"
+        }
+      ]
+    },
+    "product:onyx-eu:el-salvador-santa-rosa-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:el-salvador-santa-rosa-26",
+      "kind": "product",
+      "name": "El Salvador Santa Rosa",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/el-salvador-santa-rosa-26",
+          "url": "https://onyxcoffeelab.eu/products/el-salvador-santa-rosa-26"
+        }
+      ]
+    },
+    "product:onyx-eu:ethiopia-faysel-abdosh-keramo": {
+      "aliases": [],
+      "id": "product:onyx-eu:ethiopia-faysel-abdosh-keramo",
+      "kind": "product",
+      "name": "Ethiopia Faysel Abdosh Keramo",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/ethiopia-faysel-abdosh-keramo",
+          "url": "https://onyxcoffeelab.eu/products/ethiopia-faysel-abdosh-keramo"
+        }
+      ]
+    },
+    "product:onyx-eu:ethiopia-korma-kontoma-g1": {
+      "aliases": [],
+      "id": "product:onyx-eu:ethiopia-korma-kontoma-g1",
+      "kind": "product",
+      "name": "Ethiopia Korma Kontoma G1",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/ethiopia-korma-kontoma-g1",
+          "url": "https://onyxcoffeelab.eu/products/ethiopia-korma-kontoma-g1"
+        }
+      ]
+    },
+    "product:onyx-eu:framily": {
+      "aliases": [],
+      "id": "product:onyx-eu:framily",
+      "kind": "product",
+      "name": "Framily",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/framily",
+          "url": "https://onyxcoffeelab.eu/products/framily"
+        }
+      ]
+    },
+    "product:onyx-eu:geometry": {
+      "aliases": [],
+      "id": "product:onyx-eu:geometry",
+      "kind": "product",
+      "name": "Geometry",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/geometry",
+          "url": "https://onyxcoffeelab.eu/products/geometry"
+        }
+      ]
+    },
+    "product:onyx-eu:guatemala-el-injerto-gesha26": {
+      "aliases": [],
+      "id": "product:onyx-eu:guatemala-el-injerto-gesha26",
+      "kind": "product",
+      "name": "Guatemala El Injerto Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/guatemala-el-injerto-gesha26",
+          "url": "https://onyxcoffeelab.eu/products/guatemala-el-injerto-gesha26"
+        }
+      ]
+    },
+    "product:onyx-eu:guatemala-finca-libana-gesha": {
+      "aliases": [],
+      "id": "product:onyx-eu:guatemala-finca-libana-gesha",
+      "kind": "product",
+      "name": "Guatemala Finca Libano Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/guatemala-finca-libana-gesha",
+          "url": "https://onyxcoffeelab.eu/products/guatemala-finca-libana-gesha"
+        }
+      ]
+    },
+    "product:onyx-eu:guatemala-finca-pampojila-anaerobic": {
+      "aliases": [],
+      "id": "product:onyx-eu:guatemala-finca-pampojila-anaerobic",
+      "kind": "product",
+      "name": "Guatemala Finca Pampojilá Anaerobic",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/guatemala-finca-pampojila-anaerobic",
+          "url": "https://onyxcoffeelab.eu/products/guatemala-finca-pampojila-anaerobic"
+        }
+      ]
+    },
+    "product:onyx-eu:honduras-fredy-perez": {
+      "aliases": [],
+      "id": "product:onyx-eu:honduras-fredy-perez",
+      "kind": "product",
+      "name": "Honduras Fredy Perez",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/honduras-fredy-perez",
+          "url": "https://onyxcoffeelab.eu/products/honduras-fredy-perez"
+        }
+      ]
+    },
+    "product:onyx-eu:kenya-kagunyu-aa": {
+      "aliases": [],
+      "id": "product:onyx-eu:kenya-kagunyu-aa",
+      "kind": "product",
+      "name": "Kenya Kagunyu AA",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/kenya-kagunyu-aa",
+          "url": "https://onyxcoffeelab.eu/products/kenya-kagunyu-aa"
+        }
+      ]
+    },
+    "product:onyx-eu:kenya-kamunyaka-aa": {
+      "aliases": [],
+      "id": "product:onyx-eu:kenya-kamunyaka-aa",
+      "kind": "product",
+      "name": "Kenya Kamunyaka AA",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/kenya-kamunyaka-aa",
+          "url": "https://onyxcoffeelab.eu/products/kenya-kamunyaka-aa"
+        }
+      ]
+    },
+    "product:onyx-eu:krampus": {
+      "aliases": [],
+      "id": "product:onyx-eu:krampus",
+      "kind": "product",
+      "name": "Krampus",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/krampus",
+          "url": "https://onyxcoffeelab.eu/products/krampus"
+        }
+      ]
+    },
+    "product:onyx-eu:mexico-finca-santa-cruz-gesha": {
+      "aliases": [],
+      "id": "product:onyx-eu:mexico-finca-santa-cruz-gesha",
+      "kind": "product",
+      "name": "Mexico Finca Santa Cruz Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/mexico-finca-santa-cruz-gesha",
+          "url": "https://onyxcoffeelab.eu/products/mexico-finca-santa-cruz-gesha"
+        }
+      ]
+    },
+    "product:onyx-eu:mexico-silvia-herrera-tupi": {
+      "aliases": [],
+      "id": "product:onyx-eu:mexico-silvia-herrera-tupi",
+      "kind": "product",
+      "name": "Mexico Silvia Herrera Tupi",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/mexico-silvia-herrera-tupi",
+          "url": "https://onyxcoffeelab.eu/products/mexico-silvia-herrera-tupi"
+        }
+      ]
+    },
+    "product:onyx-eu:monarch": {
+      "aliases": [],
+      "id": "product:onyx-eu:monarch",
+      "kind": "product",
+      "name": "Monarch",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/monarch",
+          "url": "https://onyxcoffeelab.eu/products/monarch"
+        }
+      ]
+    },
+    "product:onyx-eu:panama-hacienda-esmeralda-leon-gesha": {
+      "aliases": [],
+      "id": "product:onyx-eu:panama-hacienda-esmeralda-leon-gesha",
+      "kind": "product",
+      "name": "Panama Hacienda Esmeralda Leon Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/panama-hacienda-esmeralda-leon-gesha",
+          "url": "https://onyxcoffeelab.eu/products/panama-hacienda-esmeralda-leon-gesha"
+        }
+      ]
+    },
+    "product:onyx-eu:panama-savage-coffees-gesha-26": {
+      "aliases": [],
+      "id": "product:onyx-eu:panama-savage-coffees-gesha-26",
+      "kind": "product",
+      "name": "Panama Savage Coffees Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/panama-savage-coffees-gesha-26",
+          "url": "https://onyxcoffeelab.eu/products/panama-savage-coffees-gesha-26"
+        }
+      ]
+    },
+    "product:onyx-eu:power-nap": {
+      "aliases": [],
+      "id": "product:onyx-eu:power-nap",
+      "kind": "product",
+      "name": "Power Nap",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/power-nap",
+          "url": "https://onyxcoffeelab.eu/products/power-nap"
+        }
+      ]
+    },
+    "product:onyx-eu:red-collaboration": {
+      "aliases": [],
+      "id": "product:onyx-eu:red-collaboration",
+      "kind": "product",
+      "name": "Seasonal East Africa - (PRODUCT)RED",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/red-collaboration",
+          "url": "https://onyxcoffeelab.eu/products/red-collaboration"
+        }
+      ]
+    },
+    "product:onyx-eu:sources": {
+      "aliases": [],
+      "id": "product:onyx-eu:sources",
+      "kind": "product",
+      "name": "Sources",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/sources",
+          "url": "https://onyxcoffeelab.eu/products/sources"
+        }
+      ]
+    },
+    "product:onyx-eu:southern-weather": {
+      "aliases": [],
+      "id": "product:onyx-eu:southern-weather",
+      "kind": "product",
+      "name": "Southern Weather",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/southern-weather",
+          "url": "https://onyxcoffeelab.eu/products/southern-weather"
+        }
+      ]
+    },
+    "product:onyx-eu:tropical-weather": {
+      "aliases": [],
+      "id": "product:onyx-eu:tropical-weather",
+      "kind": "product",
+      "name": "Tropical Weather",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/tropical-weather",
+          "url": "https://onyxcoffeelab.eu/products/tropical-weather"
+        }
+      ]
+    },
+    "product:onyx-eu:usa-cycling": {
+      "aliases": [],
+      "id": "product:onyx-eu:usa-cycling",
+      "kind": "product",
+      "name": "USA Cycling",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.eu/products/usa-cycling",
+          "url": "https://onyxcoffeelab.eu/products/usa-cycling"
+        }
+      ]
+    },
+    "product:onyx:circadian": {
+      "aliases": [],
+      "id": "product:onyx:circadian",
+      "kind": "product",
+      "name": "Colombia Las Moras",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/circadian",
+          "url": "https://onyxcoffeelab.com/en-int/products/circadian"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/circadian",
+          "url": "https://onyxcoffeelab.com/products/circadian"
+        }
+      ]
+    },
+    "product:onyx:cold-brew": {
+      "aliases": [],
+      "id": "product:onyx:cold-brew",
+      "kind": "product",
+      "name": "Cold Brew",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/cold-brew",
+          "url": "https://onyxcoffeelab.com/en-int/products/cold-brew"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/cold-brew",
+          "url": "https://onyxcoffeelab.com/products/cold-brew"
+        }
+      ]
+    },
+    "product:onyx:colombia-altos-de-quitumpamba-26": {
+      "aliases": [],
+      "id": "product:onyx:colombia-altos-de-quitumpamba-26",
+      "kind": "product",
+      "name": "Colombia Altos de Quitumpamba",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/colombia-altos-de-quitumpamba-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/colombia-altos-de-quitumpamba-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/colombia-altos-de-quitumpamba-26",
+          "url": "https://onyxcoffeelab.com/products/colombia-altos-de-quitumpamba-26"
+        }
+      ]
+    },
+    "product:onyx:colombia-altos-de-quitumpamba-chiroso": {
+      "aliases": [],
+      "id": "product:onyx:colombia-altos-de-quitumpamba-chiroso",
+      "kind": "product",
+      "name": "Colombia Altos de Quitumpamba Chiroso",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/colombia-altos-de-quitumpamba-chiroso",
+          "url": "https://onyxcoffeelab.com/en-int/products/colombia-altos-de-quitumpamba-chiroso"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/colombia-altos-de-quitumpamba-chiroso",
+          "url": "https://onyxcoffeelab.com/products/colombia-altos-de-quitumpamba-chiroso"
+        }
+      ]
+    },
+    "product:onyx:colombia-aponte-village-honey-26": {
+      "aliases": [],
+      "id": "product:onyx:colombia-aponte-village-honey-26",
+      "kind": "product",
+      "name": "Colombia Aponte Village Honey",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/colombia-aponte-village-honey-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/colombia-aponte-village-honey-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/colombia-aponte-village-honey-26",
+          "url": "https://onyxcoffeelab.com/products/colombia-aponte-village-honey-26"
+        }
+      ]
+    },
+    "product:onyx:colombia-inmaculada-eugenioides-26": {
+      "aliases": [],
+      "id": "product:onyx:colombia-inmaculada-eugenioides-26",
+      "kind": "product",
+      "name": "Colombia Inmaculada Eugenioides",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/colombia-inmaculada-eugenioides-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/colombia-inmaculada-eugenioides-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/colombia-inmaculada-eugenioides-26",
+          "url": "https://onyxcoffeelab.com/products/colombia-inmaculada-eugenioides-26"
+        }
+      ]
+    },
+    "product:onyx:costa-rica-las-lajas-natural-26": {
+      "aliases": [],
+      "id": "product:onyx:costa-rica-las-lajas-natural-26",
+      "kind": "product",
+      "name": "Costa Rica Las Lajas Natural",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/costa-rica-las-lajas-natural-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/costa-rica-las-lajas-natural-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/costa-rica-las-lajas-natural-26",
+          "url": "https://onyxcoffeelab.com/products/costa-rica-las-lajas-natural-26"
+        }
+      ]
+    },
+    "product:onyx:decaf-colombia-inza-san-antonio": {
+      "aliases": [],
+      "id": "product:onyx:decaf-colombia-inza-san-antonio",
+      "kind": "product",
+      "name": "Decaf Colombia Inzá San Antonio",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/decaf-colombia-inza-san-antonio",
+          "url": "https://onyxcoffeelab.com/en-int/products/decaf-colombia-inza-san-antonio"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/decaf-colombia-inza-san-antonio",
+          "url": "https://onyxcoffeelab.com/products/decaf-colombia-inza-san-antonio"
+        }
+      ]
+    },
+    "product:onyx:decaf-colombia-sebastian-ramirez": {
+      "aliases": [],
+      "id": "product:onyx:decaf-colombia-sebastian-ramirez",
+      "kind": "product",
+      "name": "Decaf Colombia Sebastian Ramirez Red Fruits",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/decaf-colombia-sebastian-ramirez",
+          "url": "https://onyxcoffeelab.com/en-int/products/decaf-colombia-sebastian-ramirez"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/decaf-colombia-sebastian-ramirez",
+          "url": "https://onyxcoffeelab.com/products/decaf-colombia-sebastian-ramirez"
+        }
+      ]
+    },
+    "product:onyx:eclipse": {
+      "aliases": [],
+      "id": "product:onyx:eclipse",
+      "kind": "product",
+      "name": "Eclipse",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/eclipse",
+          "url": "https://onyxcoffeelab.com/en-int/products/eclipse"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/eclipse",
+          "url": "https://onyxcoffeelab.com/products/eclipse"
+        }
+      ]
+    },
+    "product:onyx:ecuador-finca-soledad-sidra-natural": {
+      "aliases": [],
+      "id": "product:onyx:ecuador-finca-soledad-sidra-natural",
+      "kind": "product",
+      "name": "Ecuador Finca Soledad Sidra Natural",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/ecuador-finca-soledad-sidra-natural",
+          "url": "https://onyxcoffeelab.com/en-int/products/ecuador-finca-soledad-sidra-natural"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/ecuador-finca-soledad-sidra-natural",
+          "url": "https://onyxcoffeelab.com/products/ecuador-finca-soledad-sidra-natural"
+        }
+      ]
+    },
+    "product:onyx:ecuador-jose-jijon-26": {
+      "aliases": [],
+      "id": "product:onyx:ecuador-jose-jijon-26",
+      "kind": "product",
+      "name": "Ecuador Jose Jijon",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/ecuador-jose-jijon-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/ecuador-jose-jijon-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/ecuador-jose-jijon-26",
+          "url": "https://onyxcoffeelab.com/products/ecuador-jose-jijon-26"
+        }
+      ]
+    },
+    "product:onyx:el-salvador-santa-rosa-26": {
+      "aliases": [],
+      "id": "product:onyx:el-salvador-santa-rosa-26",
+      "kind": "product",
+      "name": "El Salvador Santa Rosa",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/el-salvador-santa-rosa-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/el-salvador-santa-rosa-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/el-salvador-santa-rosa-26",
+          "url": "https://onyxcoffeelab.com/products/el-salvador-santa-rosa-26"
+        }
+      ]
+    },
+    "product:onyx:ethiopia-faysel-abdosh-keramo": {
+      "aliases": [],
+      "id": "product:onyx:ethiopia-faysel-abdosh-keramo",
+      "kind": "product",
+      "name": "Ethiopia Faysel Abdosh Keramo",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/ethiopia-faysel-abdosh-keramo",
+          "url": "https://onyxcoffeelab.com/en-int/products/ethiopia-faysel-abdosh-keramo"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/ethiopia-faysel-abdosh-keramo",
+          "url": "https://onyxcoffeelab.com/products/ethiopia-faysel-abdosh-keramo"
+        }
+      ]
+    },
+    "product:onyx:ethiopia-korma-kontoma-g1": {
+      "aliases": [],
+      "id": "product:onyx:ethiopia-korma-kontoma-g1",
+      "kind": "product",
+      "name": "Ethiopia Korma Kontoma G1",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/ethiopia-korma-kontoma-g1",
+          "url": "https://onyxcoffeelab.com/en-int/products/ethiopia-korma-kontoma-g1"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/ethiopia-korma-kontoma-g1",
+          "url": "https://onyxcoffeelab.com/products/ethiopia-korma-kontoma-g1"
+        }
+      ]
+    },
+    "product:onyx:framily": {
+      "aliases": [],
+      "id": "product:onyx:framily",
+      "kind": "product",
+      "name": "Framily",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/framily",
+          "url": "https://onyxcoffeelab.com/en-int/products/framily"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/framily",
+          "url": "https://onyxcoffeelab.com/products/framily"
+        }
+      ]
+    },
+    "product:onyx:geometry": {
+      "aliases": [],
+      "id": "product:onyx:geometry",
+      "kind": "product",
+      "name": "Geometry",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/geometry",
+          "url": "https://onyxcoffeelab.com/en-int/products/geometry"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/geometry",
+          "url": "https://onyxcoffeelab.com/products/geometry"
+        }
+      ]
+    },
+    "product:onyx:guatemala-el-injerto-gesha26": {
+      "aliases": [],
+      "id": "product:onyx:guatemala-el-injerto-gesha26",
+      "kind": "product",
+      "name": "Guatemala El Injerto Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/guatemala-el-injerto-gesha26",
+          "url": "https://onyxcoffeelab.com/en-int/products/guatemala-el-injerto-gesha26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/guatemala-el-injerto-gesha26",
+          "url": "https://onyxcoffeelab.com/products/guatemala-el-injerto-gesha26"
+        }
+      ]
+    },
+    "product:onyx:guatemala-finca-libana-gesha": {
+      "aliases": [],
+      "id": "product:onyx:guatemala-finca-libana-gesha",
+      "kind": "product",
+      "name": "Guatemala Finca Libano Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/guatemala-finca-libana-gesha",
+          "url": "https://onyxcoffeelab.com/en-int/products/guatemala-finca-libana-gesha"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/guatemala-finca-libana-gesha",
+          "url": "https://onyxcoffeelab.com/products/guatemala-finca-libana-gesha"
+        }
+      ]
+    },
+    "product:onyx:guatemala-finca-pampojila-anaerobic": {
+      "aliases": [],
+      "id": "product:onyx:guatemala-finca-pampojila-anaerobic",
+      "kind": "product",
+      "name": "Guatemala Finca Pampojilá Anaerobic",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/guatemala-finca-pampojila-anaerobic",
+          "url": "https://onyxcoffeelab.com/en-int/products/guatemala-finca-pampojila-anaerobic"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/guatemala-finca-pampojila-anaerobic",
+          "url": "https://onyxcoffeelab.com/products/guatemala-finca-pampojila-anaerobic"
+        }
+      ]
+    },
+    "product:onyx:honduras-fredy-perez": {
+      "aliases": [],
+      "id": "product:onyx:honduras-fredy-perez",
+      "kind": "product",
+      "name": "Honduras Fredy Perez",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/honduras-fredy-perez",
+          "url": "https://onyxcoffeelab.com/en-int/products/honduras-fredy-perez"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/honduras-fredy-perez",
+          "url": "https://onyxcoffeelab.com/products/honduras-fredy-perez"
+        }
+      ]
+    },
+    "product:onyx:kenya-kagunyu-aa": {
+      "aliases": [],
+      "id": "product:onyx:kenya-kagunyu-aa",
+      "kind": "product",
+      "name": "Kenya Kagunyu AA",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/kenya-kagunyu-aa",
+          "url": "https://onyxcoffeelab.com/en-int/products/kenya-kagunyu-aa"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/kenya-kagunyu-aa",
+          "url": "https://onyxcoffeelab.com/products/kenya-kagunyu-aa"
+        }
+      ]
+    },
+    "product:onyx:kenya-kamunyaka-aa": {
+      "aliases": [],
+      "id": "product:onyx:kenya-kamunyaka-aa",
+      "kind": "product",
+      "name": "Kenya Kamunyaka AA",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/kenya-kamunyaka-aa",
+          "url": "https://onyxcoffeelab.com/en-int/products/kenya-kamunyaka-aa"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/kenya-kamunyaka-aa",
+          "url": "https://onyxcoffeelab.com/products/kenya-kamunyaka-aa"
+        }
+      ]
+    },
+    "product:onyx:krampus": {
+      "aliases": [],
+      "id": "product:onyx:krampus",
+      "kind": "product",
+      "name": "Krampus",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/krampus",
+          "url": "https://onyxcoffeelab.com/en-int/products/krampus"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/krampus",
+          "url": "https://onyxcoffeelab.com/products/krampus"
+        }
+      ]
+    },
+    "product:onyx:mexico-finca-santa-cruz-gesha": {
+      "aliases": [],
+      "id": "product:onyx:mexico-finca-santa-cruz-gesha",
+      "kind": "product",
+      "name": "Mexico Finca Santa Cruz Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/mexico-finca-santa-cruz-gesha",
+          "url": "https://onyxcoffeelab.com/en-int/products/mexico-finca-santa-cruz-gesha"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/mexico-finca-santa-cruz-gesha",
+          "url": "https://onyxcoffeelab.com/products/mexico-finca-santa-cruz-gesha"
+        }
+      ]
+    },
+    "product:onyx:mexico-silvia-herrera-tupi": {
+      "aliases": [],
+      "id": "product:onyx:mexico-silvia-herrera-tupi",
+      "kind": "product",
+      "name": "Mexico Silvia Herrera Tupi",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/mexico-silvia-herrera-tupi",
+          "url": "https://onyxcoffeelab.com/en-int/products/mexico-silvia-herrera-tupi"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/mexico-silvia-herrera-tupi",
+          "url": "https://onyxcoffeelab.com/products/mexico-silvia-herrera-tupi"
+        }
+      ]
+    },
+    "product:onyx:monarch": {
+      "aliases": [
+        "Onyx Monarch",
+        "Onyx Coffee Lab Monarch"
+      ],
+      "id": "product:onyx:monarch",
+      "identity_scope": "Recurring publisher product handle. No lot, bag, roast batch or café menu preparation equivalence is established.",
+      "kind": "product",
+      "name": "Monarch",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/monarch",
+          "url": "https://onyxcoffeelab.com/en-int/products/monarch"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/monarch",
+          "url": "https://onyxcoffeelab.com/products/monarch"
+        },
+        {
+          "locator": "Brew Guide → Filter → Featured Equipment",
+          "source_id": "https://onyxcoffeelab.com/products/monarch::monarch-kalita-25-400",
+          "url": "https://onyxcoffeelab.com/products/monarch"
+        }
+      ],
+      "variant_status": "ambiguous"
+    },
+    "product:onyx:panama-hacienda-esmeralda-leon-gesha": {
+      "aliases": [],
+      "id": "product:onyx:panama-hacienda-esmeralda-leon-gesha",
+      "kind": "product",
+      "name": "Panama Hacienda Esmeralda Leon Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/panama-hacienda-esmeralda-leon-gesha",
+          "url": "https://onyxcoffeelab.com/en-int/products/panama-hacienda-esmeralda-leon-gesha"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/panama-hacienda-esmeralda-leon-gesha",
+          "url": "https://onyxcoffeelab.com/products/panama-hacienda-esmeralda-leon-gesha"
+        }
+      ]
+    },
+    "product:onyx:panama-savage-coffees-gesha-26": {
+      "aliases": [],
+      "id": "product:onyx:panama-savage-coffees-gesha-26",
+      "kind": "product",
+      "name": "Panama Savage Coffees Gesha",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/panama-savage-coffees-gesha-26",
+          "url": "https://onyxcoffeelab.com/en-int/products/panama-savage-coffees-gesha-26"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/panama-savage-coffees-gesha-26",
+          "url": "https://onyxcoffeelab.com/products/panama-savage-coffees-gesha-26"
+        }
+      ]
+    },
+    "product:onyx:power-nap": {
+      "aliases": [],
+      "id": "product:onyx:power-nap",
+      "kind": "product",
+      "name": "Power Nap",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/power-nap",
+          "url": "https://onyxcoffeelab.com/en-int/products/power-nap"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/power-nap",
+          "url": "https://onyxcoffeelab.com/products/power-nap"
+        }
+      ]
+    },
+    "product:onyx:red-collaboration": {
+      "aliases": [],
+      "id": "product:onyx:red-collaboration",
+      "kind": "product",
+      "name": "Seasonal East Africa - (PRODUCT)RED",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/red-collaboration",
+          "url": "https://onyxcoffeelab.com/en-int/products/red-collaboration"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/red-collaboration",
+          "url": "https://onyxcoffeelab.com/products/red-collaboration"
+        }
+      ]
+    },
+    "product:onyx:sources": {
+      "aliases": [],
+      "id": "product:onyx:sources",
+      "kind": "product",
+      "name": "Sources",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/products/sources",
+          "url": "https://onyxcoffeelab.com/products/sources"
+        }
+      ]
+    },
+    "product:onyx:southern-weather": {
+      "aliases": [],
+      "id": "product:onyx:southern-weather",
+      "kind": "product",
+      "name": "Southern Weather",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/southern-weather",
+          "url": "https://onyxcoffeelab.com/en-int/products/southern-weather"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/southern-weather",
+          "url": "https://onyxcoffeelab.com/products/southern-weather"
+        }
+      ]
+    },
+    "product:onyx:tropical-weather": {
+      "aliases": [],
+      "id": "product:onyx:tropical-weather",
+      "kind": "product",
+      "name": "Tropical Weather",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/tropical-weather",
+          "url": "https://onyxcoffeelab.com/en-int/products/tropical-weather"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/tropical-weather",
+          "url": "https://onyxcoffeelab.com/products/tropical-weather"
+        }
+      ]
+    },
+    "product:onyx:usa-cycling": {
+      "aliases": [],
+      "id": "product:onyx:usa-cycling",
+      "kind": "product",
+      "name": "USA Cycling",
+      "publisher": "Onyx Coffee Lab",
+      "references": [
+        {
+          "source_id": "https://onyxcoffeelab.com/en-int/products/usa-cycling",
+          "url": "https://onyxcoffeelab.com/en-int/products/usa-cycling"
+        },
+        {
+          "source_id": "https://onyxcoffeelab.com/products/usa-cycling",
+          "url": "https://onyxcoffeelab.com/products/usa-cycling"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:cafe-brew": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place Brewed Coffee",
+        "Starbucks Pike Place Café Cup",
+        "Pike Place Brewed Coffee"
+      ],
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "praline"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      },
+      "format": "brewed",
+      "id": "product:starbucks:pike-place:cafe-brew",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "brewed_menu_item",
+      "name": "Pike Place Roast Brewed Coffee",
+      "publisher": "Starbucks",
+      "references": [
+        {
+          "locator": "Official menu title and product description",
+          "source_id": "https://www.starbucks.com/menu/product/480/hot",
+          "url": "https://www.starbucks.com/menu/product/480/hot"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:cafe-grounds": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "format": "whole_bean",
+      "id": "product:starbucks:pike-place:cafe-grounds",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Starbucks menu Whole Bean",
+      "publisher": "Starbucks",
+      "references": [
+        {
+          "source_id": "https://www.starbucks.com/menu/product/24/whole-bean",
+          "url": "https://www.starbucks.com/menu/product/24/whole-bean"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:ground": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place Roast Ground",
+        "Starbucks At Home Pike Place Roast Ground",
+        "Starbucks Pike Place Ground"
+      ],
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "toasted nuts"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      },
+      "format": "ground",
+      "home_recipe_baselines": [
+        {
+          "coffee_g": 10,
+          "id": "recipe:starbucks-at-home:automatic-drip",
+          "locator": "Water-to-coffee ratio and step 3",
+          "method": "automatic_drip",
+          "product_id": "product:starbucks:pike-place:ground",
+          "relationship": "format_compatible_generic_guide",
+          "scope": "Generic Starbucks At Home drip guide for ground coffee. Pike Place is not named in this recipe.",
+          "url": "https://athome.starbucks.com/brewing-guide/how-brew-drip-brewer",
+          "water_ml": 180
+        }
+      ],
+      "id": "product:starbucks:pike-place:ground",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Ground",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "locator": "Medium roast product section and official product-page description metadata",
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-ground"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:instant": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "format": "instant",
+      "id": "product:starbucks:pike-place:instant",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Instant",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-starbucks-instant"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:k-cup": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "format": "k_cup",
+      "id": "product:starbucks:pike-place:k-cup",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast K-Cup Pods",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-k-cup-pods"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:original": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "format": "nespresso_original",
+      "id": "product:starbucks:pike-place:original",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Original Line Capsules",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-original-capsules"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:shop-whole-bean": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Pike Place Roast Starbucks Shop Whole Bean"
+      ],
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "rich praline"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      },
+      "format": "whole_bean",
+      "id": "product:starbucks:pike-place:shop-whole-bean",
+      "identity_scope": "Starbucks Shop whole-bean listing. Roaster descriptors are not measured tasting results or a claim about other formats.",
+      "kind": "product",
+      "name": "Starbucks Shop Pike Place Roast Whole Bean",
+      "publisher": "Starbucks",
+      "references": [
+        {
+          "locator": "Product header, roast, flavor notes and grind type",
+          "source_id": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "url": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:vertuo": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast"
+      ],
+      "format": "vertuo",
+      "id": "product:starbucks:pike-place:vertuo",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Vertuo Capsules",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-nespresso-vertuo-capsules"
+        }
+      ]
+    },
+    "product:starbucks:pike-place:whole-bean": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks at Home Pike Place Whole Bean",
+        "Starbucks At Home Pike Place Roast Whole Bean"
+      ],
+      "facts": {
+        "roast": "medium",
+        "tasting_notes": [
+          "cocoa",
+          "toasted nuts"
+        ],
+        "tasting_notes_basis": "roaster_reported"
+      },
+      "format": "whole_bean",
+      "home_recipe_baselines": [
+        {
+          "coffee_g": 10,
+          "id": "recipe:starbucks-at-home:coffee-press",
+          "locator": "What you'll need, water-to-coffee ratio and steps 2–5",
+          "method": "full_immersion",
+          "product_id": "product:starbucks:pike-place:whole-bean",
+          "relationship": "named_product_example_in_generic_guide",
+          "scope": "Generic Starbucks At Home coffee press guide that lists Pike Place whole bean as an example.",
+          "steep_minutes": 4,
+          "url": "https://athome.starbucks.com/brewing-guide/how-brew-coffee-press",
+          "water_ml": 180
+        }
+      ],
+      "id": "product:starbucks:pike-place:whole-bean",
+      "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
+      "kind": "product",
+      "name": "Pike Place Roast Whole Bean",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "locator": "Medium roast product section and official product-page description metadata",
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "url": "https://athome.starbucks.com/products/pike-place-roast-whole-bean"
+        }
+      ]
+    },
+    "recipe:onyx:monarch:kalita-16-250": {
+      "aliases": [
+        "Monarch Kalita",
+        "Onyx Monarch Kalita",
+        "Monarch Kalita Wave"
+      ],
+      "facts": {
+        "dose_g": 16,
+        "drain_s": 130,
+        "grind_um": 540,
+        "mass_ratio_water_per_coffee": 15.625,
+        "pours_seconds_and_cumulative_g": [
+          [
+            0,
+            50
+          ],
+          [
+            20,
+            100
+          ],
+          [
+            40,
+            200
+          ],
+          [
+            80,
+            250
+          ]
+        ],
+        "printed_ratio": "1:15",
+        "temp_f": 207,
+        "water_g": 250
+      },
+      "id": "recipe:onyx:monarch:kalita-16-250",
+      "kind": "recipe",
+      "method_id": "method:kalita-wave",
+      "name": "Monarch Kalita — 16 g / 250 g",
+      "product_id": "product:onyx:monarch",
+      "publisher": "Onyx Coffee Lab",
+      "recipe_scope": "general_method_shown_for_product",
+      "references": [
+        {
+          "locator": "Monarch selection → Kalita Wave (general method)",
+          "source_id": "https://onyxcoffeelab.com/pages/help-me-brew::monarch/kalita-wave",
+          "url": "https://onyxcoffeelab.com/pages/help-me-brew"
+        }
+      ],
+      "version_basis": "Publisher selector and visible parameters checked 2026-12-11"
+    },
+    "recipe:onyx:monarch:kalita-25-400": {
+      "aliases": [
+        "Monarch Kalita",
+        "Onyx Monarch Kalita",
+        "Monarch Kalita Wave"
+      ],
+      "facts": {
+        "dose_g": 25,
+        "drain_s": 210,
+        "grind_um": 600,
+        "mass_ratio_water_per_coffee": 16,
+        "pours_seconds_and_cumulative_g": [
+          [
+            0,
+            50
+          ],
+          [
+            30,
+            160
+          ],
+          [
+            45,
+            220
+          ],
+          [
+            65,
+            280
+          ],
+          [
+            90,
+            340
+          ],
+          [
+            120,
+            400
+          ]
+        ],
+        "printed_ratio": "1:16",
+        "temp_f": 200,
+        "water_g": 400
+      },
+      "id": "recipe:onyx:monarch:kalita-25-400",
+      "kind": "recipe",
+      "method_id": "method:kalita-wave",
+      "name": "Monarch Kalita — 25 g / 400 g",
+      "product_id": "product:onyx:monarch",
+      "publisher": "Onyx Coffee Lab",
+      "recipe_scope": "product_filter_guide",
+      "references": [
+        {
+          "locator": "Brew Guide → Filter → Featured Equipment",
+          "source_id": "https://onyxcoffeelab.com/products/monarch::monarch-kalita-25-400",
+          "url": "https://onyxcoffeelab.com/products/monarch"
+        },
+        {
+          "locator": "Monarch → Filter",
+          "source_id": "https://onyxcoffeelab.com/pages/brew-guides::monarch/block_cecb2566-5ef8-4993-b29e-53fce16572f9",
+          "url": "https://onyxcoffeelab.com/pages/brew-guides"
+        },
+        {
+          "locator": "Monarch → Filter (distinct from the dedicated Kalita tab)",
+          "source_id": "https://onyxcoffeelab.com/pages/help-me-brew::monarch/filter",
+          "url": "https://onyxcoffeelab.com/pages/help-me-brew"
+        }
+      ],
+      "version_basis": "Publisher selector and visible parameters checked 2026-12-11"
+    },
+    "recipe:starbucks:generic-pour-over": {
+      "aliases": [
+        "Starbucks pour over"
+      ],
+      "facts": {
+        "dose_g": 10,
+        "water_ml": 180
+      },
+      "id": "recipe:starbucks:generic-pour-over",
+      "kind": "recipe",
+      "method_id": "method:pour-over",
+      "name": "Starbucks at Home Pour-Over Coffee",
+      "publisher": "Starbucks at Home",
+      "references": [
+        {
+          "source_id": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee",
+          "url": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee"
+        }
+      ],
+      "version_basis": "General guide checked 2026-12-11"
+    }
+  },
+  "product_families": {
+    "family:starbucks:pike-place": {
+      "aliases": [
+        "Pike Place",
+        "Pike Place Roast",
+        "Starbucks Pike Place",
+        "Starbucks Pike Place Roast"
+      ],
+      "format_note_context": "The café menu and Starbucks Shop whole beans list praline. Starbucks at Home ground and whole beans describe toasted nuts.",
+      "id": "family:starbucks:pike-place",
+      "member_ids": [
+        "product:starbucks:pike-place:cafe-brew",
+        "product:starbucks:pike-place:cafe-grounds",
+        "product:starbucks:pike-place:ground",
+        "product:starbucks:pike-place:instant",
+        "product:starbucks:pike-place:k-cup",
+        "product:starbucks:pike-place:original",
+        "product:starbucks:pike-place:shop-whole-bean",
+        "product:starbucks:pike-place:vertuo",
+        "product:starbucks:pike-place:whole-bean"
+      ],
+      "name": "Starbucks Pike Place Roast",
+      "references": [
+        {
+          "locator": "Official menu title and product description",
+          "product_id": "product:starbucks:pike-place:cafe-brew",
+          "roast": "medium",
+          "source_id": "https://www.starbucks.com/menu/product/480/hot",
+          "tasting_notes": [
+            "cocoa",
+            "praline"
+          ],
+          "url": "https://www.starbucks.com/menu/product/480/hot"
+        },
+        {
+          "locator": "Medium roast product section and official product-page description metadata",
+          "product_id": "product:starbucks:pike-place:ground",
+          "roast": "medium",
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-ground",
+          "tasting_notes": [
+            "cocoa",
+            "toasted nuts"
+          ],
+          "url": "https://athome.starbucks.com/products/pike-place-roast-ground"
+        },
+        {
+          "locator": "Medium roast product section and official product-page description metadata",
+          "product_id": "product:starbucks:pike-place:whole-bean",
+          "roast": "medium",
+          "source_id": "https://athome.starbucks.com/products/pike-place-roast-whole-bean",
+          "tasting_notes": [
+            "cocoa",
+            "toasted nuts"
+          ],
+          "url": "https://athome.starbucks.com/products/pike-place-roast-whole-bean"
+        },
+        {
+          "locator": "Product header, roast, flavor notes and grind type",
+          "product_id": "product:starbucks:pike-place:shop-whole-bean",
+          "roast": "medium",
+          "source_id": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
+          "tasting_notes": [
+            "cocoa",
+            "rich praline"
+          ],
+          "url": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast"
+        }
+      ],
+      "shared_label_context": "Starbucks describes the café brew and several retail formats as medium roast with cocoa notes."
+    }
+  },
+  "schema_version": 1
+}
