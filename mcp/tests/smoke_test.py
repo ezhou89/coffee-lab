@@ -48,10 +48,10 @@ async def main():
             listed = {tool.name: tool for tool in tools.tools}
             names = sorted(listed)
             print("tools:", names)
-            check("7 tools", names == sorted([
+            check("all Coffee Lab tools", names == sorted([
                 "coffee_matrix", "coffee_roast_ladder", "coffee_extraction_ladder",
                 "coffee_species_contrast", "coffee_mocha_pairing", CHOCOLATE_TOOL,
-                RECOMMENDATION_TOOL,
+                RECOMMENDATION_TOOL, "coffee_brew_experiment",
             ]))
 
             m = await call(session, "coffee_matrix", {})
