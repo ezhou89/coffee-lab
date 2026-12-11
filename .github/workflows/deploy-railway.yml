@@ -1,0 +1,865 @@
+# Deploys the current head of main to Railway after Security gates and CI
+# have both passed for that commit.
+#
+# Safe to merge while Railway auto-deploy is still on. RAILWAY_TOKEN is not
+# in this repository. The deploy job reads it from the production environment
+# after the required reviewer approves, and an empty token fails before the
+# Railway CLI is installed or invoked.
+name: Deploy Railway
+
+on:
+  workflow_run:
+    workflows: ["Security gates", "CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full 40-character commit SHA to deploy. Leave empty to deploy the current main commit.
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+    outputs:
+      deploy: ${{ steps.decision.outputs.deploy }}
+      sha: ${{ steps.decision.outputs.sha }}
+    steps:
+      - name: Decide whether to deploy
+        id: decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.sha || '' }}
+          CURRENT_SHA: ${{ github.sha }}
+          TRIGGER_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
+          TRIGGER_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_ID: ${{ github.run_id }}
+          MODE: verify
+        shell: python3 {0}
+        run: |
+          """Decide whether this workflow may upload a commit to Railway.
+
+          MODE=verify exits 0 when a required check has not finished, so the later
+          workflow_run can try again. A failed check, or a commit that is not the
+          head of main, exits 1.
+
+          MODE=deploy exits 0 only to upload, or when a successful deploy of this
+          same commit is already recorded. Every other refusal exits 1, so a skipped
+          upload is not stored as a successful production deployment.
+          """
+
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          REQUIRED_CHECKS = (
+              "security-gate-lockfile-sync",
+              "security-gate-release-age",
+              "security-gate-install-scripts",
+              "security-gate-allowed-packages",
+              "security-gate-deny-list",
+              "coffee-mcp checks",
+          )
+
+          SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+          REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+          WORKFLOW_FILE = "deploy-railway.yml"
+          # Another in-progress upload should be visible within a few reads. This does
+          # not wait out a full Railway build; concurrency already keeps uploads apart.
+          BUSY_POLLS = 6
+          BUSY_PAUSE_SECONDS = 5
+
+
+          def gh_json(path):
+              proc = subprocess.run(
+                  ["gh", "api", path],
+                  check=False,
+                  capture_output=True,
+                  text=True,
+              )
+              if proc.returncode != 0:
+                  detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+                  message = detail[-1] if detail else "unknown error"
+                  print(
+                      f"GitHub API request failed ({path.split('?', 1)[0]}): {message[:300]}",
+                      file=sys.stderr,
+                  )
+                  raise SystemExit(1)
+              try:
+                  return json.loads(proc.stdout)
+              except json.JSONDecodeError:
+                  print(
+                      f"GitHub API returned a non-JSON response ({path.split('?', 1)[0]}).",
+                      file=sys.stderr,
+                  )
+                  raise SystemExit(1)
+
+
+          def paginate(path, key):
+              items = []
+              total = None
+              for page in range(1, 21):
+                  separator = "&" if "?" in path else "?"
+                  data = gh_json(f"{path}{separator}per_page=100&page={page}")
+                  if isinstance(data, list):
+                      batch = data
+                  elif isinstance(data, dict):
+                      batch = data.get(key) or []
+                      if total is None and isinstance(data.get("total_count"), int):
+                          total = data["total_count"]
+                  else:
+                      print("GitHub API returned an unexpected response.", file=sys.stderr)
+                      raise SystemExit(1)
+                  if not isinstance(batch, list):
+                      print("GitHub API returned an unexpected list.", file=sys.stderr)
+                      raise SystemExit(1)
+                  items.extend(batch)
+                  if len(batch) < 100 or (total is not None and len(items) >= total):
+                      return items
+              print(f"GitHub API returned too many pages ({path.split('?', 1)[0]}).", file=sys.stderr)
+              raise SystemExit(1)
+
+
+          def repository():
+              repo = os.environ.get("GITHUB_REPOSITORY", "")
+              if not REPO_RE.fullmatch(repo):
+                  print("Refusing to deploy: GITHUB_REPOSITORY is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              return repo
+
+
+          def current_run_id():
+              raw = os.environ.get("RUN_ID", "").strip()
+              if not raw.isdigit():
+                  print("Refusing to deploy: the workflow run id is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              return int(raw)
+
+
+          def resolve_sha():
+              """workflow_run.head_sha, else the dispatch input, else github.sha."""
+              event = os.environ.get("EVENT_NAME", "")
+              if event == "workflow_run":
+                  return os.environ.get("TRIGGER_HEAD_SHA", "").strip().lower()
+              if event == "workflow_dispatch":
+                  chosen = os.environ.get("INPUT_SHA", "").strip().lower()
+                  if chosen:
+                      return chosen
+                  return os.environ.get("CURRENT_SHA", "").strip().lower()
+              return ""
+
+
+          def trigger_problem():
+              event = os.environ.get("EVENT_NAME", "")
+              if event == "workflow_dispatch":
+                  return None
+              if event == "workflow_run":
+                  trig = os.environ.get("TRIGGER_EVENT", "")
+                  branch = os.environ.get("TRIGGER_HEAD_BRANCH", "")
+                  if trig == "push" and branch == "main":
+                      return None
+                  return (
+                      "Not deploying: the triggering run was "
+                      f"{trig or 'unknown'} on {branch or 'unknown'}. "
+                      "Only a push to main is deployed."
+                  )
+              return f"Not deploying: unsupported event {event or 'unknown'}."
+
+
+          def main_head(repo):
+              data = gh_json(f"/repos/{repo}/commits/main")
+              if not isinstance(data, dict):
+                  print("GitHub did not return the head of main.", file=sys.stderr)
+                  raise SystemExit(1)
+              sha = str(data.get("sha", "")).lower()
+              if not SHA_RE.fullmatch(sha):
+                  print("GitHub did not return a commit SHA for main.", file=sys.stderr)
+                  raise SystemExit(1)
+              return sha
+
+
+          def fetch_check_runs(repo, sha):
+              return paginate(f"/repos/{repo}/commits/{sha}/check-runs?filter=all", "check_runs")
+
+
+          def latest_checks(check_runs):
+              latest = {}
+              required = set(REQUIRED_CHECKS)
+              for run in check_runs:
+                  if not isinstance(run, dict):
+                      continue
+                  name = run.get("name")
+                  if name not in required:
+                      continue
+                  try:
+                      run_id = int(run["id"])
+                  except (KeyError, TypeError, ValueError):
+                      continue
+                  previous = latest.get(name)
+                  if previous is None or run_id > previous[0]:
+                      latest[name] = (run_id, run)
+              return {name: item[1] for name, item in latest.items()}
+
+
+          def classify(latest):
+              failed = []
+              pending = []
+              for name in REQUIRED_CHECKS:
+                  run = latest.get(name)
+                  if run is None:
+                      pending.append(f"{name} (missing)")
+                      continue
+                  status = run.get("status") or "missing"
+                  if status != "completed":
+                      pending.append(f"{name} ({status})")
+                      continue
+                  conclusion = run.get("conclusion") or "missing"
+                  if conclusion != "success":
+                      failed.append(f"{name} ({conclusion})")
+              return failed, pending
+
+
+          def jobs_for_run(repo, run_id):
+              return paginate(f"/repos/{repo}/actions/runs/{run_id}/jobs", "jobs")
+
+
+          def recorded_deploys(repo, sha, run_id):
+              """Return (successful run ids, in-progress run ids) for this commit."""
+              successes = []
+              busy = []
+              runs = paginate(
+                  f"/repos/{repo}/actions/workflows/{WORKFLOW_FILE}/runs?head_sha={sha}",
+                  "workflow_runs",
+              )
+              for run in runs:
+                  if not isinstance(run, dict):
+                      continue
+                  try:
+                      other_id = int(run["id"])
+                  except (KeyError, TypeError, ValueError):
+                      continue
+                  if other_id == run_id:
+                      continue
+                  for job in jobs_for_run(repo, other_id):
+                      if not isinstance(job, dict) or job.get("name") != "deploy":
+                          continue
+                      if job.get("status") == "completed" and job.get("conclusion") == "success":
+                          successes.append(other_id)
+                      elif job.get("status") == "in_progress":
+                          busy.append(other_id)
+              return successes, busy
+
+
+          def wait_for_record(repo, sha, run_id, mode):
+              attempts = BUSY_POLLS if mode == "deploy" else 1
+              for attempt in range(attempts):
+                  successes, busy = recorded_deploys(repo, sha, run_id)
+                  if successes:
+                      return "success", successes[0]
+                  if mode != "deploy" or not busy or attempt == attempts - 1:
+                      if mode == "deploy" and busy:
+                          return "busy", busy[0]
+                      return "clear", None
+                  time.sleep(BUSY_PAUSE_SECONDS)
+              return "clear", None
+
+
+          def write_output(deploy, sha):
+              path = os.environ.get("GITHUB_OUTPUT", "")
+              if not path:
+                  print("Refusing to deploy: GITHUB_OUTPUT is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              lines = [f"deploy={'true' if deploy else 'false'}"]
+              if sha:
+                  lines.append(f"sha={sha}")
+              with open(path, "a", encoding="utf-8") as handle:
+                  handle.write("\n".join(lines) + "\n")
+
+
+          def finish(message, *, deploy, sha, hard):
+              print(message, flush=True)
+              if hard:
+                  raise SystemExit(1)
+              write_output(deploy, sha)
+              raise SystemExit(0)
+
+
+          def main():
+              mode = os.environ.get("MODE", "")
+              if mode not in {"verify", "deploy"}:
+                  print("Refusing to deploy: MODE must be verify or deploy.", file=sys.stderr)
+                  raise SystemExit(1)
+
+              problem = trigger_problem()
+              if problem:
+                  # verify can exit 0; deploy must not look like a successful deployment.
+                  finish(problem, deploy=False, sha="", hard=mode == "deploy")
+
+              sha = resolve_sha()
+              if mode == "deploy":
+                  chosen = os.environ.get("DEPLOY_SHA", "").strip().lower()
+                  if chosen != sha:
+                      finish(
+                          "Refusing to deploy: the commit from verify does not match this run.",
+                          deploy=False,
+                          sha="",
+                          hard=True,
+                      )
+                  sha = chosen
+              if not SHA_RE.fullmatch(sha):
+                  finish(
+                      "Refusing to deploy: the commit SHA must be a full 40-character hex id.",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              repo = repository()
+              run_id = current_run_id()
+              head = main_head(repo)
+              if sha != head:
+                  finish(
+                      f"Refusing to deploy {sha}: the head of main is {head}. "
+                      "Only the current head of main can be deployed.",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              failed, pending = classify(latest_checks(fetch_check_runs(repo, sha)))
+              if failed:
+                  finish(
+                      f"Refusing to deploy {sha}. These checks finished without success: "
+                      + ", ".join(failed)
+                      + ".",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+              if pending:
+                  message = (
+                      f"Not deploying {sha} yet. These checks are missing or still running: "
+                      + ", ".join(pending)
+                      + ". This workflow runs again when the later workflow completes."
+                  )
+                  # A deploy job that exits 0 is recorded as a successful deployment.
+                  finish(message, deploy=False, sha=sha, hard=mode == "deploy")
+
+              record, record_id = wait_for_record(repo, sha, run_id, mode)
+              if record == "success":
+                  finish(
+                      f"Not deploying {sha}. A successful deploy of this commit is already "
+                      f"recorded (workflow run {record_id}).",
+                      deploy=False,
+                      sha=sha,
+                      hard=False,
+                  )
+              if record == "busy":
+                  finish(
+                      f"Refusing to deploy {sha}. Another deploy of this commit is still "
+                      f"in progress (workflow run {record_id}).",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              finish(
+                  f"Deploying {sha}. It is the head of main, the required checks succeeded, "
+                  "and no successful deploy of this commit is recorded yet.",
+                  deploy=True,
+                  sha=sha,
+                  hard=False,
+              )
+
+
+          if __name__ == "__main__":
+              main()
+
+  deploy:
+    name: deploy
+    needs: verify
+    if: needs.verify.result == 'success' && needs.verify.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # One production upload at a time. An upload that has started is left
+    # alone. A run that has not started can be replaced by a newer one.
+    concurrency:
+      group: deploy-railway-production
+      cancel-in-progress: false
+    environment: production
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+    steps:
+      - name: Require the Railway project token
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          if ! python3 -c 'import os, sys; sys.exit(0 if os.environ.get("RAILWAY_TOKEN", "").strip() else 1)'; then
+            echo "The production environment secret RAILWAY_TOKEN is missing. Add it to the production environment before deploying. No deploy was attempted."
+            exit 1
+          fi
+
+      - name: Confirm the commit is still eligible
+        id: confirm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.sha || '' }}
+          CURRENT_SHA: ${{ github.sha }}
+          TRIGGER_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
+          TRIGGER_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DEPLOY_SHA: ${{ needs.verify.outputs.sha }}
+          RUN_ID: ${{ github.run_id }}
+          MODE: deploy
+        shell: python3 {0}
+        run: |
+          """Decide whether this workflow may upload a commit to Railway.
+
+          MODE=verify exits 0 when a required check has not finished, so the later
+          workflow_run can try again. A failed check, or a commit that is not the
+          head of main, exits 1.
+
+          MODE=deploy exits 0 only to upload, or when a successful deploy of this
+          same commit is already recorded. Every other refusal exits 1, so a skipped
+          upload is not stored as a successful production deployment.
+          """
+
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          REQUIRED_CHECKS = (
+              "security-gate-lockfile-sync",
+              "security-gate-release-age",
+              "security-gate-install-scripts",
+              "security-gate-allowed-packages",
+              "security-gate-deny-list",
+              "coffee-mcp checks",
+          )
+
+          SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+          REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+          WORKFLOW_FILE = "deploy-railway.yml"
+          # Another in-progress upload should be visible within a few reads. This does
+          # not wait out a full Railway build; concurrency already keeps uploads apart.
+          BUSY_POLLS = 6
+          BUSY_PAUSE_SECONDS = 5
+
+
+          def gh_json(path):
+              proc = subprocess.run(
+                  ["gh", "api", path],
+                  check=False,
+                  capture_output=True,
+                  text=True,
+              )
+              if proc.returncode != 0:
+                  detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+                  message = detail[-1] if detail else "unknown error"
+                  print(
+                      f"GitHub API request failed ({path.split('?', 1)[0]}): {message[:300]}",
+                      file=sys.stderr,
+                  )
+                  raise SystemExit(1)
+              try:
+                  return json.loads(proc.stdout)
+              except json.JSONDecodeError:
+                  print(
+                      f"GitHub API returned a non-JSON response ({path.split('?', 1)[0]}).",
+                      file=sys.stderr,
+                  )
+                  raise SystemExit(1)
+
+
+          def paginate(path, key):
+              items = []
+              total = None
+              for page in range(1, 21):
+                  separator = "&" if "?" in path else "?"
+                  data = gh_json(f"{path}{separator}per_page=100&page={page}")
+                  if isinstance(data, list):
+                      batch = data
+                  elif isinstance(data, dict):
+                      batch = data.get(key) or []
+                      if total is None and isinstance(data.get("total_count"), int):
+                          total = data["total_count"]
+                  else:
+                      print("GitHub API returned an unexpected response.", file=sys.stderr)
+                      raise SystemExit(1)
+                  if not isinstance(batch, list):
+                      print("GitHub API returned an unexpected list.", file=sys.stderr)
+                      raise SystemExit(1)
+                  items.extend(batch)
+                  if len(batch) < 100 or (total is not None and len(items) >= total):
+                      return items
+              print(f"GitHub API returned too many pages ({path.split('?', 1)[0]}).", file=sys.stderr)
+              raise SystemExit(1)
+
+
+          def repository():
+              repo = os.environ.get("GITHUB_REPOSITORY", "")
+              if not REPO_RE.fullmatch(repo):
+                  print("Refusing to deploy: GITHUB_REPOSITORY is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              return repo
+
+
+          def current_run_id():
+              raw = os.environ.get("RUN_ID", "").strip()
+              if not raw.isdigit():
+                  print("Refusing to deploy: the workflow run id is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              return int(raw)
+
+
+          def resolve_sha():
+              """workflow_run.head_sha, else the dispatch input, else github.sha."""
+              event = os.environ.get("EVENT_NAME", "")
+              if event == "workflow_run":
+                  return os.environ.get("TRIGGER_HEAD_SHA", "").strip().lower()
+              if event == "workflow_dispatch":
+                  chosen = os.environ.get("INPUT_SHA", "").strip().lower()
+                  if chosen:
+                      return chosen
+                  return os.environ.get("CURRENT_SHA", "").strip().lower()
+              return ""
+
+
+          def trigger_problem():
+              event = os.environ.get("EVENT_NAME", "")
+              if event == "workflow_dispatch":
+                  return None
+              if event == "workflow_run":
+                  trig = os.environ.get("TRIGGER_EVENT", "")
+                  branch = os.environ.get("TRIGGER_HEAD_BRANCH", "")
+                  if trig == "push" and branch == "main":
+                      return None
+                  return (
+                      "Not deploying: the triggering run was "
+                      f"{trig or 'unknown'} on {branch or 'unknown'}. "
+                      "Only a push to main is deployed."
+                  )
+              return f"Not deploying: unsupported event {event or 'unknown'}."
+
+
+          def main_head(repo):
+              data = gh_json(f"/repos/{repo}/commits/main")
+              if not isinstance(data, dict):
+                  print("GitHub did not return the head of main.", file=sys.stderr)
+                  raise SystemExit(1)
+              sha = str(data.get("sha", "")).lower()
+              if not SHA_RE.fullmatch(sha):
+                  print("GitHub did not return a commit SHA for main.", file=sys.stderr)
+                  raise SystemExit(1)
+              return sha
+
+
+          def fetch_check_runs(repo, sha):
+              return paginate(f"/repos/{repo}/commits/{sha}/check-runs?filter=all", "check_runs")
+
+
+          def latest_checks(check_runs):
+              latest = {}
+              required = set(REQUIRED_CHECKS)
+              for run in check_runs:
+                  if not isinstance(run, dict):
+                      continue
+                  name = run.get("name")
+                  if name not in required:
+                      continue
+                  try:
+                      run_id = int(run["id"])
+                  except (KeyError, TypeError, ValueError):
+                      continue
+                  previous = latest.get(name)
+                  if previous is None or run_id > previous[0]:
+                      latest[name] = (run_id, run)
+              return {name: item[1] for name, item in latest.items()}
+
+
+          def classify(latest):
+              failed = []
+              pending = []
+              for name in REQUIRED_CHECKS:
+                  run = latest.get(name)
+                  if run is None:
+                      pending.append(f"{name} (missing)")
+                      continue
+                  status = run.get("status") or "missing"
+                  if status != "completed":
+                      pending.append(f"{name} ({status})")
+                      continue
+                  conclusion = run.get("conclusion") or "missing"
+                  if conclusion != "success":
+                      failed.append(f"{name} ({conclusion})")
+              return failed, pending
+
+
+          def jobs_for_run(repo, run_id):
+              return paginate(f"/repos/{repo}/actions/runs/{run_id}/jobs", "jobs")
+
+
+          def recorded_deploys(repo, sha, run_id):
+              """Return (successful run ids, in-progress run ids) for this commit."""
+              successes = []
+              busy = []
+              runs = paginate(
+                  f"/repos/{repo}/actions/workflows/{WORKFLOW_FILE}/runs?head_sha={sha}",
+                  "workflow_runs",
+              )
+              for run in runs:
+                  if not isinstance(run, dict):
+                      continue
+                  try:
+                      other_id = int(run["id"])
+                  except (KeyError, TypeError, ValueError):
+                      continue
+                  if other_id == run_id:
+                      continue
+                  for job in jobs_for_run(repo, other_id):
+                      if not isinstance(job, dict) or job.get("name") != "deploy":
+                          continue
+                      if job.get("status") == "completed" and job.get("conclusion") == "success":
+                          successes.append(other_id)
+                      elif job.get("status") == "in_progress":
+                          busy.append(other_id)
+              return successes, busy
+
+
+          def wait_for_record(repo, sha, run_id, mode):
+              attempts = BUSY_POLLS if mode == "deploy" else 1
+              for attempt in range(attempts):
+                  successes, busy = recorded_deploys(repo, sha, run_id)
+                  if successes:
+                      return "success", successes[0]
+                  if mode != "deploy" or not busy or attempt == attempts - 1:
+                      if mode == "deploy" and busy:
+                          return "busy", busy[0]
+                      return "clear", None
+                  time.sleep(BUSY_PAUSE_SECONDS)
+              return "clear", None
+
+
+          def write_output(deploy, sha):
+              path = os.environ.get("GITHUB_OUTPUT", "")
+              if not path:
+                  print("Refusing to deploy: GITHUB_OUTPUT is missing.", file=sys.stderr)
+                  raise SystemExit(1)
+              lines = [f"deploy={'true' if deploy else 'false'}"]
+              if sha:
+                  lines.append(f"sha={sha}")
+              with open(path, "a", encoding="utf-8") as handle:
+                  handle.write("\n".join(lines) + "\n")
+
+
+          def finish(message, *, deploy, sha, hard):
+              print(message, flush=True)
+              if hard:
+                  raise SystemExit(1)
+              write_output(deploy, sha)
+              raise SystemExit(0)
+
+
+          def main():
+              mode = os.environ.get("MODE", "")
+              if mode not in {"verify", "deploy"}:
+                  print("Refusing to deploy: MODE must be verify or deploy.", file=sys.stderr)
+                  raise SystemExit(1)
+
+              problem = trigger_problem()
+              if problem:
+                  # verify can exit 0; deploy must not look like a successful deployment.
+                  finish(problem, deploy=False, sha="", hard=mode == "deploy")
+
+              sha = resolve_sha()
+              if mode == "deploy":
+                  chosen = os.environ.get("DEPLOY_SHA", "").strip().lower()
+                  if chosen != sha:
+                      finish(
+                          "Refusing to deploy: the commit from verify does not match this run.",
+                          deploy=False,
+                          sha="",
+                          hard=True,
+                      )
+                  sha = chosen
+              if not SHA_RE.fullmatch(sha):
+                  finish(
+                      "Refusing to deploy: the commit SHA must be a full 40-character hex id.",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              repo = repository()
+              run_id = current_run_id()
+              head = main_head(repo)
+              if sha != head:
+                  finish(
+                      f"Refusing to deploy {sha}: the head of main is {head}. "
+                      "Only the current head of main can be deployed.",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              failed, pending = classify(latest_checks(fetch_check_runs(repo, sha)))
+              if failed:
+                  finish(
+                      f"Refusing to deploy {sha}. These checks finished without success: "
+                      + ", ".join(failed)
+                      + ".",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+              if pending:
+                  message = (
+                      f"Not deploying {sha} yet. These checks are missing or still running: "
+                      + ", ".join(pending)
+                      + ". This workflow runs again when the later workflow completes."
+                  )
+                  # A deploy job that exits 0 is recorded as a successful deployment.
+                  finish(message, deploy=False, sha=sha, hard=mode == "deploy")
+
+              record, record_id = wait_for_record(repo, sha, run_id, mode)
+              if record == "success":
+                  finish(
+                      f"Not deploying {sha}. A successful deploy of this commit is already "
+                      f"recorded (workflow run {record_id}).",
+                      deploy=False,
+                      sha=sha,
+                      hard=False,
+                  )
+              if record == "busy":
+                  finish(
+                      f"Refusing to deploy {sha}. Another deploy of this commit is still "
+                      f"in progress (workflow run {record_id}).",
+                      deploy=False,
+                      sha="",
+                      hard=True,
+                  )
+
+              finish(
+                  f"Deploying {sha}. It is the head of main, the required checks succeeded, "
+                  "and no successful deploy of this commit is recorded yet.",
+                  deploy=True,
+                  sha=sha,
+                  hard=False,
+              )
+
+
+          if __name__ == "__main__":
+              main()
+
+      - name: Check out the commit to deploy
+        if: steps.confirm.outputs.deploy == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Deploy to Railway
+        if: steps.confirm.outputs.deploy == 'true'
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          DEPLOY_SHA: ${{ needs.verify.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+
+          sha="${DEPLOY_SHA}"
+          if ! printf '%s' "${sha}" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "Refusing to deploy: the commit SHA must be a full 40-character hex id."
+            exit 1
+          fi
+
+          arch="$(uname -m)"
+          if [ "${arch}" != "x86_64" ]; then
+            echo "Refusing to deploy: the pinned Railway CLI digest is for x86_64 (this runner is ${arch})."
+            exit 1
+          fi
+
+          main_sha="$(gh api "/repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha | tr '[:upper:]' '[:lower:]')"
+          if [ "${main_sha}" != "${sha}" ]; then
+            echo "Refusing to deploy ${sha}: the head of main is ${main_sha}. Only the current head of main can be deployed."
+            exit 1
+          fi
+
+          prefix="${RUNNER_TEMP}/railway-cli"
+          npm install --prefix "${prefix}" --no-audit --no-fund --loglevel=error @railway/cli@5.76.0
+
+          cli_dir="${prefix}/node_modules/@railway/cli/bin"
+          binary="${cli_dir}/railway"
+          shim="${cli_dir}/railway.js"
+          # @railway/cli@5.76.0 was published 2026-11-26. These are the sha256
+          # digests of that release's linux x86_64 musl binary and its launcher.
+          binary_digest="f3e201f0d8c3e191aa3fe8d2e3139ef6b7f785a85721c5cb980f4899cc38189f"
+          shim_digest="077675235e6db1ca507718716ae80512514db7470148c52b4b8ea9d0a16eff43"
+
+          check_digest() {
+            local file_path="$1"
+            local expected="$2"
+            local label="$3"
+            local actual
+            actual="$(sha256sum "${file_path}" | awk '{print $1}')"
+            if [ "${actual}" != "${expected}" ]; then
+              echo "Refusing to deploy: ${label} checksum does not match the pin for @railway/cli 5.76.0."
+              exit 1
+            fi
+          }
+
+          check_digest "${binary}" "${binary_digest}" "Railway CLI binary"
+          check_digest "${shim}" "${shim_digest}" "Railway CLI launcher"
+
+          version="$("${prefix}/node_modules/.bin/railway" --version)"
+          printf '%s\n' "Railway CLI version: ${version}"
+          case "${version}" in
+            *"5.76.0"*) ;;
+            *)
+              echo "Refusing to deploy: expected Railway CLI 5.76.0."
+              exit 1
+              ;;
+          esac
+
+          main_sha="$(gh api "/repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha | tr '[:upper:]' '[:lower:]')"
+          if [ "${main_sha}" != "${sha}" ]; then
+            echo "Refusing to deploy ${sha}: the head of main is ${main_sha}. Only the current head of main can be deployed."
+            exit 1
+          fi
+
+          # The project token is taken from RAILWAY_TOKEN. It is not passed as an argument.
+          "${prefix}/node_modules/.bin/railway" up \
+            --service ba44666f-2aec-4d67-a3c9-b7cccb663ce4 \
+            --environment f63de69c-5d1f-4873-be69-18b3e05f21e3 \
+            --ci
