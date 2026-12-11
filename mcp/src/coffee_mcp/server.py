@@ -70,6 +70,7 @@ from coffee_mcp.abuse_guard import (
     xff_trusted_hops_configured,
 )
 from coffee_mcp.chocolate import BrewMethod, ChocolateAdvice, suggest_chocolate_brew
+from coffee_mcp.experiment_designer import BrewExperiment, design_experiment
 from coffee_mcp.recommendation import BrewRecommendation, recommend_brew
 
 mcp = MCPServer(
@@ -185,6 +186,25 @@ async def coffee_brew_recommendation(
     cultivar_label: Annotated[str, Field(description="If printed on the bag, an optional separate cultivar claim to check against the catalog.")] = "",
 ) -> BrewRecommendation:
     return await asyncio.to_thread(recommend_brew, bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label)
+
+
+@mcp.tool(description=(
+    "Design one controlled black-coffee experiment from a natural-language request. "
+    "Use for multiple flavor goals, flavors to preserve, or a comparison with a reference coffee. "
+    "Include the actual brewer and whether the coffee is already brewed when known. "
+    "Use public product names and leave out personal details."
+))
+async def coffee_brew_experiment(
+    request: Annotated[str, Field(min_length=1, max_length=1000,
+        description="Describe the coffee, brew setup, and each flavor to change or preserve.")],
+    subject_name: Annotated[str, Field(max_length=180,
+        description="Optional exact public name from the subject coffee label.")] = "",
+    reference_name: Annotated[str, Field(max_length=180,
+        description="Optional exact public name from a separate reference coffee label.")] = "",
+) -> BrewExperiment:
+    return await asyncio.to_thread(
+        design_experiment, request, subject_name=subject_name, reference_name=reference_name,
+    )
 
 
 def _csv_env(name: str) -> list[str]:
