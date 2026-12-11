@@ -2,7 +2,7 @@
 
 Starts the server in HTTP mode on a local port, connects with a real
 MCP client, and checks:
-  - initialize + tools/list return all seven coffee tools
+  - initialize + tools/list return the Coffee Lab tools
   - every tool's HTTP output is byte-identical to its stdio output
   - DNS-rebinding protection rejects a bogus Host header (421)
   - a disallowed Origin header is rejected (403)
@@ -30,6 +30,9 @@ CALLS = {
     "coffee_species_contrast": {}, "coffee_mocha_pairing": {},
     CHOCOLATE_TOOL: PUBLIC_BAG_ARGS,
     RECOMMENDATION_TOOL: {"bag_name": "", "flavor_goal": "more cocoa"},
+    "coffee_brew_experiment": {
+        "request": "I already brewed black coffee. Can I make it more nutty and keep the sweetness?",
+    },
 }
 
 ENV = {key: value for key, value in os.environ.items() if key != "MCP_TRANSPORT"}
@@ -61,7 +64,7 @@ async def collect_http() -> dict:
             await session.initialize()
             tools = await session.list_tools()
             names = sorted(t.name for t in tools.tools)
-            check("7 tools over HTTP", names == sorted(CALLS), str(names))
+            check("all Coffee Lab tools over HTTP", names == sorted(CALLS), str(names))
             out = {}
             for name, args in CALLS.items():
                 res = await session.call_tool(name, args)
