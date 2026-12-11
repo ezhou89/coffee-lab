@@ -914,6 +914,43 @@
       "next_action": "Treat roast and tasting notes as the official listing's descriptions for this whole-bean product.",
       "evidence": "https://www.shop.starbucks.com/products/starbucks-pike-place-roast",
       "publisher": "Starbucks"
+    },
+    {
+      "family": "counter-culture:hologram_composition",
+      "kind": "product",
+      "status": "imported",
+      "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "publisher": "Counter Culture Coffee",
+      "name": "Hologram",
+      "evidence": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "rights": "Public link and reviewed factual disclosures only",
+      "next_action": "Treat blend name as recurring. Match the original bag or official selector context."
+    },
+    {
+      "family": "counter-culture:hologram_composition",
+      "kind": "composition_disclosure",
+      "status": "imported",
+      "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "publisher": "Counter Culture Coffee",
+      "evidence": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "selector": "blend-components/November 24–Present",
+      "locator": "Blend Components panel with data-date=November 24–Present",
+      "upstream_version": "product:counter-culture:hologram:composition:e6f96efe4b9b0d03",
+      "rights": "Public factual disclosures and source links only",
+      "next_action": "Date label omits the year. Keep separate from verified lots, cultivars, recipes and cups."
+    },
+    {
+      "family": "counter-culture:hologram_composition",
+      "kind": "composition_disclosure",
+      "status": "imported",
+      "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "publisher": "Counter Culture Coffee",
+      "evidence": "https://counterculturecoffee.com/products/12-oz-hologram",
+      "selector": "blend-components/November 19–November 23",
+      "locator": "Blend Components panel with data-date=November 19–November 23",
+      "upstream_version": "product:counter-culture:hologram:composition:66f0ee398158b9da",
+      "rights": "Public factual disclosures and source links only",
+      "next_action": "Date label omits the year. Keep separate from verified lots, cultivars, recipes and cups."
     }
   ],
   "identities": [
@@ -1083,6 +1120,7 @@
         "Pike Place",
         "Pike Place Roast",
         "Starbucks Pike Place Roast Ground",
+        "Starbucks At Home Pike Place Roast Ground",
         "Starbucks Pike Place Ground"
       ],
       "references": [
@@ -1111,7 +1149,8 @@
       "aliases": [
         "Pike Place",
         "Pike Place Roast",
-        "Starbucks at Home Pike Place Whole Bean"
+        "Starbucks at Home Pike Place Whole Bean",
+        "Starbucks At Home Pike Place Roast Whole Bean"
       ],
       "references": [
         {
@@ -1277,6 +1316,87 @@
           "locator": "Product header, roast, flavor notes and grind type"
         }
       ]
+    },
+    {
+      "id": "product:counter-culture:hologram",
+      "kind": "product",
+      "name": "Hologram",
+      "publisher": "Counter Culture Coffee",
+      "aliases": [
+        "Counter Culture Hologram",
+        "Counter Culture Coffee Hologram"
+      ],
+      "identity_scope": "Recurring retail blend. Ask for the bag label or roast-date selector context before assigning components.",
+      "composition_status": "dated_source_labels_year_unverified",
+      "references": [
+        {
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "locator": "Hologram product page, Blend Components selector"
+        },
+        {
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "locator": "Blend Components panel with data-date=November 24–Present"
+        },
+        {
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "locator": "Blend Components panel with data-date=November 19–November 23"
+        }
+      ],
+      "composition_versions": [
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Jigesa Natural"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:e6f96efe4b9b0d03",
+          "locator": "Blend Components panel with data-date=November 24–Present",
+          "source_label": "November 24–Present",
+          "source_selected_at_observation": true,
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "observed_on": "2026-12-11"
+        },
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Laba Gesha"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:66f0ee398158b9da",
+          "locator": "Blend Components panel with data-date=November 19–November 23",
+          "source_label": "November 19–November 23",
+          "source_selected_at_observation": false,
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "observed_on": "2026-12-11"
+        }
+      ],
+      "composition_coverage": {
+        "observed_on": "2026-12-11",
+        "options_discovered": 41,
+        "rows_reviewed": 2,
+        "limits": "Two selector rows reviewed. Year and lot are unverified. Supplier names are not cultivar IDs."
+      }
     }
   ],
   "family_notes": {
@@ -1311,6 +1431,12 @@
     "wcr:kasp_variety_codes": {
       "denominator_note": "All 24 unique labels from 1420 deposited rows. Four exact WCR profile crosswalks supplement the existing typed graph. Numerical counts are genotype reference rows, not taste or chemical observations.",
       "source_rows": 1420
+    },
+    "counter-culture:hologram_composition": {
+      "denominator_note": "One official selector. Two reviewed component disclosures. Other options remain indexed at page scope.",
+      "options_discovered": 41,
+      "reviewed_disclosures": 2,
+      "remaining_unreviewed_disclosures": 39
     }
   },
   "product_families": {

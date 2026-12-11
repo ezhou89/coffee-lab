@@ -96,6 +96,90 @@
       ],
       "reuse": "factual_identifiers",
       "rights": "Factual identity and attribution only. The full original is linked."
+    },
+    "tacri:released-varieties": {
+      "title": "Characteristics of Improved Coffee Varieties in comparison to Traditional Coffee Varieties",
+      "credit": "Tanzania Coffee Research Institute",
+      "url": "https://www.tacri.or.tz/fileadmin/03_uploads/03_documents/TaCRI.documents/Released_varieties.pdf",
+      "version": "Verified 2026-12-11",
+      "coverage": "TaCRI records the unsuffixed traditional KP 423 as Kent-type and lists KP 423-1, KP 423-2 and KP 423-3 separately. WCR names the Tanzanian Kent selection KP423.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "ucda:robusta-handbook-2019": {
+      "title": "Robusta Coffee Handbook",
+      "credit": "Uganda Coffee Development Authority and Ministry of Agriculture, Animal Industry and Fisheries",
+      "url": "https://greeninguganda.com/images/product/coffee/robusta.pdf",
+      "version": "Verified 2026-12-11",
+      "coverage": "UCDA records the exact expansion of KR2 as NARO-Kituza Robusta 2, a Ugandan Robusta clone, distinctly from KR1 and KR3. WCR names the same NaCORI Ugandan clone.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "catie:jackson-t04257": {
+      "title": "Coffea arabica T.04257",
+      "credit": "CATIE via GLIS of the International Treaty on Plant Genetic Resources for Food and Agriculture",
+      "url": "https://agris.fao.org/search/en/providers/123417/records/6474603396fdec8b71b7ca1a",
+      "version": "Verified 2026-12-11",
+      "coverage": "CATIE’s passport supplies the exact Jackson 2-1257 designation and Coffea arabica, corroborating the WCR cultivar numbered Jackson 2/1257 independently of loose Jackson aliases.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "catie:muschler-shade-2001": {
+      "title": "Shade improves coffee quality in a sub-optimal coffee-zone of Costa Rica",
+      "credit": "CATIE / GTZ agroforestry project, Agroforestry Systems",
+      "url": "https://agris.fao.org/search/en/records/65de46fd0f3e94b9e5ccd3eb",
+      "version": "Verified 2026-12-11",
+      "coverage": "The CATIE trial identifies Coffea arabica Catimor 5175 at Turrialba, agreeing with WCR’s T5175 Catimor designation and location.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "ues:procafe-tekisic-2002": {
+      "title": "Estudio de inducción a callo embriogénico en variedades comerciales de café (Coffea arabica) de El Salvador",
+      "credit": "Universidad de El Salvador",
+      "url": "https://repositorio.ues.edu.sv/items/dd6360eb-fbfc-423b-bdc9-5204d46f8f3a",
+      "version": "Verified 2026-12-11",
+      "coverage": "The UES experiment lists Tekisic separately from Pacas and Catisic among Arabica variety samples collected at the PROCAFE garden in Santa Tecla, El Salvador. WCR identifies Tekisic as the Salvadoran cultivar.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "paper:robusta-improvement-india": {
+      "title": "Genetic improvement of robusta coffee in the 20th and 21st centuries",
+      "credit": "Frontiers in Plant Science, international coffee breeding research team",
+      "url": "https://doi.org/10.3389/fpls.2025.1719980",
+      "version": "Verified 2026-12-11",
+      "coverage": "The review identifies Paradeniya Robusta as the Sri Lankan introduction to India renamed Old Robusta. WCR labels its Perdenia profile Old Robusta and independently describes its transfer through Sri Lankan estates into India.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
+    },
+    "iibcri:sa237-pakuwon-2017": {
+      "title": "Attack Intensity of Twig Borer on Four Robusta Coffee Clones",
+      "credit": "Indonesian Industrial and Beverages Crops Research Institute via Ministry of Agriculture Repository",
+      "url": "https://repository.pertanian.go.id/handle/123456789/2531",
+      "version": "Verified 2026-12-11",
+      "coverage": "The IIBCRI field study names exact Robusta clone SA 237 separately from BP 308, BP 358 and RBGN 371 in Indonesia. The Indonesian breeding history corroborates its distinct code and release series.",
+      "questions": [
+        "bean-identity"
+      ],
+      "reuse": "factual_identifiers",
+      "rights": "Minimal factual identity fields and a link. Original materials stay with the publisher."
     }
   },
   "records": {
@@ -278,6 +362,104 @@
           "source": "wcr:coffee-varieties-catalog",
           "url": "https://varieties.worldcoffeeresearch.org/varieties/venecia",
           "locator": "Original variety profile"
+        }
+      ]
+    },
+    "cultivar:kp423": {
+      "type": "cultivar",
+      "source": "tacri:released-varieties",
+      "locator": "Appendix III, pp. 1–2",
+      "label": "KP423",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kp423",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:kr-2": {
+      "type": "cultivar",
+      "source": "ucda:robusta-handbook-2019",
+      "locator": "2019 handbook, Table 1, printed p. 6",
+      "label": "NARO-Kituza Robusta 2",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-2",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:jackson-2-1257": {
+      "type": "cultivar",
+      "source": "catie:jackson-t04257",
+      "locator": "FAO AGRIS passport, Other names, Taxonomy and Conserved by",
+      "label": "Jackson 2/1257",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/jackson-2-1257",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:t5175": {
+      "type": "cultivar",
+      "source": "catie:muschler-shade-2001",
+      "locator": "Abstract and author-posted Methods, El Cañal, Turrialba trial",
+      "label": "T5175",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/t5175",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:tekisic": {
+      "type": "cultivar",
+      "source": "ues:procafe-tekisic-2002",
+      "locator": "2002 thesis title and abstract, PROCAFE variety garden materials",
+      "label": "Tekisic",
+      "taxon": "Coffea arabica",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/tekisic",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:perdenia": {
+      "type": "cultivar",
+      "source": "paper:robusta-improvement-india",
+      "locator": "Section 2.2, Breeding in India",
+      "label": "Perdenia",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/perdenia",
+          "locator": "Catalog profile compared with the cited independent source"
+        }
+      ]
+    },
+    "cultivar:sa-237": {
+      "type": "cultivar",
+      "source": "iibcri:sa237-pakuwon-2017",
+      "locator": "Description and field materials, Pakuwon 2016",
+      "label": "SA 237",
+      "taxon": "Coffea canephora",
+      "external_mappings": [
+        {
+          "source": "wcr:coffee-varieties-catalog",
+          "url": "https://varieties.worldcoffeeresearch.org/varieties/sa-237",
+          "locator": "Catalog profile compared with the cited independent source"
         }
       ]
     }

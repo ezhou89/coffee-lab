@@ -16,13 +16,25 @@ class WCRTrancheTest(unittest.TestCase):
     def test_rechecked_catalog_matches_and_explicit_conflicts(self):
         profile = self.registry["families"]["varieties:reconciled_profile_links"]
         self.assertEqual(profile["unique"], 117)
-        self.assertEqual(profile["states"], {"imported": 86, "unresolved": 29, "conflicting": 2})
+        self.assertEqual(profile["states"], {"imported": 93, "unresolved": 22, "conflicting": 2})
         review = read(TRANCHE_REVIEW)["candidates"]
         self.assertEqual(len(review), 44)
-        self.assertEqual(len(read(TRANCHE_EVIDENCE)["records"]), 13)
+        self.assertEqual(len(read(TRANCHE_EVIDENCE)["records"]), 20)
         self.assertEqual(resolve(self.registry, "Roubi 4", kind="cultivar")["status"], "ambiguous")
-        self.assertEqual(resolve(self.registry, "KP423", kind="cultivar")["status"], "indexed")
-        self.assertEqual(resolve(self.registry, "Tekisic", kind="cultivar")["status"], "indexed")
+        for query, record in (
+            ("KP423", "cultivar:kp423"),
+            ("NARO-Kituza Robusta 2", "cultivar:kr-2"),
+            ("Jackson 2/1257", "cultivar:jackson-2-1257"),
+            ("T5175", "cultivar:t5175"),
+            ("Tekisic", "cultivar:tekisic"),
+            ("Perdenia", "cultivar:perdenia"),
+            ("SA 237", "cultivar:sa-237"),
+        ):
+            resolved = resolve(self.registry, query, kind="cultivar")
+            self.assertEqual(resolved["status"], "resolved", query)
+            self.assertEqual(resolved["candidates"][0]["record_id"], record)
+        for query in ("KP423-2", "PI 435212", "T.04257"):
+            self.assertEqual(resolve(self.registry, query, kind="cultivar")["status"], "unknown", query)
 
     def test_breeder_corroboration_resolves_through_cli(self):
         output = subprocess.check_output([

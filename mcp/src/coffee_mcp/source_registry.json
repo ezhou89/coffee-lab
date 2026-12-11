@@ -1,5 +1,86 @@
 {
   "identities": {
+    "product:counter-culture:hologram": {
+      "aliases": [
+        "Counter Culture Hologram",
+        "Counter Culture Coffee Hologram"
+      ],
+      "composition_coverage": {
+        "limits": "Two selector rows reviewed. Year and lot are unverified. Supplier names are not cultivar IDs.",
+        "observed_on": "2026-12-11",
+        "options_discovered": 41,
+        "rows_reviewed": 2
+      },
+      "composition_status": "dated_source_labels_year_unverified",
+      "composition_versions": [
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Jigesa Natural"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:e6f96efe4b9b0d03",
+          "locator": "Blend Components panel with data-date=November 24–Present",
+          "observed_on": "2026-12-11",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "source_label": "November 24–Present",
+          "source_selected_at_observation": true,
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "calendar_year": null,
+          "components": [
+            {
+              "country": "Colombia",
+              "percent": 80,
+              "supplier_label": "Toldopamba"
+            },
+            {
+              "country": "Ethiopia",
+              "percent": 20,
+              "supplier_label": "Laba Gesha"
+            }
+          ],
+          "id": "product:counter-culture:hologram:composition:66f0ee398158b9da",
+          "locator": "Blend Components panel with data-date=November 19–November 23",
+          "observed_on": "2026-12-11",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "source_label": "November 19–November 23",
+          "source_selected_at_observation": false,
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        }
+      ],
+      "id": "product:counter-culture:hologram",
+      "identity_scope": "Recurring retail blend. Ask for the bag label or roast-date selector context before assigning components.",
+      "kind": "product",
+      "name": "Hologram",
+      "publisher": "Counter Culture Coffee",
+      "references": [
+        {
+          "locator": "Hologram product page, Blend Components selector",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "locator": "Blend Components panel with data-date=November 24–Present",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 24–Present",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        },
+        {
+          "locator": "Blend Components panel with data-date=November 19–November 23",
+          "source_id": "https://counterculturecoffee.com/products/12-oz-hologram::blend-components/November 19–November 23",
+          "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+        }
+      ]
+    },
     "product:onyx-eu:circadian": {
       "aliases": [],
       "id": "product:onyx-eu:circadian",
@@ -1109,6 +1190,7 @@
         "Pike Place",
         "Pike Place Roast",
         "Starbucks Pike Place Roast Ground",
+        "Starbucks At Home Pike Place Roast Ground",
         "Starbucks Pike Place Ground"
       ],
       "facts": {
@@ -1120,6 +1202,19 @@
         "tasting_notes_basis": "roaster_reported"
       },
       "format": "ground",
+      "home_recipe_baselines": [
+        {
+          "coffee_g": 10,
+          "id": "recipe:starbucks-at-home:automatic-drip",
+          "locator": "Water-to-coffee ratio and step 3",
+          "method": "automatic_drip",
+          "product_id": "product:starbucks:pike-place:ground",
+          "relationship": "format_compatible_generic_guide",
+          "scope": "Generic Starbucks At Home drip guide for ground coffee. Pike Place is not named in this recipe.",
+          "url": "https://athome.starbucks.com/brewing-guide/how-brew-drip-brewer",
+          "water_ml": 180
+        }
+      ],
       "id": "product:starbucks:pike-place:ground",
       "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
       "kind": "product",
@@ -1237,7 +1332,8 @@
       "aliases": [
         "Pike Place",
         "Pike Place Roast",
-        "Starbucks at Home Pike Place Whole Bean"
+        "Starbucks at Home Pike Place Whole Bean",
+        "Starbucks At Home Pike Place Roast Whole Bean"
       ],
       "facts": {
         "roast": "medium",
@@ -1248,6 +1344,20 @@
         "tasting_notes_basis": "roaster_reported"
       },
       "format": "whole_bean",
+      "home_recipe_baselines": [
+        {
+          "coffee_g": 10,
+          "id": "recipe:starbucks-at-home:coffee-press",
+          "locator": "What you'll need, water-to-coffee ratio and steps 2–5",
+          "method": "full_immersion",
+          "product_id": "product:starbucks:pike-place:whole-bean",
+          "relationship": "named_product_example_in_generic_guide",
+          "scope": "Generic Starbucks At Home coffee press guide that lists Pike Place whole bean as an example.",
+          "steep_minutes": 4,
+          "url": "https://athome.starbucks.com/brewing-guide/how-brew-coffee-press",
+          "water_ml": 180
+        }
+      ],
       "id": "product:starbucks:pike-place:whole-bean",
       "identity_scope": "Source-specific retail listing or menu entry. No lot equivalence, brew recipe or measured flavor assigned.",
       "kind": "product",

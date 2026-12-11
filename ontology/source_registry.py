@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from coverage import HERE, ROSTER, find_cultivar, graph_index, read, slug_key
 from index import require
+from brew_studies.query_evidence import MEASUREMENT_STUDIES
 
 
 DISCOVERY = HERE / "source-discovery.json"
@@ -15,6 +16,11 @@ EDITORIAL = HERE / "source-editorial.json"
 KASP_EVIDENCE = HERE / "source-identity-evidence.json"
 TRANCHE_EVIDENCE = HERE / "wcr-tranche-evidence.json"
 TRANCHE_REVIEW = HERE / "wcr-tranche-review.json"
+GENESYS = HERE / "genesys-coffee.json"
+USDA_PVPO = HERE / "usda-pvpo-coffee.json"
+BREW_STUDIES = HERE / "brew_studies" / "recommendation-studies.json"
+HOLOGRAM = HERE / "roaster_disclosures" / "hologram-disclosure-inventory.json"
+HOME_GUIDES = HERE / "roaster_disclosures" / "starbucks-at-home-guides.json"
 STATES = {"imported", "linked_only", "inaccessible", "duplicate", "conflicting", "unresolved"}
 
 
@@ -67,6 +73,91 @@ def load_registry(discovery_path=DISCOVERY):
             prior["sources"].append(row["evidence"])
         if family not in prior["family_ids"]:
             prior["family_ids"].append(family)
+
+    genesys = read(GENESYS)
+    family = genesys["source_family"]
+    for record in genesys["records"]:
+        track(family, {
+            "url": record["url"],
+            "selector": record["id"],
+            "evidence": record["url"],
+            "kind": record["kind"],
+            "name": record.get("title"),
+        }, status=record["disposition"],
+            rights=(
+                f'Publisher metadata states {record["declared_license"]}. '
+                if record.get("declared_license") else ""
+            ) + f'Artifact reuse is scoped by {genesys["rights_url"]}.',
+            next_action="Review the source artifact and scope before importing any rows")
+        items[item_key(record["url"], record["id"])]["artifact_rows_imported"] = record["artifact_rows_imported"]
+    families[family]["denominator_note"] = genesys["coverage_scope"]
+
+    usda = read(USDA_PVPO)
+    family = usda["source_family"]
+    track(family, {"url": usda["artifact_url"], "evidence": usda["source_url"]},
+          publisher=usda["provider"], kind="registration_status_workbook",
+          rights=usda["rights_url"], status="imported",
+          next_action="Refresh the monthly workbook and compare the Coffea application IDs")
+    for record in usda["records"]:
+        track(family, {"url": record["url"], "selector": record["id"], "evidence": usda["artifact_url"],
+                       "name": record["registered_name"], "kind": record["kind"]},
+              publisher=usda["provider"], status=record["disposition"], rights=usda["rights_url"],
+              next_action="Use as administrative registration evidence; verify a retail bag's lot independently")
+    families[family]["denominator_note"] = usda["coverage_scope"]
+    families[family]["applications_examined"] = usda["application_rows_examined"]
+    families[family]["registration_rows_imported"] = usda["coffee_registration_rows_imported"]
+
+    brew_family = "primary:brew_treatment_studies"
+    for study in read(BREW_STUDIES)["studies"]:
+        track(brew_family, {
+            "url": study["url"], "name": study["source"], "evidence": study["url"],
+            "kind": "controlled_brew_study", "identity_id": study["id"],
+        }, status="imported" if study.get("measurements_file") else "linked_only",
+            rights=study.get("license_url", "Bibliographic metadata and primary source link"),
+            next_action=("Query the normalized treatment means and their source locators"
+                         if study.get("measurements_file") else "Follow the publisher's controlled comparison"))
+        items[study["url"]]["join_scope"] = study["join_scope"]
+        if study.get("measurements_file"):
+            items[study["url"]]["evidence_file"] = f'brew_studies/{study["measurements_file"]}'
+    for relative_path in MEASUREMENT_STUDIES:
+        study = read(BREW_STUDIES.parent / relative_path)
+        track(brew_family, {
+            "url": study["url"], "name": study["source"], "evidence": study["url"],
+            "kind": "controlled_brew_study", "identity_id": study["id"],
+        }, status="imported", rights=study["license_url"],
+            next_action="Compare published treatment means and retain their preparation-level join")
+        items[study["url"]]["join_scope"] = study["join_scope"]
+        items[study["url"]]["evidence_file"] = f"brew_studies/{relative_path}"
+    follow_on = read(BREW_STUDIES.parent / "follow-on-source-status.json")
+    for source in follow_on["sources"]:
+        track("primary:brew_study_gaps", {"url": source["url"], "evidence": source["url"],
+                                        "kind": "brew_study_or_data_artifact", "identity_id": source["id"]},
+              status=source["status"], rights=source["rights"], next_action=source["next_action"])
+
+    families[brew_family]["denominator_note"] = "Five reviewed controlled articles for the scoped kitchen advice"
+    families["primary:brew_study_gaps"]["denominator_note"] = follow_on["source_scope"]
+
+    hologram = read(HOLOGRAM)
+    family = "counter-culture:hologram_selector_audit"
+    for record in hologram["records"]:
+        loc = record["locator"]
+        selector = f"blend-components/{loc['data_date']}"
+        if record["selector_match"] != "unique_source_label":
+            selector += f"/occurrence-{loc['same_label_occurrence']}"
+        track(family, {
+            "url": hologram["url"], "selector": selector, "evidence": hologram["url"],
+            "kind": "composition_disclosure", "publisher": "Counter Culture Coffee",
+        }, status="imported" if record.get("components") else "unresolved",
+            rights="Factual source labels and blend proportions with source attribution",
+            next_action="Find a year and verify the bag or release identity before assigning components")
+        source_item = items[item_key(hologram["url"], selector)]
+        if "id" in record:
+            source_item["disclosure_record_id"] = record["id"]
+        else:
+            source_item["observed_disclosure_issues"] = record["reasons"]
+            source_item["next_action"] = "Check the flagged source component before assigning a country or formula"
+    families[family]["denominator_note"] = "All options and corresponding panels on the captured official product page"
+    families[family]["selector_coverage"] = hologram["coverage"]
 
     for site in ("wcr", "varieties"):
         for section, group in sorted(discovered[site]["sections"].items()):
@@ -196,6 +287,19 @@ def load_registry(discovery_path=DISCOVERY):
         references = list({ref["source_id"]: ref for ref in
                            [*prior.get("references", []), *identity.get("references", [])]}.values())
         identities[identity["id"]] = {**prior, **identity, "references": references}
+
+    home = read(HOME_GUIDES)
+    family = "starbucks:reviewed_home_brew_methods"
+    for guide in home["guides"]:
+        track(family, {"url": guide["url"], "evidence": guide["url"], "locator": guide["locator"],
+                       "kind": "generic_home_method_guide", "identity_id": guide["id"]},
+              publisher="Starbucks At Home", status="imported",
+              rights="Public links and basic preparation facts",
+              next_action="Confirm the home format and brewer before applying these published generic proportions")
+        product = identities.get(guide["product_id"])
+        if product:
+            product.setdefault("home_recipe_baselines", []).append(guide)
+    families[family]["denominator_note"] = home["scope"]
 
     for url, row in items.items():
         alternate = row.get("alternate_of")

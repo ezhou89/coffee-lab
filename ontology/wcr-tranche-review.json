@@ -140,27 +140,51 @@
     },
     "jackson-2-1257": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/jackson-2-1257",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3389/fpls.2026.1955056",
-      "locator": "Supplementary Table 1 reports Jackson without the 2/1257 accession suffix. Seek an exact Rwandan or original accession record.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "corroborated",
+      "authority": "https://agris.fao.org/search/en/providers/123417/records/6474603396fdec8b71b7ca1a",
+      "locator": "FAO AGRIS passport, Other names, Taxonomy and Conserved by",
+      "match": "CATIE’s passport supplies the exact Jackson 2-1257 designation and Coffea arabica, corroborating the WCR cultivar numbered Jackson 2/1257 independently of loose Jackson aliases.",
+      "next_action": "CATIE is the repository custodian, not the breeder. Keep T.04257 as an accession identifier and retain unknown accession origin where omitted.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/jackson-2-1257",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3389/fpls.2026.1955056",
+        "locator": "Supplementary Table 1 reports Jackson without the 2/1257 accession suffix. Seek an exact Rwandan or original accession record.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "kp423": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/kp423",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://www.tosci.go.tz/seed-varieties/kp423-2-arabica",
-      "locator": "Tanzania registers KP423-2. The suffix-bearing line is insufficient evidence for catalog KP423 equivalence.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "corroborated",
+      "authority": "https://www.tacri.or.tz/fileadmin/03_uploads/03_documents/TaCRI.documents/Released_varieties.pdf",
+      "locator": "Appendix III, pp. 1–2",
+      "match": "TaCRI records the unsuffixed traditional KP 423 as Kent-type and lists KP 423-1, KP 423-2 and KP 423-3 separately. WCR names the Tanzanian Kent selection KP423.",
+      "next_action": "The USDA GRIN historical PI 435212 passport says the accession is a selection from Kent KP 423, so retain it as derived evidence rather than an alias. The TOSCI KP423-2 register is a different line.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/kp423",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://www.tosci.go.tz/seed-varieties/kp423-2-arabica",
+        "locator": "Tanzania registers KP423-2. The suffix-bearing line is insufficient evidence for catalog KP423 equivalence.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "kr-2": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/kr-2",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://www.agriculture.go.ug/wp-content/uploads/2020/09/UCDA-MAAIF-Clonal-Robusta-Coffee-Nursery-Manual.pdf",
-      "locator": "Ministry nursery manual located but the file was inaccessible on inspection. The previously checked NARO listing did not show KR2. Seek an exact release sheet.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "corroborated",
+      "authority": "https://greeninguganda.com/images/product/coffee/robusta.pdf",
+      "locator": "2019 handbook, Table 1, printed p. 6",
+      "match": "UCDA records the exact expansion of KR2 as NARO-Kituza Robusta 2, a Ugandan Robusta clone, distinctly from KR1 and KR3. WCR names the same NaCORI Ugandan clone.",
+      "next_action": "Public copy of the original UCDA document. The official NARO repository lists the UCDA title at https://naroinfohub.naro.go.ug/RepDetails?pn=1108. A NaCORI co-authored experiment independently identifies the Kituza KR collection in DOI 10.1371/journal.pone.0349873.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/kr-2",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://www.agriculture.go.ug/wp-content/uploads/2020/09/UCDA-MAAIF-Clonal-Robusta-Coffee-Nursery-Manual.pdf",
+        "locator": "Ministry nursery manual located but the file was inaccessible on inspection. The previously checked NARO listing did not show KR2. Seek an exact release sheet.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "monte-claro": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/monte-claro",
@@ -180,11 +204,19 @@
     },
     "perdenia": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/perdenia",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://www.nestle.com/media/news/robusta-coffee-varieties-yields-increase",
-      "locator": "Nestlé Robusta breeding announcement did not identify Perdenia in the checked text. Seek a primary release or accession.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "corroborated",
+      "authority": "https://doi.org/10.3389/fpls.2025.1719980",
+      "locator": "Section 2.2, Breeding in India",
+      "match": "The review identifies Paradeniya Robusta as the Sri Lankan introduction to India renamed Old Robusta. WCR labels its Perdenia profile Old Robusta and independently describes its transfer through Sri Lankan estates into India.",
+      "next_action": "Scoped identity corroboration via historical name and introduction. Preserve the published spelling and refrain from equating individual accessions or adopting cultivar-level cup claims.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/perdenia",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://www.nestle.com/media/news/robusta-coffee-varieties-yields-increase",
+        "locator": "Nestlé Robusta breeding announcement did not identify Perdenia in the checked text. Seek a primary release or accession.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "pop3303": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/pop3303",
@@ -196,27 +228,51 @@
     },
     "sa-237": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/sa-237",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Multi-country Robusta breeding review; no exact matching public registration or experimental accession found for this profile in the searched route.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Seek an Indonesian breeder, accession or national registration record for SA 237."
+      "result": "corroborated",
+      "authority": "https://repository.pertanian.go.id/handle/123456789/2531",
+      "locator": "Description and field materials, Pakuwon 2016",
+      "match": "The IIBCRI field study names exact Robusta clone SA 237 separately from BP 308, BP 358 and RBGN 371 in Indonesia. The Indonesian breeding history corroborates its distinct code and release series.",
+      "next_action": "Do not treat the trial's agronomic materials as a retail lot, sensory panel or chemistry sample.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/sa-237",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3389/fpls.2025.1719980",
+        "locator": "Multi-country Robusta breeding review; no exact matching public registration or experimental accession found for this profile in the searched route.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Seek an Indonesian breeder, accession or national registration record for SA 237."
+      }
     },
     "t5175": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/t5175",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://www.genesys-pgr.org/wiews/CRI001",
-      "locator": "CATIE germplasm portal plus the papers used for T5296 and T8667; no exact accession found for this profile in this pass.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Do not treat CATIE T5296 or T8667 as a spelling variant."
+      "result": "corroborated",
+      "authority": "https://agris.fao.org/search/en/records/65de46fd0f3e94b9e5ccd3eb",
+      "locator": "Abstract and author-posted Methods, El Cañal, Turrialba trial",
+      "match": "The CATIE trial identifies Coffea arabica Catimor 5175 at Turrialba, agreeing with WCR’s T5175 Catimor designation and location.",
+      "next_action": "DOI 10.1023/A:1010603320653. This record corroborates the cultivar code only. Do not transfer agronomic treatment effects or tasting outcomes to a bag or merge other Catimor selections.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/t5175",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://www.genesys-pgr.org/wiews/CRI001",
+        "locator": "CATIE germplasm portal plus the papers used for T5296 and T8667; no exact accession found for this profile in this pass.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Do not treat CATIE T5296 or T8667 as a spelling variant."
+      }
     },
     "tekisic": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/tekisic",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3390/agronomy15010230",
-      "locator": "Pacas was confirmed separately, while the tested 2023 KASP CSV's PacasTekisic label is composite. Seek an independent named Tekisic accession or Salvadoran release.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "corroborated",
+      "authority": "https://repositorio.ues.edu.sv/items/dd6360eb-fbfc-423b-bdc9-5204d46f8f3a",
+      "locator": "2002 thesis title and abstract, PROCAFE variety garden materials",
+      "match": "The UES experiment lists Tekisic separately from Pacas and Catisic among Arabica variety samples collected at the PROCAFE garden in Santa Tecla, El Salvador. WCR identifies Tekisic as the Salvadoran cultivar.",
+      "next_action": "Independent named experimental material corroborates the cultivar. No composite PacasTekisic genotyping label is mapped.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/tekisic",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3390/agronomy15010230",
+        "locator": "Pacas was confirmed separately, while the tested 2023 KASP CSV's PacasTekisic label is composite. Seek an independent named Tekisic accession or Salvadoran release.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "inifap-00-24": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/inifap-00-24",
@@ -316,27 +372,51 @@
     },
     "sln-1-r": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-1-r",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.1R identifier. Seek the CCRI release sheet.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "identity_corroborated_taxon_unresolved",
+      "authority": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "match": "The breeder report lists Sln.1R among three distinct control selections. The WCR history and Frontiers Table 3 corroborate the selection reference and S.274 association. The WCR CxR subtitle and species section require a scoped lineage determination; S.270 and S.274 cannot be flattened as the entire release.",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-1-r",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3389/fpls.2025.1719980",
+        "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.1R identifier. Seek the CCRI release sheet.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "sln-2-r": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-2-r",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.2R identifier. Seek the CCRI release sheet.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "identity_corroborated_taxon_unresolved",
+      "authority": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "match": "The breeder report lists Sln.2R among three distinct control selections. The WCR history and Frontiers Table 3 agree on BR 9/10/11. WCR describes interspecific parentage. The graph cannot express Robusta listing and species/complex independently here.",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-2-r",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3389/fpls.2025.1719980",
+        "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.2R identifier. Seek the CCRI release sheet.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "sln-3-r": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-3-r",
-      "result": "not_found_in_checked_routes",
-      "authority": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.3R identifier. Seek the CCRI release sheet.",
-      "match": "No exact crosswalk verified in this tranche.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      "result": "identity_corroborated_taxon_unresolved",
+      "authority": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "match": "The breeder report lists Sln.3R among three distinct control selections. WCR and Frontiers Table 3 agree on interspecific origin and a canephora backcross. Deployment under Robusta does not establish a single-species taxon.",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
+      "prior_review": {
+        "profile": "https://varieties.worldcoffeeresearch.org/varieties/sln-3-r",
+        "result": "not_found_in_checked_routes",
+        "authority": "https://doi.org/10.3389/fpls.2025.1719980",
+        "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.3R identifier. Seek the CCRI release sheet.",
+        "match": "No exact crosswalk verified in this tranche.",
+        "next_action": "Obtain a breeder release or accession with exact name, species and origin."
+      }
     },
     "roubi-3": {
       "profile": "https://varieties.worldcoffeeresearch.org/varieties/roubi-3",
@@ -722,33 +802,33 @@
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/jackson-2-1257",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3389/fpls.2026.1955056",
-      "locator": "Supplementary Table 1 reports Jackson without the 2/1257 accession suffix. Seek an exact Rwandan or original accession record.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://agris.fao.org/search/en/providers/123417/records/6474603396fdec8b71b7ca1a",
+      "locator": "FAO AGRIS passport, Other names, Taxonomy and Conserved by",
+      "next_action": "CATIE is the repository custodian, not the breeder. Keep T.04257 as an accession identifier and retain unknown accession origin where omitted.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/kp423",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://www.tosci.go.tz/seed-varieties/kp423-2-arabica",
-      "locator": "Tanzania registers KP423-2. The suffix-bearing line is insufficient evidence for catalog KP423 equivalence.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://www.tacri.or.tz/fileadmin/03_uploads/03_documents/TaCRI.documents/Released_varieties.pdf",
+      "locator": "Appendix III, pp. 1–2",
+      "next_action": "The USDA GRIN historical PI 435212 passport says the accession is a selection from Kent KP 423, so retain it as derived evidence rather than an alias. The TOSCI KP423-2 register is a different line.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/kr-2",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://www.agriculture.go.ug/wp-content/uploads/2020/09/UCDA-MAAIF-Clonal-Robusta-Coffee-Nursery-Manual.pdf",
-      "locator": "Ministry nursery manual located but the file was inaccessible on inspection. The previously checked NARO listing did not show KR2. Seek an exact release sheet.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://greeninguganda.com/images/product/coffee/robusta.pdf",
+      "locator": "2019 handbook, Table 1, printed p. 6",
+      "next_action": "Public copy of the original UCDA document. The official NARO repository lists the UCDA title at https://naroinfohub.naro.go.ug/RepDetails?pn=1108. A NaCORI co-authored experiment independently identifies the Kituza KR collection in DOI 10.1371/journal.pone.0349873.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
@@ -777,11 +857,11 @@
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/perdenia",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://www.nestle.com/media/news/robusta-coffee-varieties-yields-increase",
-      "locator": "Nestlé Robusta breeding announcement did not identify Perdenia in the checked text. Seek a primary release or accession.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://doi.org/10.3389/fpls.2025.1719980",
+      "locator": "Section 2.2, Breeding in India",
+      "next_action": "Scoped identity corroboration via historical name and introduction. Preserve the published spelling and refrain from equating individual accessions or adopting cultivar-level cup claims.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
@@ -799,33 +879,33 @@
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/sa-237",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Multi-country Robusta breeding review; no exact matching public registration or experimental accession found for this profile in the searched route.",
-      "next_action": "Seek an Indonesian breeder, accession or national registration record for SA 237.",
+      "evidence": "https://repository.pertanian.go.id/handle/123456789/2531",
+      "locator": "Description and field materials, Pakuwon 2016",
+      "next_action": "Do not treat the trial's agronomic materials as a retail lot, sensory panel or chemistry sample.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/t5175",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://www.genesys-pgr.org/wiews/CRI001",
-      "locator": "CATIE germplasm portal plus the papers used for T5296 and T8667; no exact accession found for this profile in this pass.",
-      "next_action": "Do not treat CATIE T5296 or T8667 as a spelling variant.",
+      "evidence": "https://agris.fao.org/search/en/records/65de46fd0f3e94b9e5ccd3eb",
+      "locator": "Abstract and author-posted Methods, El Cañal, Turrialba trial",
+      "next_action": "DOI 10.1023/A:1010603320653. This record corroborates the cultivar code only. Do not transfer agronomic treatment effects or tasting outcomes to a bag or merge other Catimor selections.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
       "family": "wcr:cultivar_corroboration",
       "url": "https://varieties.worldcoffeeresearch.org/varieties/tekisic",
       "selector": "corroboration-2026-12-11",
-      "status": "unresolved",
+      "status": "imported",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3390/agronomy15010230",
-      "locator": "Pacas was confirmed separately, while the tested 2023 KASP CSV's PacasTekisic label is composite. Seek an independent named Tekisic accession or Salvadoran release.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://repositorio.ues.edu.sv/items/dd6360eb-fbfc-423b-bdc9-5204d46f8f3a",
+      "locator": "2002 thesis title and abstract, PROCAFE variety garden materials",
+      "next_action": "Independent named experimental material corroborates the cultivar. No composite PacasTekisic genotyping label is mapped.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
@@ -966,9 +1046,9 @@
       "selector": "corroboration-2026-12-11",
       "status": "unresolved",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.1R identifier. Seek the CCRI release sheet.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
@@ -977,9 +1057,9 @@
       "selector": "corroboration-2026-12-11",
       "status": "unresolved",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.2R identifier. Seek the CCRI release sheet.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {
@@ -988,9 +1068,9 @@
       "selector": "corroboration-2026-12-11",
       "status": "unresolved",
       "kind": "identity_review",
-      "evidence": "https://doi.org/10.3389/fpls.2025.1719980",
-      "locator": "Coffee Board of India release route and the international Robusta review did not confirm the exact Sln.3R identifier. Seek the CCRI release sheet.",
-      "next_action": "Obtain a breeder release or accession with exact name, species and origin.",
+      "evidence": "https://coffeeboard.gov.in/RTI/CB_AR_Eng_2021-22.pdf",
+      "locator": "Coffee Board of India 2021–22 annual report, Robusta trial comparison; Frontiers 10.3389/fpls.2025.1719980, Table 3",
+      "next_action": "Preserve source listing and entity identity independently from hybrid parentage before graph import.",
       "rights": "Public factual identity and citation only. See the candidate evidence table."
     },
     {

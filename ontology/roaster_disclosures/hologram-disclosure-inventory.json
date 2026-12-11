@@ -1,0 +1,1142 @@
+{
+  "coverage": {
+    "duplicate_option_labels": [],
+    "duplicate_panel_labels": [],
+    "option_and_panel_order_agree": true,
+    "options": 41,
+    "options_without_exact_panel_count": [],
+    "panels": 41,
+    "reviewed_disclosures": 40,
+    "unresolved_disclosures": 1
+  },
+  "html_sha256": "df29ce7a7f3aa2d09b33810159c6d9226682ad3e80f03c60babd1025ee04c395",
+  "limits": "Labels omit calendar year; date intervals can overlap. Supplier labels do not identify lots, cultivars, recipes or cups.",
+  "observed_on": "2026-12-11",
+  "product_id": "product:counter-culture:hologram",
+  "records": [
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 80,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jigesa Natural"
+        }
+      ],
+      "content_digest": "9930f9def96aaee10f44434393c3966e0c325e7bc8ee3b587d8b5231e6d6c993",
+      "id": "product:counter-culture:hologram:composition:9930f9def96aaee10f44434393c3966e0c325e7bc8ee3b587d8b5231e6d6c993:1",
+      "locator": {
+        "data_date": "November 24–Present",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 1,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": true,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 80,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Laba Gesha"
+        }
+      ],
+      "content_digest": "bcae64579d677d1d549d47966a33b15bf7089546bf9e012c54e0d97898b0871a",
+      "id": "product:counter-culture:hologram:composition:bcae64579d677d1d549d47966a33b15bf7089546bf9e012c54e0d97898b0871a:1",
+      "locator": {
+        "data_date": "November 19–November 23",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 2,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jigesa Natural"
+        }
+      ],
+      "content_digest": "5b6c7ed8db14634695ae5d9b7b001c0bc81a8bf9f91f70b81d53827b1ab29bb0",
+      "id": "product:counter-culture:hologram:composition:5b6c7ed8db14634695ae5d9b7b001c0bc81a8bf9f91f70b81d53827b1ab29bb0:1",
+      "locator": {
+        "data_date": "November 3–November 18",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 3,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto"
+        }
+      ],
+      "content_digest": "8ea27273d61ee3b4d9216cf50fc81d9b73ffb6eaacdc62de0040736602bc0f17",
+      "id": "product:counter-culture:hologram:composition:8ea27273d61ee3b4d9216cf50fc81d9b73ffb6eaacdc62de0040736602bc0f17:1",
+      "locator": {
+        "data_date": "August 29–November 2",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 4,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Worka"
+        }
+      ],
+      "content_digest": "76196dd205667901d58dfd8a523ab8b93ea90b79ffcf1d7268c167e6a46da696",
+      "id": "product:counter-culture:hologram:composition:76196dd205667901d58dfd8a523ab8b93ea90b79ffcf1d7268c167e6a46da696:1",
+      "locator": {
+        "data_date": "August 5–August 28",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 5,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 70,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 30,
+          "supplier_label": "Worka"
+        }
+      ],
+      "content_digest": "50314585d3809b7a6ef17db26161bcf05fac48c90a4339b6fab84d8b5c9bf5e1",
+      "id": "product:counter-culture:hologram:composition:50314585d3809b7a6ef17db26161bcf05fac48c90a4339b6fab84d8b5c9bf5e1:1",
+      "locator": {
+        "data_date": "July 27–August 4",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 6,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 70,
+          "supplier_label": "Borderlands"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 30,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "dc230fef0336a37b0827ad1a9566ca5b9534d1347c84e07e7d9b13fdda73dd2c",
+      "id": "product:counter-culture:hologram:composition:dc230fef0336a37b0827ad1a9566ca5b9534d1347c84e07e7d9b13fdda73dd2c:1",
+      "locator": {
+        "data_date": "May 12–July 26",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 7,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 70,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 30,
+          "supplier_label": "Dhiba Bate Natural"
+        }
+      ],
+      "content_digest": "c8f443ba9d4308b0cb79d03df3ebe21ec3f3f64e66ae1ad17e9bba350229d7a5",
+      "id": "product:counter-culture:hologram:composition:c8f443ba9d4308b0cb79d03df3ebe21ec3f3f64e66ae1ad17e9bba350229d7a5:1",
+      "locator": {
+        "data_date": "January 7–May 11",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 8,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 70,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 30,
+          "supplier_label": "Dhiba Bate Natural"
+        }
+      ],
+      "content_digest": "0c22915dba55f2840f322837352ca2b715f983e4f98468f891513b8b80bd9991",
+      "id": "product:counter-culture:hologram:composition:0c22915dba55f2840f322837352ca2b715f983e4f98468f891513b8b80bd9991:1",
+      "locator": {
+        "data_date": "December 19–January 6",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 9,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 70,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 30,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "78412676f891a52666b35577cd64630d2c647a53c08f65d040c8a37202fd3ba7",
+      "id": "product:counter-culture:hologram:composition:78412676f891a52666b35577cd64630d2c647a53c08f65d040c8a37202fd3ba7:1",
+      "locator": {
+        "data_date": "November 26–December 18",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 10,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 75,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 25,
+          "supplier_label": "Jigesa Natural"
+        }
+      ],
+      "content_digest": "fad0cdf90477546256dfeb7876d5e72b11a96ce4d7794424056cf8e75c97d826",
+      "id": "product:counter-culture:hologram:composition:fad0cdf90477546256dfeb7876d5e72b11a96ce4d7794424056cf8e75c97d826:1",
+      "locator": {
+        "data_date": "September 26–November 25",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 11,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 85,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Worka Natural"
+        }
+      ],
+      "content_digest": "162b39c7569e602c91e0444c2bee1be87002e6f90b1dc8254e04e53a0271c9d2",
+      "id": "product:counter-culture:hologram:composition:162b39c7569e602c91e0444c2bee1be87002e6f90b1dc8254e04e53a0271c9d2:1",
+      "locator": {
+        "data_date": "June 20–September 25",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 12,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Honduras",
+          "percent": 85,
+          "supplier_label": "Finca El Puente"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Banko Gotiti Natural"
+        }
+      ],
+      "content_digest": "450f7d855644a9678ca7e5bbba57e3a5b25662e87bbee5f51787cbf9e5972f00",
+      "id": "product:counter-culture:hologram:composition:450f7d855644a9678ca7e5bbba57e3a5b25662e87bbee5f51787cbf9e5972f00:1",
+      "locator": {
+        "data_date": "May 26–June 19",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 13,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Honduras",
+          "percent": 85,
+          "supplier_label": "Finca El Puente"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "b3bd740c032b7419dd51e95928152d84e91f095ccc7e66bc15cbdfc87e954c7a",
+      "id": "product:counter-culture:hologram:composition:b3bd740c032b7419dd51e95928152d84e91f095ccc7e66bc15cbdfc87e954c7a:1",
+      "locator": {
+        "data_date": "May 13–May 25",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 14,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 40,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Colombia",
+          "percent": 40,
+          "supplier_label": "La Meseta"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "2a1d42f066de9000a5a0d2d5e890147b8aac53b41a2fb144c489161329324e5f",
+      "id": "product:counter-culture:hologram:composition:2a1d42f066de9000a5a0d2d5e890147b8aac53b41a2fb144c489161329324e5f:1",
+      "locator": {
+        "data_date": "April 10–May 12",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 15,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 85,
+          "supplier_label": "Borderlands"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "b194aefc301866d384d56c8cf0b7c347597436d8e955b4cc772c060312114f83",
+      "id": "product:counter-culture:hologram:composition:b194aefc301866d384d56c8cf0b7c347597436d8e955b4cc772c060312114f83:1",
+      "locator": {
+        "data_date": "December 23–April 9",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 16,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto Natural"
+        }
+      ],
+      "content_digest": "7a2d21175bfc9a2200c169fe9a3721db9ed1c8c57b21483915306a55f1509897",
+      "id": "product:counter-culture:hologram:composition:7a2d21175bfc9a2200c169fe9a3721db9ed1c8c57b21483915306a55f1509897:1",
+      "locator": {
+        "data_date": "November 15–December 20",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 17,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Honduras",
+          "percent": 80,
+          "supplier_label": "Finca El Puente"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto Natural"
+        }
+      ],
+      "content_digest": "f72794f31bf5ba6b51ea9bea41ba387a6c6cda1d4c5722f9baa73adc86976d4f",
+      "id": "product:counter-culture:hologram:composition:f72794f31bf5ba6b51ea9bea41ba387a6c6cda1d4c5722f9baa73adc86976d4f:1",
+      "locator": {
+        "data_date": "October 17–November 14",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 18,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto Natural"
+        }
+      ],
+      "content_digest": "2132aa5e3a24d25f76f61a0a6fff34caa7250cf5b49ca2df7cabd952e8e6513f",
+      "id": "product:counter-culture:hologram:composition:2132aa5e3a24d25f76f61a0a6fff34caa7250cf5b49ca2df7cabd952e8e6513f:1",
+      "locator": {
+        "data_date": "September 24–October 17",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 19,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Uganda",
+          "percent": 20,
+          "supplier_label": "Sipi Falls Natural"
+        }
+      ],
+      "content_digest": "4776b2ccfd023d9920967159e55db23dfebff8beaeae4589e5314a070b5de831",
+      "id": "product:counter-culture:hologram:composition:4776b2ccfd023d9920967159e55db23dfebff8beaeae4589e5314a070b5de831:1",
+      "locator": {
+        "data_date": "September 6–September 23",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 20,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 85,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Uganda",
+          "percent": 15,
+          "supplier_label": "Sipi Falls Natural"
+        }
+      ],
+      "content_digest": "c5089b4a97f072de0fc5f74ef527153f99ce4382c0b63d60cb0c2d57890ffc51",
+      "id": "product:counter-culture:hologram:composition:c5089b4a97f072de0fc5f74ef527153f99ce4382c0b63d60cb0c2d57890ffc51:1",
+      "locator": {
+        "data_date": "August 2–September 5",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 21,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 90,
+          "supplier_label": "CODECH"
+        },
+        {
+          "country": "Uganda",
+          "percent": 10,
+          "supplier_label": "Sipi Falls Natural"
+        }
+      ],
+      "content_digest": "f78bd1607508b6f556044e03c52759dd096c2aaf965140ad39913532387190f9",
+      "id": "product:counter-culture:hologram:composition:f78bd1607508b6f556044e03c52759dd096c2aaf965140ad39913532387190f9:1",
+      "locator": {
+        "data_date": "July 19–August 1",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 22,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 90,
+          "supplier_label": "San Miguel"
+        },
+        {
+          "country": "Uganda",
+          "percent": 10,
+          "supplier_label": "Kabeywa Natural"
+        }
+      ],
+      "content_digest": "ce9fec607c6ccb5e36b06b7b487a27f4b6eae82a6ec2ce8eb8624815ca850b3b",
+      "id": "product:counter-culture:hologram:composition:ce9fec607c6ccb5e36b06b7b487a27f4b6eae82a6ec2ce8eb8624815ca850b3b:1",
+      "locator": {
+        "data_date": "June 21–July 18",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 23,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Honduras",
+          "percent": 85,
+          "supplier_label": "Finca El Puente"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "2a9af176c9a7594242c053b034477ee605c8bdc656b81dcaaeb9006cf3b8bee2",
+      "id": "product:counter-culture:hologram:composition:2a9af176c9a7594242c053b034477ee605c8bdc656b81dcaaeb9006cf3b8bee2:1",
+      "locator": {
+        "data_date": "May 21–June 20",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 24,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [
+        2
+      ],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Nicaragua",
+          "percent": 85,
+          "supplier_label": "Aldea"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "9f224bf47ac7137ee2923c1b3e2079f4b0174931e382eb0b46e6fe32d8e66ed1",
+      "id": "product:counter-culture:hologram:composition:9f224bf47ac7137ee2923c1b3e2079f4b0174931e382eb0b46e6fe32d8e66ed1:1",
+      "locator": {
+        "data_date": "May 1–May 21",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 25,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 85,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "fa912340a45460dc71d69c46ea20438e79c8d41930a15d612b19d139615a0268",
+      "id": "product:counter-culture:hologram:composition:fa912340a45460dc71d69c46ea20438e79c8d41930a15d612b19d139615a0268:1",
+      "locator": {
+        "data_date": "April 5–April 30",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 26,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 85,
+          "supplier_label": "Borderlands"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 15,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "9fd7c824ab54de384fa26267e44cff7ad586e6486b26b3ce8af763a630c43f6c",
+      "id": "product:counter-culture:hologram:composition:9fd7c824ab54de384fa26267e44cff7ad586e6486b26b3ce8af763a630c43f6c:1",
+      "locator": {
+        "data_date": "March 22–April 4",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 27,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 80,
+          "supplier_label": "Borderlands"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "88dcdbd795df68fc095051203394dc2a281a006452410b6cac3e7ef288b01a2f",
+      "id": "product:counter-culture:hologram:composition:88dcdbd795df68fc095051203394dc2a281a006452410b6cac3e7ef288b01a2f:1",
+      "locator": {
+        "data_date": "March 8–March 21",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 28,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 80,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "778cb1f429b72361ab1c15bb6532326865a56e07829b1e0fca4907624cad08b5",
+      "id": "product:counter-culture:hologram:composition:778cb1f429b72361ab1c15bb6532326865a56e07829b1e0fca4907624cad08b5:1",
+      "locator": {
+        "data_date": "February 15–March 7",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 29,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 80,
+          "supplier_label": "Borderlands"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Guji Natural"
+        }
+      ],
+      "content_digest": "b32bf3b8dd918661ec662606fe8465608b7c41e2ac0fff981bc0756630638acd",
+      "id": "product:counter-culture:hologram:composition:b32bf3b8dd918661ec662606fe8465608b7c41e2ac0fff981bc0756630638acd:1",
+      "locator": {
+        "data_date": "January 19–February 15",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 30,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto Natural"
+        }
+      ],
+      "content_digest": "a01ef7d8db4a675ed19dc6f1610372d64ba7535109117fa1c25a87a916aae3b3",
+      "id": "product:counter-culture:hologram:composition:a01ef7d8db4a675ed19dc6f1610372d64ba7535109117fa1c25a87a916aae3b3:1",
+      "locator": {
+        "data_date": "October 27–January 18",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 31,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 20,
+          "supplier_label": "Jabanto Natural"
+        }
+      ],
+      "content_digest": "75dcef15b3458b3a76ee8f6b6e7f354480d056db886e9dac230a8db29cb34d1d",
+      "id": "product:counter-culture:hologram:composition:75dcef15b3458b3a76ee8f6b6e7f354480d056db886e9dac230a8db29cb34d1d:1",
+      "locator": {
+        "data_date": "October 20–October 26",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 32,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "locator": {
+        "data_date": "October 16–October 19",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 33,
+        "same_label_occurrence": 1
+      },
+      "reasons": [
+        {
+          "issue": "ambiguous_country_label",
+          "paragraph_ordinal": 2,
+          "source_text": "20% Jabanto Natural, Ehiopia"
+        }
+      ],
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "unresolved"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 70,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Uganda",
+          "percent": 20,
+          "supplier_label": "Kabeywa Natural"
+        },
+        {
+          "country": "Kenya",
+          "percent": 10,
+          "supplier_label": "Kushikamana"
+        }
+      ],
+      "content_digest": "4908a5142c6e29e211b206c887a4f7644f2c18212fa94d801e6396242d520132",
+      "id": "product:counter-culture:hologram:composition:4908a5142c6e29e211b206c887a4f7644f2c18212fa94d801e6396242d520132:1",
+      "locator": {
+        "data_date": "September 22–October 13",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 34,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Uganda",
+          "percent": 20,
+          "supplier_label": "Kabeywa Natural"
+        }
+      ],
+      "content_digest": "451bda27e10ca5a5c3fc539462559e3a72c1b01693924f739865f80ace07a8e1",
+      "id": "product:counter-culture:hologram:composition:451bda27e10ca5a5c3fc539462559e3a72c1b01693924f739865f80ace07a8e1:1",
+      "locator": {
+        "data_date": "September 8–September 21",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 35,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Peru",
+          "percent": 10,
+          "supplier_label": "Incahuasi Natural"
+        },
+        {
+          "country": "Uganda",
+          "percent": 10,
+          "supplier_label": "Kabeywa Natural"
+        }
+      ],
+      "content_digest": "5a1e77940e3931666184a90412716687aee3fe7a8d4f16dec642d66628aeecdf",
+      "id": "product:counter-culture:hologram:composition:5a1e77940e3931666184a90412716687aee3fe7a8d4f16dec642d66628aeecdf:1",
+      "locator": {
+        "data_date": "August 4–September 7",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 36,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 80,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Peru",
+          "percent": 10,
+          "supplier_label": "Incahuasi Natural Sundried"
+        },
+        {
+          "country": "Uganda",
+          "percent": 10,
+          "supplier_label": "Kabeywa Natural Sundried"
+        }
+      ],
+      "content_digest": "897c71e753141f015102b28ab129c54985417bd1dc3f1caba6b0e0c2bcb21211",
+      "id": "product:counter-culture:hologram:composition:897c71e753141f015102b28ab129c54985417bd1dc3f1caba6b0e0c2bcb21211:1",
+      "locator": {
+        "data_date": "June 30–August 3",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 37,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Guatemala",
+          "percent": 75,
+          "supplier_label": "Codech"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 25,
+          "supplier_label": "Tibirio Natural Sundried"
+        }
+      ],
+      "content_digest": "57a6befab31dabf6e7f87a472572e86553e57d0e3bf61f8d103393cd1b8b4b49",
+      "id": "product:counter-culture:hologram:composition:57a6befab31dabf6e7f87a472572e86553e57d0e3bf61f8d103393cd1b8b4b49:1",
+      "locator": {
+        "data_date": "June 9–June 29",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 38,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 75,
+          "supplier_label": "Toldopamba"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 25,
+          "supplier_label": "Tibirio Natural Sundried"
+        }
+      ],
+      "content_digest": "864b05483ec38d4bfeccaff5317509e119116060f67e8d093e2274d2d4ea210d",
+      "id": "product:counter-culture:hologram:composition:864b05483ec38d4bfeccaff5317509e119116060f67e8d093e2274d2d4ea210d:1",
+      "locator": {
+        "data_date": "May 15–June 8",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 39,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 75,
+          "supplier_label": "Nariño"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 25,
+          "supplier_label": "Tibirio Natural Sundried"
+        }
+      ],
+      "content_digest": "67cdd77d77299cee4e64fdaa4e327cc27cd0f4bb324d56fd915336d7d20b464b",
+      "id": "product:counter-culture:hologram:composition:67cdd77d77299cee4e64fdaa4e327cc27cd0f4bb324d56fd915336d7d20b464b:1",
+      "locator": {
+        "data_date": "April 21–May 15",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 40,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    },
+    {
+      "blank_paragraph_ordinals": [],
+      "calendar_year": null,
+      "components": [
+        {
+          "country": "Colombia",
+          "percent": 75,
+          "supplier_label": "Nariño"
+        },
+        {
+          "country": "Ethiopia",
+          "percent": 25,
+          "supplier_label": "Jabanto Natural Sundried"
+        }
+      ],
+      "content_digest": "83f2198d70292ef9635bad9c3549d40a6bb3705706d4f124cbd7d0236ba2f930",
+      "id": "product:counter-culture:hologram:composition:83f2198d70292ef9635bad9c3549d40a6bb3705706d4f124cbd7d0236ba2f930:1",
+      "locator": {
+        "data_date": "April 5–April 20",
+        "dom_class": "js-blend-container",
+        "panel_ordinal": 41,
+        "same_label_occurrence": 1
+      },
+      "selector_match": "unique_source_label",
+      "source_selected_at_observation": false,
+      "status": "reviewed_component_disclosure"
+    }
+  ],
+  "schema_version": 1,
+  "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+}

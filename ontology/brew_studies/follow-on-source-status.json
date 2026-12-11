@@ -1,0 +1,49 @@
+{
+  "as_of": "2026-12-11",
+  "source_scope": "Targeted primary study discovery for brew chemistry and sensory comparisons beyond WCR",
+  "sources": [
+    {
+      "id": "stanek-2021-comparative-brews",
+      "url": "https://doi.org/10.1038/s41598-021-01001-2",
+      "status": "linked_only",
+      "applicability": ["room_temperature_immersion", "controlled_cold_percolation", "hot_filter"],
+      "rights": "Article CC BY 4.0",
+      "preparation_conditions": 18,
+      "join_scope": "same_preparation_condition",
+      "machine_readable_chemistry": "Tables 1–3, using six source codes and three method codes",
+      "machine_readable_sensory": "No verified raw or tabular source for Figures 2–3",
+      "limitation": "Concentration basis and semiquantitative headspace values need explicit handling. Certified judges’ cupping quality scores use a different scale and endpoint from consumer liking.",
+      "next_action": "Open a chemistry-only ingestion tranche if building graph coverage for the device. Use Figure 2 attribution for the paired descriptive context."
+    },
+    {
+      "id": "barrera-lopez-2025-grind-caffeine-sensory",
+      "url": "https://doi.org/10.1177/10820132231205625",
+      "status": "linked_only",
+      "rights": "Public abstract plus publisher request-permission page; table reuse terms unverified",
+      "machine_readable_chemistry": "No re-usable preparation table verified",
+      "machine_readable_sensory": "No re-usable panel table verified",
+      "limitation": "The abstract summarizes grind and method conditions without allowing a row-level match for caffeine and bitterness.",
+      "next_action": "Check a verified open publisher or repository release before importing tables."
+    },
+    {
+      "id": "bumbaugh-2026-electrochemical-quality",
+      "url": "https://doi.org/10.1038/s41467-026-71526-5",
+      "status": "linked_only",
+      "join_scope": "same_roast_batch",
+      "rights": "Open article; individual data artifact terms require verification",
+      "machine_readable_chemistry": "Publisher source data and linked Figshare are present",
+      "machine_readable_sensory": "No per-cup or descriptive tasting scores verified. Figure 4 links four batches to roaster accept or reject decisions.",
+      "limitation": "The caffeine measurement of pooled electrode adsorbate is an assay result for an extracted fraction. The roaster's cupping and study electrode procedure were separate preparations; a binary batch decision is neither intensity nor consumer liking.",
+      "next_action": "Use a typed roast-batch evaluation edge if adding quality-control coverage."
+    },
+    {
+      "id": "liang-2024-dryad-raw",
+      "url": "https://doi.org/10.5061/dryad.v15dv423h",
+      "status": "inaccessible",
+      "rights": "Dataset terms not verified; article itself CC BY 4.0",
+      "machine_readable_chemistry": "Dryad public API returns identifier cannot be viewed; DOI and public landing page returned 404",
+      "machine_readable_sensory": "No accessible dataset contents verified",
+      "next_action": "Recheck the DOI when the data become discoverable. Do not use descriptive study statements as raw paired values."
+    }
+  ]
+}

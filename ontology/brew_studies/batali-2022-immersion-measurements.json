@@ -1,0 +1,1625 @@
+{
+  "adaptation": "Selected published tables normalized as typed data and treatment IDs.",
+  "availability": {
+    "cocoa_detection": "not_measured",
+    "individual_compound_concentration": "not_measured",
+    "liking": "not_measured",
+    "pH_and_titratable_acidity": "published_treatment_means",
+    "raw_assays_and_panel_records": "corresponding_author_request_required",
+    "same_tasting_cup_chemistry": "not_measured",
+    "sensory_intensity_per_treatment": "not_imported; temperature trends and factor-level tests are published"
+  },
+  "conditions": [
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:el-salvador:light:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1988.73,
+          "sd": 45.67,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.88,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.03,
+          "sd": 0.45,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 22.47,
+          "sd": null,
+          "sd_source_text": "01",
+          "sd_status": "unresolved_source_format",
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.3,
+          "sd": 0.02,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 922.57,
+          "sd": 5.14,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 1"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:el-salvador:light:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1916.83,
+          "sd": 79.55,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.93,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.0,
+          "sd": 0.36,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 20.98,
+          "sd": 0.2,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.01,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 934.1,
+          "sd": 16.85,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 2"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:el-salvador:light:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1670.2,
+          "sd": 73.52,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.97,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.0,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 11.03,
+          "sd": 0.45,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.64,
+          "sd": 0.2,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.78,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 886.7,
+          "sd": 31.87,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 3"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:el-salvador:medium:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1252.73,
+          "sd": 45.92,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.01,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.04,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 8.4,
+          "sd": 0.87,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.92,
+          "sd": 0.3,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.2,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 910.5,
+          "sd": 33.05,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 4"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:el-salvador:medium:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1819.87,
+          "sd": 40.58,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.1,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.47,
+          "sd": 0.68,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 20.29,
+          "sd": 0.3,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.9,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 924.67,
+          "sd": 22.43,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 5"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:el-salvador:medium:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1569.5,
+          "sd": 183.58,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.15,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.91,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.0,
+          "sd": 0.79,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.8,
+          "sd": 0.75,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.81,
+          "sd": 0.15,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 914.27,
+          "sd": 38.05,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 6"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:el-salvador:dark:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1762.83,
+          "sd": 46.86,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.4,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.0,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.2,
+          "sd": 0.2,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.54,
+          "sd": 0.35,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.13,
+          "sd": 0.07,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 844.23,
+          "sd": 13.62,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 7"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:el-salvador:dark:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1682.0,
+          "sd": 220.19,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.59,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.75,
+          "sd": 0.78,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.43,
+          "sd": 0.2,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.74,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 859.53,
+          "sd": 13.92,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 8"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:el-salvador:dark:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1375.17,
+          "sd": 55.3,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.66,
+          "sd": 0.03,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.7,
+          "sd": 0.61,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 18.13,
+          "sd": 0.2,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.5,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 803.87,
+          "sd": 22.04,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "el-salvador",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 9"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:ethiopia:light:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1438.43,
+          "sd": 23.16,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.81,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.1,
+          "sd": 0.0,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 23.29,
+          "sd": 0.9,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.45,
+          "sd": 0.18,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 978.27,
+          "sd": 10.9,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 10"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:ethiopia:light:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 2061.47,
+          "sd": 79.13,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.87,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.0,
+          "sd": 0.07,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.17,
+          "sd": 0.91,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.98,
+          "sd": 0.25,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.21,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 974.63,
+          "sd": 29.84,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 11"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:ethiopia:light:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1976.87,
+          "sd": 79.1,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.91,
+          "sd": 0.03,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.0,
+          "sd": 0.08,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.37,
+          "sd": 0.57,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.16,
+          "sd": 0.55,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.06,
+          "sd": 0.11,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 976.67,
+          "sd": 11.21,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 12"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:ethiopia:medium:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1355.56,
+          "sd": 46.43,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.95,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.02,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.43,
+          "sd": 0.5,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 22.52,
+          "sd": 0.1,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.31,
+          "sd": 0.02,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 957.97,
+          "sd": 15.63,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 13"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:ethiopia:medium:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1916.55,
+          "sd": 5.44,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.04,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.13,
+          "sd": 0.71,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.27,
+          "sd": 0.4,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.08,
+          "sd": 0.08,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 970.47,
+          "sd": 19.05,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 14"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:ethiopia:medium:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1829.0,
+          "sd": 133.72,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.07,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.01,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 10.0,
+          "sd": 0.35,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 20.24,
+          "sd": 0.65,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.89,
+          "sd": 0.13,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 940.57,
+          "sd": 56.19,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 15"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:ethiopia:dark:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1235.03,
+          "sd": 114.19,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.38,
+          "sd": 0.06,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.02,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.4,
+          "sd": 0.66,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.16,
+          "sd": 0.8,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.06,
+          "sd": 0.16,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 909.77,
+          "sd": 8.45,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 16"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:ethiopia:dark:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1642.27,
+          "sd": 75.32,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.52,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.96,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 7.17,
+          "sd": 0.32,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.37,
+          "sd": 0.4,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.73,
+          "sd": 0.08,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 897.2,
+          "sd": 28.35,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 17"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:ethiopia:dark:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1436.37,
+          "sd": 81.69,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.6,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.01,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.8,
+          "sd": 0.3,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 17.92,
+          "sd": 0.2,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.46,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 842.63,
+          "sd": 44.74,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "ethiopia",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 18"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:sumatra:light:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 2069.6,
+          "sd": 46.44,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 4.94,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.01,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.25,
+          "sd": 0.21,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 23.12,
+          "sd": 0.3,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.42,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 951.43,
+          "sd": 18.96,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 19"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:sumatra:light:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 2027.8,
+          "sd": 90.72,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.0,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 2.01,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.97,
+          "sd": 0.91,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 22.08,
+          "sd": 0.45,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.23,
+          "sd": 0.09,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 965.83,
+          "sd": 17.85,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 20"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:sumatra:light:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1816.33,
+          "sd": 129.27,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.07,
+          "sd": 0.1,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.23,
+          "sd": 0.59,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 20.83,
+          "sd": 0.55,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.0,
+          "sd": 0.11,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 916.27,
+          "sd": 36.11,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "light",
+      "source_locator": "Table 1, data row 21"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:sumatra:medium:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 2014.93,
+          "sd": 77.48,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.08,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.97,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 8.67,
+          "sd": 0.38,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 22.47,
+          "sd": 0.15,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.3,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 925.17,
+          "sd": 10.8,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 22"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:sumatra:medium:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1274.6,
+          "sd": 26.91,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.17,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.98,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 8.8,
+          "sd": 0.4,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 21.43,
+          "sd": 0.65,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.11,
+          "sd": 0.13,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 938.8,
+          "sd": 20.66,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 23"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:sumatra:medium:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1126.76,
+          "sd": 55.05,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.21,
+          "sd": 0.04,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.01,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 9.03,
+          "sd": 0.15,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.64,
+          "sd": 0.15,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.78,
+          "sd": 0.03,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 892.07,
+          "sd": 26.31,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "medium",
+      "source_locator": "Table 1, data row 24"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 92,
+      "id": "batali-2022:sumatra:dark:92c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1846.73,
+          "sd": 80.59,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.48,
+          "sd": 0.02,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.98,
+          "sd": 0.04,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.6,
+          "sd": 0.36,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 22.08,
+          "sd": 0.3,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 4.23,
+          "sd": 0.06,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 878.37,
+          "sd": 31.17,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 25"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 22,
+      "id": "batali-2022:sumatra:dark:22c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1680.97,
+          "sd": 65.24,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.72,
+          "sd": 0.01,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.95,
+          "sd": 0.0,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.57,
+          "sd": 0.4,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 19.91,
+          "sd": 0.25,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.83,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 867.6,
+          "sd": 4.96,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 26"
+    },
+    {
+      "aggregation": "treatment_mean_reported_by_authors",
+      "brew_temperature_c": 4,
+      "id": "batali-2022:sumatra:dark:4c",
+      "join_scope": "same_preparation",
+      "measurements": {
+        "diluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 1445.57,
+          "sd": 81.41,
+          "unit": "g"
+        },
+        "diluted_ph": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 5.81,
+          "sd": 0.03,
+          "unit": "pH"
+        },
+        "diluted_tds": {
+          "kind": "physical_measurement",
+          "mean": 1.99,
+          "sd": 0.02,
+          "unit": "mass_percent"
+        },
+        "diluted_titratable_acidity": {
+          "kind": "chemical_bulk_measurement",
+          "mean": 6.23,
+          "sd": 0.25,
+          "unit": "mL 0.1 M NaOH per 50 mL coffee"
+        },
+        "equilibrium_extraction_yield": {
+          "kind": "calculated_metric",
+          "mean": 18.56,
+          "sd": 0.25,
+          "unit": "mass_percent"
+        },
+        "equilibrium_tds": {
+          "kind": "physical_measurement",
+          "mean": 3.58,
+          "sd": 0.05,
+          "unit": "mass_percent"
+        },
+        "undiluted_brew_mass": {
+          "kind": "physical_measurement",
+          "mean": 816.4,
+          "sd": 46.9,
+          "unit": "g"
+        }
+      },
+      "method": "full_immersion",
+      "origin": "sumatra",
+      "prepared_unit": "three-vessel pool; chemistry and tasting used different portions",
+      "roast": "dark",
+      "source_locator": "Table 1, data row 27"
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "replay_source": {
+    "sha256": "dd29676b65734af2d958f3e1c72917da3c409710761ce89ab2c22adb7d5be591",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9407127.1/PMC9407127.1.xml"
+  },
+  "schema_version": 1,
+  "sensory_factor_tests": {
+    "bitterness_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 7.2,
+          "source_marked_significant": true
+        },
+        "roast": {
+          "f_value": 178.17,
+          "source_marked_significant": true
+        },
+        "temperature": {
+          "f_value": 6.06,
+          "source_marked_significant": true
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Bitter row",
+      "statistic": "F"
+    },
+    "dark_chocolate_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 1.06,
+          "source_marked_significant": false
+        },
+        "roast": {
+          "f_value": 40.73,
+          "source_marked_significant": true
+        },
+        "temperature": {
+          "f_value": 0.33,
+          "source_marked_significant": false
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Dark Chocolate row",
+      "statistic": "F"
+    },
+    "floral_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 3.59,
+          "source_marked_significant": true
+        },
+        "roast": {
+          "f_value": 24.17,
+          "source_marked_significant": true
+        },
+        "temperature": {
+          "f_value": 4.75,
+          "source_marked_significant": true
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Floral row",
+      "statistic": "F"
+    },
+    "rubber_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 4.69,
+          "source_marked_significant": true
+        },
+        "roast": {
+          "f_value": 146.9,
+          "source_marked_significant": true
+        },
+        "temperature": {
+          "f_value": 5.76,
+          "source_marked_significant": true
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Rubber row",
+      "statistic": "F"
+    },
+    "sourness_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 11.13,
+          "source_marked_significant": true
+        },
+        "roast": {
+          "f_value": 242.64,
+          "source_marked_significant": true
+        },
+        "temperature": {
+          "f_value": 8.61,
+          "source_marked_significant": true
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Sour row",
+      "statistic": "F"
+    },
+    "sweetness_intensity": {
+      "factor_tests": {
+        "origin": {
+          "f_value": 1.59,
+          "source_marked_significant": false
+        },
+        "roast": {
+          "f_value": 5.57,
+          "source_marked_significant": false
+        },
+        "temperature": {
+          "f_value": 2.27,
+          "source_marked_significant": false
+        }
+      },
+      "kind": "trained_panel_intensity",
+      "source_locator": "Table 3, Sweet row",
+      "statistic": "F"
+    }
+  },
+  "source": "Batali et al. (2022), Foods 11(16), 2440",
+  "url": "https://doi.org/10.3390/foods11162440"
+}

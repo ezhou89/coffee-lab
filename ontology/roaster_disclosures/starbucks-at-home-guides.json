@@ -1,0 +1,29 @@
+{
+  "guides": [
+    {
+      "id": "recipe:starbucks-at-home:automatic-drip",
+      "url": "https://athome.starbucks.com/brewing-guide/how-brew-drip-brewer",
+      "locator": "Water-to-coffee ratio and step 3",
+      "scope": "Generic Starbucks At Home drip guide for ground coffee. Pike Place is not named in this recipe.",
+      "product_id": "product:starbucks:pike-place:ground",
+      "relationship": "format_compatible_generic_guide",
+      "method": "automatic_drip",
+      "coffee_g": 10,
+      "water_ml": 180
+    },
+    {
+      "id": "recipe:starbucks-at-home:coffee-press",
+      "url": "https://athome.starbucks.com/brewing-guide/how-brew-coffee-press",
+      "locator": "What you'll need, water-to-coffee ratio and steps 2–5",
+      "scope": "Generic Starbucks At Home coffee press guide that lists Pike Place whole bean as an example.",
+      "product_id": "product:starbucks:pike-place:whole-bean",
+      "relationship": "named_product_example_in_generic_guide",
+      "method": "full_immersion",
+      "coffee_g": 10,
+      "water_ml": 180,
+      "steep_minutes": 4
+    }
+  ],
+  "observed_on": "2026-12-11",
+  "scope": "Two reviewed official methods with explicit weights and a relationship to home-format products."
+}

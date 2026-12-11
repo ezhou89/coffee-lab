@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {
+      "id": "batali-2022-immersion-equilibrium",
+      "source": "Batali et al. (2022), Foods 11(16), 2440",
+      "url": "https://doi.org/10.3390/foods11162440",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "applicability": "full_immersion",
+      "join_scope": "same_preparation",
+      "join_detail": "Measurements and tasting used different aliquots of pooled brews. The export contains treatment means, without replicate pairings.",
+      "conditions": {
+        "brew_temperature_c": [4, 22, 92],
+        "brew_time_hours_by_temperature_c": {"4": [24, 36], "22": [12, 14], "92": [1, 2]},
+        "coffee_origin_count": 3,
+        "roast_level_count": 3,
+        "extraction_stage": "equilibrium",
+        "target_served_tds_percent": 2,
+        "serving_temperature_c": 4
+      },
+      "outcomes": {
+        "floral_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "Across the tested designs, trained assessors rated the 4°C immersion brews more floral than the 22°C and 92°C brews.",
+          "locator": "Figure 4 and Table 3"
+        },
+        "bitterness_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "The hot immersion brews scored higher on bitterness intensity under matched serving conditions.",
+          "locator": "Figure 4 and Table 3"
+        },
+        "sourness_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "The hot immersion brews scored higher on sourness intensity. The bulk acid measurements are separate endpoints.",
+          "locator": "Figures 2–4 and Tables 1 and 3"
+        },
+        "dark_chocolate_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "The authors flagged a roast main effect on dark chocolate intensity, while the temperature main effect was unflagged.",
+          "locator": "Table 3"
+        }
+      },
+      "limitations": [
+        "Cohort differences are not predictions for a particular bag, one cup, or individual taster.",
+        "Extraction yield varied even though strength and serving temperature were targeted.",
+        "No preference endpoint, compound concentrations, or same-tasting-cup chemistry.",
+        "The assay and panel source rows are available only on author request. Published sensory figure readings are not digitized."
+      ],
+      "measurements_file": "batali-2022-immersion-measurements.json"
+    },
+    {
+      "id": "liang-2024-immersion-over-time",
+      "source": "Liang et al. (2024), Scientific Reports 14, 19298",
+      "url": "https://doi.org/10.1038/s41598-024-69867-6",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "applicability": "full_immersion",
+      "join_scope": "same_preparation_condition",
+      "join_detail": "Triplicate assays and trained panel samples share 30 treatment definitions. Public replicate keys were not verified.",
+      "conditions": {
+        "brew_temperature_c": [4, 22, 92],
+        "brew_time_minutes_by_temperature_c": {"4": [0, 240, 480, 720, 1440], "22": [0, 240, 480, 720, 1440], "92": [0, 4, 10, 30, 60]},
+        "coffee_blend_count": 1,
+        "roast_level_count": 2,
+        "final_dilution_factor": 2
+      },
+      "outcomes": {
+        "cocoa_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "For this blend, the dark roast scored higher on cocoa intensity than the light roast. The study reported temperature and time effects as well.",
+          "locator": "Figure 3 and Table 1"
+        },
+        "bitterness_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "For this blend, the dark roast also scored higher on bitterness intensity. The two panel scores were recorded separately.",
+          "locator": "Figure 3 and Table 1"
+        },
+        "citrus_intensity": {
+          "kind": "trained_panel_intensity",
+          "finding": "The light roast scored higher on citrus intensity for this blend. The study also reported temperature and time effects.",
+          "locator": "Figure 3 and Table 1"
+        }
+      },
+      "limitations": [
+        "One blend across two roasts, evaluated cold after dilution.",
+        "Equal dilution factors did not force matching final TDS across treatment conditions.",
+        "Cocoa intensity and dark chocolate intensity use different source labels and protocols.",
+        "No compound concentrations, consumer liking, or public replicate IDs were verified."
+      ],
+      "linked_dataset": {"url": "https://doi.org/10.5061/dryad.v15dv423h", "status": "inaccessible", "observations_imported": 0}
+    },
+    {
+      "id": "batali-2020-hot-drip-temperature",
+      "source": "Batali et al. (2020), Scientific Reports 10, 16450",
+      "url": "https://doi.org/10.1038/s41598-020-73341-4",
+      "applicability": "hot_drip",
+      "join_scope": "published_controlled_comparison",
+      "conditions": {
+        "brew_temperature_c": [87, 90, 93],
+        "strength_and_extraction": "matched across temp treatments by adjusting grind and flow",
+        "coffee_count": 1
+      },
+      "outcomes": {
+        "sensory_profile": {
+          "kind": "trained_panel_intensity",
+          "finding": "Across the tested hot-drip temperature range, temperature had little impact on descriptive sensory profile after accounting for strength and extraction.",
+          "locator": "Results, Figure 2, and Discussion"
+        }
+      },
+      "limitations": [
+        "A restricted temperature range, one coffee, and a different brew method from the full-immersion studies.",
+        "Use this source as a separate study. Its results cannot be added to a preparation-level chemistry and sensory join in the immersion records."
+      ]
+    }
+  ],
+  "cross_study_comparisons": [
+    {
+      "study_ids": ["batali-2022-immersion-equilibrium", "batali-2020-hot-drip-temperature"],
+      "join_scope": "separate_studies",
+      "finding": "A cold-versus-hot immersion comparison is supported for a floral or bitterness experiment; the same claim does not transfer to small temperature changes in hot drip at fixed strength and extraction."
+    },
+    {
+      "study_ids": ["batali-2022-immersion-equilibrium", "liang-2024-immersion-over-time"],
+      "join_scope": "separate_studies",
+      "finding": "The darker roast direction is worth a controlled taste comparison. A universal cocoa temperature setting is unsupported across different coffees, endpoint definitions, brew stages, and dilution designs."
+    }
+  ]
+}

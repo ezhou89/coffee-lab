@@ -172,18 +172,19 @@ def coffee_chocolate_brew(
 
 @mcp.tool(description=(
     "Find a named coffee bag in the reviewed graph or an official roaster catalog "
-    "and suggest one black-coffee tasting comparison for the requested flavor goal. "
+    "and suggest one black-coffee tasting comparison with its evidence and scope. "
     "Pass only the bag's public name, leaving personal context out of that field."
 ))
 async def coffee_brew_recommendation(
     bag_name: Annotated[str, Field(description="Coffee name and roaster, as printed on the bag.")],
-    flavor_goal: Annotated[str, Field(description="The flavor you want to notice or change.")],
+    flavor_goal: Annotated[str, Field(description="The flavor you want to notice or change, such as more floral or less bitter.")],
     brewer: Annotated[str, Field(description="Brewer or model, if known.")] = "",
     roast: Annotated[str, Field(description="Roast printed on the bag, if known.")] = "",
-    baseline: Annotated[str, Field(description="How the usual black cup tastes, if known.")] = "",
+    baseline: Annotated[str, Field(description="How the usual black cup tastes, or whether it is already served, if known.")] = "",
     brew_method: Annotated[BrewMethod | None, Field(description="The method you actually use.")] = None,
+    cultivar_label: Annotated[str, Field(description="If printed on the bag, an optional separate cultivar claim to check against the catalog.")] = "",
 ) -> BrewRecommendation:
-    return await asyncio.to_thread(recommend_brew, bag_name, flavor_goal, brewer, roast, baseline, brew_method)
+    return await asyncio.to_thread(recommend_brew, bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label)
 
 
 def _csv_env(name: str) -> list[str]:

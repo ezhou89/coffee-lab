@@ -1,0 +1,466 @@
+{
+  "html_sha256": "df29ce7a7f3aa2d09b33810159c6d9226682ad3e80f03c60babd1025ee04c395",
+  "observed_on": "2026-12-11",
+  "options": [
+    {
+      "selected": true,
+      "value": "November 24–Present"
+    },
+    {
+      "selected": false,
+      "value": "November 19–November 23"
+    },
+    {
+      "selected": false,
+      "value": "November 3–November 18"
+    },
+    {
+      "selected": false,
+      "value": "August 29–November 2"
+    },
+    {
+      "selected": false,
+      "value": "August 5–August 28"
+    },
+    {
+      "selected": false,
+      "value": "July 27–August 4"
+    },
+    {
+      "selected": false,
+      "value": "May 12–July 26"
+    },
+    {
+      "selected": false,
+      "value": "January 7–May 11"
+    },
+    {
+      "selected": false,
+      "value": "December 19–January 6"
+    },
+    {
+      "selected": false,
+      "value": "November 26–December 18"
+    },
+    {
+      "selected": false,
+      "value": "September 26–November 25"
+    },
+    {
+      "selected": false,
+      "value": "June 20–September 25"
+    },
+    {
+      "selected": false,
+      "value": "May 26–June 19"
+    },
+    {
+      "selected": false,
+      "value": "May 13–May 25"
+    },
+    {
+      "selected": false,
+      "value": "April 10–May 12"
+    },
+    {
+      "selected": false,
+      "value": "December 23–April 9"
+    },
+    {
+      "selected": false,
+      "value": "November 15–December 20"
+    },
+    {
+      "selected": false,
+      "value": "October 17–November 14"
+    },
+    {
+      "selected": false,
+      "value": "September 24–October 17"
+    },
+    {
+      "selected": false,
+      "value": "September 6–September 23"
+    },
+    {
+      "selected": false,
+      "value": "August 2–September 5"
+    },
+    {
+      "selected": false,
+      "value": "July 19–August 1"
+    },
+    {
+      "selected": false,
+      "value": "June 21–July 18"
+    },
+    {
+      "selected": false,
+      "value": "May 21–June 20"
+    },
+    {
+      "selected": false,
+      "value": "May 1–May 21"
+    },
+    {
+      "selected": false,
+      "value": "April 5–April 30"
+    },
+    {
+      "selected": false,
+      "value": "March 22–April 4"
+    },
+    {
+      "selected": false,
+      "value": "March 8–March 21"
+    },
+    {
+      "selected": false,
+      "value": "February 15–March 7"
+    },
+    {
+      "selected": false,
+      "value": "January 19–February 15"
+    },
+    {
+      "selected": false,
+      "value": "October 27–January 18"
+    },
+    {
+      "selected": false,
+      "value": "October 20–October 26"
+    },
+    {
+      "selected": false,
+      "value": "October 16–October 19"
+    },
+    {
+      "selected": false,
+      "value": "September 22–October 13"
+    },
+    {
+      "selected": false,
+      "value": "September 8–September 21"
+    },
+    {
+      "selected": false,
+      "value": "August 4–September 7"
+    },
+    {
+      "selected": false,
+      "value": "June 30–August 3"
+    },
+    {
+      "selected": false,
+      "value": "June 9–June 29"
+    },
+    {
+      "selected": false,
+      "value": "May 15–June 8"
+    },
+    {
+      "selected": false,
+      "value": "April 21–May 15"
+    },
+    {
+      "selected": false,
+      "value": "April 5–April 20"
+    }
+  ],
+  "panels": [
+    {
+      "paragraphs": [
+        "80% Toldopamba, Colombia",
+        "20% Jigesa Natural, Ethiopia"
+      ],
+      "value": "November 24–Present"
+    },
+    {
+      "paragraphs": [
+        "80% Toldopamba, Colombia",
+        "20% Laba Gesha, Ethiopia"
+      ],
+      "value": "November 19–November 23"
+    },
+    {
+      "paragraphs": [
+        "80% CODECH, Guatemala",
+        "20% Jigesa Natural, Ethiopia"
+      ],
+      "value": "November 3–November 18"
+    },
+    {
+      "paragraphs": [
+        "80% CODECH, Guatemala",
+        "20% Jabanto, Ethiopia"
+      ],
+      "value": "August 29–November 2"
+    },
+    {
+      "paragraphs": [
+        "80% CODECH, Guatemala",
+        "20% Worka, Ethiopia"
+      ],
+      "value": "August 5–August 28"
+    },
+    {
+      "paragraphs": [
+        "70% CODECH, Guatemala",
+        "30% Worka, Ethiopia"
+      ],
+      "value": "July 27–August 4"
+    },
+    {
+      "paragraphs": [
+        "70% Borderlands, Colombia",
+        "30% Guji Natural, Ethiopia"
+      ],
+      "value": "May 12–July 26"
+    },
+    {
+      "paragraphs": [
+        "70% Codech, Guatemala",
+        "30% Dhiba Bate Natural, Ethiopia"
+      ],
+      "value": "January 7–May 11"
+    },
+    {
+      "paragraphs": [
+        "70% Codech, Guatemala",
+        "30% Dhiba Bate Natural, Ethiopia"
+      ],
+      "value": "December 19–January 6"
+    },
+    {
+      "paragraphs": [
+        "70% Codech, Guatemala",
+        "30% Guji Natural, Ethiopia"
+      ],
+      "value": "November 26–December 18"
+    },
+    {
+      "paragraphs": [
+        "75% Codech, Guatemala",
+        "25% Jigesa Natural, Ethiopia"
+      ],
+      "value": "September 26–November 25"
+    },
+    {
+      "paragraphs": [
+        "85% Codech, Guatemala",
+        "15% Worka Natural, Ethiopia"
+      ],
+      "value": "June 20–September 25"
+    },
+    {
+      "paragraphs": [
+        "85% Finca El Puente, Honduras",
+        "15% Banko Gotiti Natural, Ethiopia"
+      ],
+      "value": "May 26–June 19"
+    },
+    {
+      "paragraphs": [
+        "85% Finca El Puente, Honduras",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "May 13–May 25"
+    },
+    {
+      "paragraphs": [
+        "40% Toldopamba, Colombia",
+        "40% La Meseta, Colombia",
+        "20% Guji Natural, Ethiopia"
+      ],
+      "value": "April 10–May 12"
+    },
+    {
+      "paragraphs": [
+        "85% Borderlands, Colombia",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "December 23–April 9"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "20% Jabanto Natural, Ethiopia"
+      ],
+      "value": "November 15–December 20"
+    },
+    {
+      "paragraphs": [
+        "80% Finca El Puente, Honduras",
+        "20% Jabanto Natural, Ethiopia"
+      ],
+      "value": "October 17–November 14"
+    },
+    {
+      "paragraphs": [
+        "80% CODECH, Guatemala",
+        "20% Jabanto Natural, Ethiopia"
+      ],
+      "value": "September 24–October 17"
+    },
+    {
+      "paragraphs": [
+        "80% CODECH, Guatemala",
+        "20% Sipi Falls Natural, Uganda"
+      ],
+      "value": "September 6–September 23"
+    },
+    {
+      "paragraphs": [
+        "85% CODECH, Guatemala",
+        "15% Sipi Falls Natural, Uganda"
+      ],
+      "value": "August 2–September 5"
+    },
+    {
+      "paragraphs": [
+        "90% CODECH, Guatemala",
+        "10% Sipi Falls Natural, Uganda"
+      ],
+      "value": "July 19–August 1"
+    },
+    {
+      "paragraphs": [
+        "90% San Miguel, Guatemala",
+        "10% Kabeywa Natural, Uganda"
+      ],
+      "value": "June 21–July 18"
+    },
+    {
+      "paragraphs": [
+        "85% Finca El Puente, Honduras",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "May 21–June 20"
+    },
+    {
+      "paragraphs": [
+        "85% Aldea, Nicaragua",
+        " ",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "May 1–May 21"
+    },
+    {
+      "paragraphs": [
+        "85% Toldopamba, Colombia",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "April 5–April 30"
+    },
+    {
+      "paragraphs": [
+        "85% Borderlands, Colombia",
+        "15% Guji Natural, Ethiopia"
+      ],
+      "value": "March 22–April 4"
+    },
+    {
+      "paragraphs": [
+        "80% Borderlands, Colombia",
+        "20% Guji Natural, Ethiopia"
+      ],
+      "value": "March 8–March 21"
+    },
+    {
+      "paragraphs": [
+        "80% Toldopamba, Colombia",
+        "20% Guji Natural, Ethiopia"
+      ],
+      "value": "February 15–March 7"
+    },
+    {
+      "paragraphs": [
+        "80% Borderlands, Colombia",
+        "20% Guji Natural, Ethiopia"
+      ],
+      "value": "January 19–February 15"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "20% Jabanto Natural, Ethiopia"
+      ],
+      "value": "October 27–January 18"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "20% Jabanto Natural, Ethiopia"
+      ],
+      "value": "October 20–October 26"
+    },
+    {
+      "paragraphs": [
+        "70% Codech, Guatemala",
+        "20% Jabanto Natural, Ehiopia",
+        "10% Kushikamana, Kenya"
+      ],
+      "value": "October 16–October 19"
+    },
+    {
+      "paragraphs": [
+        "70% Codech, Guatemala",
+        "20% Kabeywa Natural, Uganda",
+        "10% Kushikamana, Kenya"
+      ],
+      "value": "September 22–October 13"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "20% Kabeywa Natural, Uganda"
+      ],
+      "value": "September 8–September 21"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "10% Incahuasi Natural, Peru",
+        "10% Kabeywa Natural, Uganda"
+      ],
+      "value": "August 4–September 7"
+    },
+    {
+      "paragraphs": [
+        "80% Codech, Guatemala",
+        "10% Incahuasi Natural Sundried, Peru",
+        "10% Kabeywa Natural Sundried, Uganda"
+      ],
+      "value": "June 30–August 3"
+    },
+    {
+      "paragraphs": [
+        "75% Codech, Guatemala",
+        "25% Tibirio Natural Sundried, Ethiopia"
+      ],
+      "value": "June 9–June 29"
+    },
+    {
+      "paragraphs": [
+        "75% Toldopamba, Colombia",
+        "25% Tibirio Natural Sundried, Ethiopia"
+      ],
+      "value": "May 15–June 8"
+    },
+    {
+      "paragraphs": [
+        "75% Nariño, Colombia",
+        "25% Tibirio Natural Sundried, Ethiopia"
+      ],
+      "value": "April 21–May 15"
+    },
+    {
+      "paragraphs": [
+        "75% Nariño, Colombia",
+        "25% Jabanto Natural Sundried, Ethiopia"
+      ],
+      "value": "April 5–April 20"
+    }
+  ],
+  "url": "https://counterculturecoffee.com/products/12-oz-hologram"
+}
