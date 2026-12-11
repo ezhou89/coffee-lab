@@ -149,3 +149,19 @@ Code here: MIT (see `../LICENSE` — same terms as flavor-lab's
 mcp-server). Data: papers cited in the matrix file retain their own
 licenses; FlavorDB data is CC BY-NC-SA 3.0 (research use, not
 commercial).
+
+### Ask for more of a note in the bag you have
+
+Use `coffee_brew_experiment` with a normal question, for example: “How can I
+get more chocolate taste from Pike Place Roast Ground in my drip machine
+without making it more bitter?” The reply keeps the coffee fixed and scores
+cocoa and bitterness separately. A trial based on a similar study is labeled
+as a transfer, not a finding for that bag. A note being easier to detect isn't
+the same as an increase in its intensity.
+
+Finding another bag and blending start from different questions; the MCP
+doesn't convert those requests to brew changes. If “less acidic” could mean
+taste or a chemical measure, the tool asks which. For an explicit pH request
+it won't substitute tasting. When nothing fits the question and setup, the
+reply may say `insufficient_evidence` with no trial. The compatibility
+`coffee_brew_recommendation` tool uses the same selection policy.

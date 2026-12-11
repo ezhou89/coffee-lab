@@ -58,7 +58,7 @@ import json
 import logging
 import os
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, TypedDict
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
@@ -71,7 +71,8 @@ from coffee_mcp.abuse_guard import (
 )
 from coffee_mcp.chocolate import BrewMethod, ChocolateAdvice, suggest_chocolate_brew
 from coffee_mcp.experiment_designer import BrewExperiment, design_experiment
-from coffee_mcp.recommendation import BrewRecommendation, recommend_brew
+from coffee_mcp.intent_scope import IntentScope
+from coffee_mcp.recommendation import legacy_identity_context, ProductIdentity
 
 mcp = MCPServer(
     name="coffee-mcp",
@@ -171,6 +172,51 @@ def coffee_chocolate_brew(
     return suggest_chocolate_brew(brewer, roast, baseline, brew_method=brew_method)
 
 
+class ScopedRecommendation(TypedDict):
+    status: str
+    summary: str
+    product: ProductIdentity
+    studies: list[dict]
+    study_limits: list[str]
+    experiment: dict | None
+    equipment: dict
+    evidence_path: dict
+    intent_scope: IntentScope | None
+
+
+def _recommend_scoped(bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label):
+    methods = {"automatic_drip": "automatic drip", "full_immersion": "full immersion",
+               "espresso": "espresso"}
+    setup = " ".join(part for part in (methods.get(brew_method, ""), brewer, roast) if part)
+    # The bag name is a separate identity argument. It is not used to infer flavor goals.
+    request = ". ".join(part for part in (setup, baseline, flavor_goal) if part)
+    design = design_experiment(request, subject_name=bag_name)
+    product, path = legacy_identity_context(bag_name, cultivar_label)
+    trial = design["trial"] if design["status"] == "ready" else None
+    labels = {"serving_strength": "post_brew_dilution", "recipe_bundle": "recipe_baseline",
+              "method": "brew_method_comparison"}
+    comparison = [
+        f"{o['descriptor']} ({o['modality']}): {o.get('constraint_polarity', o['direction'])}"
+        for o in design["observations"]
+    ]
+    evidence = [row for candidate in design["source_evidence"] for row in candidate["evidence"]]
+    path["target_observations"] = design["observations"]
+    path["study_links"] = design["source_evidence"]
+    if trial and "recipe_arms" in trial:
+        path["recipe_options"] = trial["recipe_arms"]
+    return ScopedRecommendation(
+        status="taste_comparison" if trial else design["status"],
+        summary=trial["control"] if trial else design["question"] or design["limitations"][-1],
+        product=product, studies=evidence, study_limits=design["limitations"],
+        experiment={"intervention": labels.get(trial["variable"], trial["variable"]),
+                    "steps": [trial["control"], trial["comparison"], trial["procedure"]],
+                    "compare": comparison} if trial else None,
+        equipment={"when_it_matters": "Brewer and recipe controls determine which evidence applies.",
+                   "question": design["question"]},
+        evidence_path=path, intent_scope=design.get("intent_scope"),
+    )
+
+
 @mcp.tool(description=(
     "Find a named coffee bag in the reviewed graph or an official roaster catalog "
     "and suggest one black-coffee tasting comparison with its evidence and scope. "
@@ -184,8 +230,8 @@ async def coffee_brew_recommendation(
     baseline: Annotated[str, Field(description="How the usual black cup tastes, or whether it is already served, if known.")] = "",
     brew_method: Annotated[BrewMethod | None, Field(description="The method you actually use.")] = None,
     cultivar_label: Annotated[str, Field(description="If printed on the bag, an optional separate cultivar claim to check against the catalog.")] = "",
-) -> BrewRecommendation:
-    return await asyncio.to_thread(recommend_brew, bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label)
+) -> ScopedRecommendation:
+    return await asyncio.to_thread(_recommend_scoped, bag_name, flavor_goal, brewer, roast, baseline, brew_method, cultivar_label)
 
 
 @mcp.tool(description=(

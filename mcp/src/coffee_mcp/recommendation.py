@@ -413,3 +413,16 @@ def recommend_brew(
         product=product, studies=studies, study_limits=limits, experiment=experiment, equipment=equipment,
         evidence_path=evidence_path,
     )
+
+
+def legacy_identity_context(bag_name: str, cultivar_label: str = "") -> tuple[ProductIdentity, dict]:
+    """Return compatibility metadata without generating a second recommendation."""
+    product = _identify(bag_name)
+    path = {
+        "product": product["status"],
+        "lot": {"status": "unverified", "scope": "lot for this bag or served cup"},
+        "prepared_cup": {"status": "unmeasured", "scope": "the user's cup"},
+    }
+    if cultivar_label:
+        path["cultivar_reference"] = cultivar_reference(load_reference(), cultivar_label)
+    return product, path

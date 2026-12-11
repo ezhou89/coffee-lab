@@ -21,6 +21,7 @@ class SelectionIntent:
     cold_brew_hours: int | None = None
     cold_brew_temperature_c: int | None = None
     additional_targets: tuple[str, ...] = ()
+    target_directions: tuple[tuple[str, str], ...] = ()
     additional_guardrails: tuple[str, ...] = ()
     reference_kind: str | None = None
 
@@ -37,7 +38,7 @@ _CAFE_GAPS = {
     "less_bitter": ("bitterness", "decrease"),
     "more_bitter": ("bitterness", "increase"),
 }
-_DRIP_TARGETS = {"bitterness": "bitterness", "body": "body and mouthfeel", "strength": "bitterness"}
+_DRIP_TARGETS = {"bitterness": "bitterness", "body": "body and mouthfeel", "strength": "bitterness", "sourness": "acidity or brightness"}
 _IMMERSION_TARGETS = {
     "bitterness": ("bitterness", "bitterness_intensity"),
     "sourness": ("acidity or brightness", "sourness_intensity"),
@@ -261,6 +262,8 @@ def _trial(control: str, intent: SelectionIntent, endpoint: str, direction: str,
     else:
         cold = comparator_method == "cold_immersion"
         variant = "Refrigerated immersion" if cold else "Hot immersion"
+        comparator = {"automatic_drip": "Your usual hot drip", "hot_immersion": "Hot immersion",
+                      "cold_immersion": "Refrigerated immersion"}.get(intent.method, comparator)
         preparation = variant.lower()
         procedure = (
             f"Compare your usual brew with a batch made by {preparation} using the same coffee and water. "
@@ -340,13 +343,26 @@ def select_intervention(intent: SelectionIntent, *, graph: dict | None = None) -
             candidate = _grind_candidate(intent, graph.get("cordoba", {}), method, endpoint, direction)
         else:
             candidate = _method_candidate(graph, method, comparator, endpoint, direction)
+        if control == "method" and intent.additional_targets:
+            other = [_method_candidate(graph, method, comparator, label, signed)
+                     for label, signed in intent.target_directions]
+            if len(other) == len(intent.additional_targets) and all(
+                row["status"] in ("supported", "conditional") for row in [candidate, *other]
+            ):
+                status = "conditional" if any(row["status"] == "conditional"
+                                              for row in [candidate, *other]) else "supported"
+                candidate = _candidate(control, status, "Each requested outcome has evidence for this method pair.",
+                                       *(e for row in [candidate, *other] for e in row["evidence"]))
+            else:
+                candidate = _candidate(control, "unsupported", "Not all requested outcomes support this comparison.",
+                                       *(e for row in [candidate, *other] for e in row["evidence"]))
         comparisons.append(candidate)
 
     # Candidates are ordered by isolation. An explicitly supported direction takes
     # precedence over a direction qualified by a different-condition result.
     for status in ("supported", "conditional"):
         for candidate in comparisons:
-            if candidate["status"] == status and not intent.additional_targets:
+            if candidate["status"] == status and (not intent.additional_targets or candidate["control"] == "method"):
                 return {
                     "status": "trial", "reason": candidate["reason"], "comparisons": comparisons,
                     "first_trial": _trial(candidate["control"], intent, endpoint, direction,
